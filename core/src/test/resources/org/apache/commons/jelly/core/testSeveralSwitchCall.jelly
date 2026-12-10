@@ -16,8 +16,8 @@
   limitations under the License.
 -->
 <j:jelly xmlns:j="jelly:core">
-	<j:forEach var="var" items="a,b">
-		<j:switch on="${var}">
+	<j:forEach var="item" items="a,b">
+		<j:switch on="${item}">
 			<j:case value="unencountered1">
 				<j:set var="res" value="1"/>
 			</j:case>

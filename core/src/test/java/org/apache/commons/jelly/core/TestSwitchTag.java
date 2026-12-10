@@ -159,7 +159,7 @@ public class TestSwitchTag extends BaseJellyTest {
     public void testSeveralCall() throws Exception {
         setUpScript("testSeveralSwitchCall.jelly");
         final Script script = getJelly().compileScript();
-        getJellyContext().setVariable("var","foo");
+        getJellyContext().setVariable("item","foo");
         script.run(getJellyContext(),getXMLOutput());
         assertEquals("defaultdefault",getJellyContext().getVariable("res"));
     }

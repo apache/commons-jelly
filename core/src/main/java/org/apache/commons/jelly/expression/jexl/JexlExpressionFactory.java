@@ -23,7 +23,8 @@ import org.apache.commons.jelly.expression.Expression;
 import org.apache.commons.jelly.expression.ExpressionFactory;
 import org.apache.commons.jelly.expression.ExpressionSupport;
 
-//import org.apache.commons.jexl.resolver.FlatResolver;
+import org.apache.commons.jexl3.JexlBuilder;
+import org.apache.commons.jexl3.JexlEngine;
 
 /**
  * Represents a factory of <a href="https://commons.apache.org/jexl/">Jexl</a>
@@ -46,7 +47,7 @@ public class JexlExpressionFactory implements ExpressionFactory {
 
         @Override
         public Object evaluate(final JellyContext context) {
-            Object answer = jexlExpression.evaluate(context);
+            Object answer = jexlExpression != null ? jexlExpression.evaluate(context) : null;
 
             if ( answer == null ) {
                 answer = context.getVariable(text);
@@ -66,6 +67,9 @@ public class JexlExpressionFactory implements ExpressionFactory {
         }
     }
 
+    /** The shared, thread-safe JEXL engine; lenient to match the previous JEXL behavior for undefined variables. */
+    private static final JexlEngine ENGINE = new JexlBuilder().strict(false).silent(false).cache(512).create();
+
     /** Whether we should allow Ant-style expressions, using dots as part of variable name */
     private boolean supportAntVariables = true;
 
@@ -76,29 +80,21 @@ public class JexlExpressionFactory implements ExpressionFactory {
     //-------------------------------------------------------------------------
     @Override
     public Expression createExpression(final String text) throws JellyException {
-/*
 
-        org.apache.commons.jexl.Expression expr =
-            org.apache.commons.jexl.ExpressionFactory.createExpression(text);
-
-        if ( isSupportAntVariables() ) {
-            expr.addPostResolver(new FlatResolver());
-        }
-
-        return new JexlExpression( expr );
-*/
-
+        final boolean antName = isSupportAntVariables() && isValidAntVariableName(text);
         Expression jexlExpression = null;
         try {
             // this method really does throw Exception
-            jexlExpression = new JexlExpression(
-            org.apache.commons.jexl.ExpressionFactory.createExpression(text)
-            );
+            jexlExpression = new JexlExpression(ENGINE.createExpression(text));
         } catch (final Exception e) {
-            throw new JellyException("Unable to create expression: " + text, e);
+            // An Ant-style name like "new.content.type" may contain JEXL 3 reserved words;
+            // such names are still resolved as plain context variables.
+            if (!antName) {
+                throw new JellyException("Unable to create expression: " + text, e);
+            }
         }
 
-        if ( isSupportAntVariables() && isValidAntVariableName(text) ) {
+        if (antName) {
             return new ExpressionSupportLocal(jexlExpression, text);
         }
         return jexlExpression;
