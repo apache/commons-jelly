@@ -69,7 +69,7 @@ The <action> type attribute can be add,update,fix,remove.
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot">Bump commons-cli:commons-cli from 1.0 to 1.11.0 #24.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump commons-lang:commons-lang 2.0 to org.apache.commons:commons-lang3 3.22.0 #58.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump commons-collections:commons-collections 2.1 to org.apache.commons:commons-collections4 4.6.0.</action>
-      <action type="update" dev="ggregory" due-to="Gary Gregory">Bump commons-jexl:commons-jexl 1.1 to org.apache.commons:commons-jexl3 3.2.1. Expression classes now use the org.apache.commons.jexl3 API.</action>
+      <action type="update" dev="ggregory" due-to="Gary Gregory">Bump commons-jexl:commons-jexl 1.1 to org.apache.commons:commons-jexl 2.1.1.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot">Bump javax.servlet:servlet-api from 2.3 to 2.5 #49.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot">Bump xalan from 2.3.1 to 2.7.3 in /jelly-tags/xmlunit #22.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot">Bump xalan from 2.3.1 to 2.7.3 in /jelly-tags/xml #21.</action>
@@ -89,6 +89,7 @@ The <action> type attribute can be add,update,fix,remove.
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot">Bump velocity:velocity from 1.3 to 1.5 #99.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory, Dependabot, Suraj Rajan">Bump jline:jline from 0.9.5 to 2.14.6 (#104, #107).</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump ojb:ojb from 0.9.6 to 1.0.rc4.</action>
+      <action type="update" dev="dinesh-techie" due-to="Dineshkumar">Bump commons-jexl:commons-jexl 2.1.1 to org.apache.commons:commons-jexl3 3.2.1. Expression classes now use the org.apache.commons.jexl3 API.</action>
     </release>
   </body>
 </document>
