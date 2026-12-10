@@ -17,103 +17,36 @@
 
 package org.apache.commons.jelly.expression.jexl;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import java.lang.reflect.InvocationTargetException;
 
 import org.apache.commons.jelly.JellyContext;
 import org.apache.commons.jelly.expression.ExpressionSupport;
-import org.apache.commons.jexl.Expression;
-import org.apache.commons.jexl.JexlContext;
+import org.apache.commons.jexl3.JexlContext;
+import org.apache.commons.jexl3.JexlException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 final class JellyJexlContext implements JexlContext {
 
-    private final Map vars;
-
-    JellyJexlContext(final JellyContext context) {
-        this.vars = new JellyMap( context );
-    }
-
-    @Override
-    public Map getVars() {
-        return this.vars;
-    }
-
-    @Override
-    public void setVars(final Map vars) {
-        this.vars.clear();
-        this.vars.putAll( vars );
-    }
-}
-
-final class JellyMap implements Map {
-
     private final JellyContext context;
 
-    JellyMap(final JellyContext context) {
+    JellyJexlContext(final JellyContext context) {
         this.context = context;
     }
 
     @Override
-    public void clear() {
-        // not implemented
+    public Object get(final String name) {
+        return context.getVariable(name);
     }
 
     @Override
-    public boolean containsKey(final Object key) {
-        return get( key ) != null;
+    public boolean has(final String name) {
+        return context.getVariable(name) != null;
     }
 
     @Override
-    public boolean containsValue(final Object value) {
-        return false;
-    }
-
-    @Override
-    public Set entrySet() {
-        return null;
-    }
-
-    @Override
-    public Object get(final Object key) {
-        return context.getVariable( (String) key );
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
-
-    @Override
-    public Set keySet() {
-        return null;
-    }
-
-    @Override
-    public Object put(final Object key, final Object value) {
-        return null;
-    }
-
-    @Override
-    public void putAll(final Map t) {
-        // not implemented
-    }
-
-    @Override
-    public Object remove(final Object key) {
-        return null;
-    }
-
-    @Override
-    public int size() {
-        return -1;
-    }
-
-    @Override
-    public Collection values() {
-        return null;
+    public void set(final String name, final Object value) {
+        context.setVariable(name, value);
     }
 }
 
@@ -129,9 +62,9 @@ public class JexlExpression extends ExpressionSupport {
     private static final Log log = LogFactory.getLog(JexlExpression.class);
 
     /** The Jexl expression object */
-    private final Expression expression;
+    private final org.apache.commons.jexl3.JexlExpression expression;
 
-    public JexlExpression(final Expression expression) {
+    public JexlExpression(final org.apache.commons.jexl3.JexlExpression expression) {
         this.expression = expression;
     }
 
@@ -140,7 +73,7 @@ public class JexlExpression extends ExpressionSupport {
         try {
             final JexlContext jexlContext = new JellyJexlContext( context );
             if (log.isDebugEnabled()) {
-                log.debug("Evaluating EL: " + expression.getExpression());
+                log.debug("Evaluating EL: " + expression.getSourceText());
             }
             final Object value = expression.evaluate(jexlContext);
 
@@ -155,6 +88,14 @@ public class JexlExpression extends ExpressionSupport {
 	            log.warn("Caught exception evaluating: " + expression + ". Reason: " + e, e);
 	            return null;
         	}
+            if (e instanceof JexlException) {
+                // Unwrap the cause of a failed method call or property access, like JEXL 2 did.
+                Throwable cause = e.getCause() != null ? e.getCause() : e;
+                if (cause instanceof InvocationTargetException && cause.getCause() != null) {
+                    cause = cause.getCause();
+                }
+                throw new IllegalStateException(e.getMessage(), cause);
+            }
             if (e instanceof RuntimeException) {
                 throw (RuntimeException)e;
             }
@@ -169,11 +110,11 @@ public class JexlExpression extends ExpressionSupport {
     //-------------------------------------------------------------------------
     @Override
     public String getExpressionText() {
-        return "${" + expression.getExpression() + "}";
+        return "${" + expression.getSourceText() + "}";
     }
 
     @Override
     public String toString() {
-        return super.toString() + "[" + expression.getExpression() + "]";
+        return super.toString() + "[" + expression.getSourceText() + "]";
     }
 }
