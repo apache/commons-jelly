@@ -184,6 +184,9 @@ public class ArgTag extends BaseClassLoaderTag {
     /** The value of the parameter, if any */
     private Object value;
 
+    /**
+     * Constructs a new {@code ArgTag} instance.
+     */
     public ArgTag() {
     }
 
@@ -298,12 +301,18 @@ public class ArgTag extends BaseClassLoaderTag {
      * This may be a fully specified class name or
      * a primitive type name
      * ({@code boolean}, {@code int}, {@code double}, etc.).
+     *
+     * @param type the value type.
      */
     public void setType(final String type) {
         this.typeString = type;
     }
 
-    /** The (possibly null) value of this argument. */
+    /**
+     * The (possibly null) value of this argument.
+     *
+     * @param value the value to use.
+     */
     public void setValue(final Object value) {
         this.value= value;
     }
