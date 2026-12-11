@@ -36,11 +36,18 @@ public abstract class LayoutTagSupport extends TagSupport {
 
     private String var;
 
+    /**
+     * Constructs a new {@code LayoutTagSupport} instance.
+     */
     public LayoutTagSupport() {
     }
 
     /**
      * Adds the given layout component to the container with the specified constraints
+     *
+     * @param component the component.
+     * @param constraints the constraints.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addLayoutComponent(final Component component, final Object constraints) throws JellyTagException {
         getComponentTag().addChild(component, constraints);
@@ -48,6 +55,8 @@ public abstract class LayoutTagSupport extends TagSupport {
 
     /**
      * Factory method to create a new LayoutManager instance.
+     *
+     * @return the new layout manager.
      */
     protected abstract LayoutManager createLayoutManager();
 
@@ -75,7 +84,10 @@ public abstract class LayoutTagSupport extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the parent component tag or throw an exception.
+     *
      * @return The parent component tag or throw an exception
+     * @throws JellyTagException if the requested component tag cannot be obtained.
      */
     protected ComponentTag getComponentTag() throws JellyTagException {
         final ComponentTag tag = (ComponentTag) findAncestorWithClass( ComponentTag.class );
@@ -89,6 +101,8 @@ public abstract class LayoutTagSupport extends TagSupport {
      * Sets the name of the variable to use to expose the new LayoutManager object.
      * If this attribute is not set then the parent widget tag will have its
      * layout property set.
+     *
+     * @param var the name of the variable to use to expose the new LayoutManager object.
      */
     public void setVar(final String var) {
         this.var = var;

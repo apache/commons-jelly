@@ -36,6 +36,16 @@ import org.apache.commons.lang3.StringUtils;
   */
 public abstract class ExpressionSupport implements Expression {
 
+    /**
+     * Constructs a new {@code ExpressionSupport} instance.
+     */
+    public ExpressionSupport() {
+    }
+
+
+    /**
+     * An iterator with no elements.
+     */
     protected static final Iterator EMPTY_ITERATOR = Collections.EMPTY_LIST.iterator();
 
     // inherit javadoc from interface

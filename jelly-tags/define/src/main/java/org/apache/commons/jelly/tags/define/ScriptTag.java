@@ -32,6 +32,9 @@ public class ScriptTag extends TagSupport {
 
     private String var;
 
+    /**
+     * Constructs a new {@code ScriptTag} instance.
+     */
     public ScriptTag() {
     }
 
@@ -48,12 +51,20 @@ public class ScriptTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** @return The variable name of the script to create */
+    /**
+     * Gets the variable name of the script to create.
+     *
+     * @return The variable name of the script to create
+     */
     public String getVar() {
         return var;
     }
 
-    /** Sets the variable name of the tag to create */
+    /**
+     * Sets the variable name of the tag to create
+     *
+     * @param var the variable name of the tag to create.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

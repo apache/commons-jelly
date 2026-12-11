@@ -31,6 +31,13 @@ import org.apache.commons.jelly.XMLOutput;
 public class AssertFileContainsTag extends AssertTagSupport
 {
 
+    /**
+     * Constructs a new {@code AssertFileContainsTag} instance.
+     */
+    public AssertFileContainsTag() {
+    }
+
+
     /** The file to check */
     private File file;
 
@@ -105,6 +112,8 @@ public class AssertFileContainsTag extends AssertTagSupport
     /**
      * The content to be checked for. If this text matches some part
      * of the given file, the test will pass.
+     *
+     * @param aString the a string.
      */
     public void setMatch(final String aString)
     {

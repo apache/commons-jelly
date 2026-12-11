@@ -33,7 +33,16 @@ import org.dom4j.io.SAXContentHandler;
 import org.dom4j.io.SAXReader;
 import org.xml.sax.SAXException;
 
+/**
+ * Provides XML parsing support for document assertions.
+ */
 public abstract class XMLUnitTagSupport extends AssertTagSupport {
+
+    /**
+     * Constructs a new {@code XMLUnitTagSupport} instance.
+     */
+    public XMLUnitTagSupport() {
+    }
 
     /**
      * Creates a new SAXReader backed by an XMLReader from Commons Secure XML.
@@ -61,10 +70,16 @@ public abstract class XMLUnitTagSupport extends AssertTagSupport {
 
     /**
      * Factory method to create a new SAXReader
+     *
+     * @return the new SAX reader.
      */
     protected abstract SAXReader createSAXReader();
 
-    /** @return The SAXReader used for parsing, creating one lazily if need be  */
+    /**
+     * Gets the SAXReader used for parsing, creating one lazily if need be.
+     *
+     * @return The SAXReader used for parsing, creating one lazily if need be
+     */
     public SAXReader getSAXReader() {
         if (saxReader == null) {
             saxReader = createSAXReader();
@@ -74,6 +89,10 @@ public abstract class XMLUnitTagSupport extends AssertTagSupport {
 
     /**
      * Parses the given source
+     *
+     * @param source the input source.
+     * @return the parsed document.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Document parse(final Object source) throws JellyTagException {
         try {
@@ -108,6 +127,9 @@ public abstract class XMLUnitTagSupport extends AssertTagSupport {
 
     /**
      * Parses the body of this tag and returns the parsed document
+     *
+     * @return the parsed document.
+     * @throws JellyTagException if the tag body cannot be evaluated.
      */
     protected Document parseBody() throws JellyTagException {
         final SAXContentHandler handler = new SAXContentHandler();
@@ -123,7 +145,11 @@ public abstract class XMLUnitTagSupport extends AssertTagSupport {
         return handler.getDocument();
     }
 
-    /** Sets the SAXReader used for parsing */
+    /**
+     * Sets the SAXReader used for parsing
+     *
+     * @param saxReader the SAXReader used for parsing.
+     */
     public void setSAXReader(final SAXReader saxReader) {
         this.saxReader = saxReader;
     }

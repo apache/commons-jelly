@@ -37,18 +37,30 @@ public class BSFExpressionFactory implements ExpressionFactory {
     private BSFEngine engine;
     private final JellyContextRegistry registry = new JellyContextRegistry();
 
+    /**
+     * Constructs a new {@code BSFExpressionFactory} instance.
+     */
     public BSFExpressionFactory() {
     }
 
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Factory method */
+    /**
+     * Factory method
+     *
+     * @return the new bsf engine.
+     * @throws BSFException if bsf fails.
+     */
     protected BSFEngine createBSFEngine() throws BSFException {
         return getBSFManager().loadScriptingEngine( getLanguage() );
     }
 
-    /** Factory method */
+    /**
+     * Factory method
+     *
+     * @return the new bsf manager.
+     */
     protected BSFManager createBSFManager() {
         final BSFManager answer = new BSFManager();
         return answer;
@@ -65,7 +77,12 @@ public class BSFExpressionFactory implements ExpressionFactory {
         }
     }
 
-    /** @return The BSF Engine to be used by this expression factory */
+    /**
+     * Gets the BSF Engine to be used by this expression factory.
+     *
+     * @return The BSF Engine to be used by this expression factory
+     * @throws BSFException if bsf fails.
+     */
     public BSFEngine getBSFEngine() throws BSFException {
         if ( engine == null ) {
             engine = createBSFEngine();
@@ -73,6 +90,11 @@ public class BSFExpressionFactory implements ExpressionFactory {
         return engine;
     }
 
+    /**
+     * Gets the bsf manager.
+     *
+     * @return the bsf manager.
+     */
     public BSFManager getBSFManager() {
         if ( manager == null ) {
             manager = createBSFManager();
@@ -81,11 +103,20 @@ public class BSFExpressionFactory implements ExpressionFactory {
         return manager;
     }
 
-    /** @return The BSF language to be used */
+    /**
+     * Gets the BSF language to be used.
+     *
+     * @return The BSF language to be used
+     */
     public String getLanguage() {
         return language;
     }
 
+    /**
+     * Sets the bsf engine.
+     *
+     * @param engine the bsf engine.
+     */
     public void setBSFEngine(final BSFEngine engine) {
         this.engine = engine;
     }
@@ -93,11 +124,21 @@ public class BSFExpressionFactory implements ExpressionFactory {
     // Implementation methods
     //-------------------------------------------------------------------------
 
+    /**
+     * Sets the bsf manager.
+     *
+     * @param manager the bsf manager.
+     */
     public void setBSFManager(final BSFManager manager) {
         this.manager = manager;
         manager.setObjectRegistry( registry );
     }
 
+    /**
+     * Sets the language.
+     *
+     * @param language the language.
+     */
     public void setLanguage(final String language) {
         this.language = language;
     }

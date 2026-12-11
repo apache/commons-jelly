@@ -99,6 +99,11 @@ public class DefaultPropsHandler implements PropsHandler {
         }
     }
 
+    /**
+     * Gets the inherited properties.
+     *
+     * @return the inherited properties.
+     */
     public Hashtable getInheritedProperties() {
         return new Hashtable(this.inheritedProperties);
     }

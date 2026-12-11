@@ -57,6 +57,9 @@ public class ParseTag extends TagSupport {
     /** The Jelly parser */
     private XMLParser jellyParser;
 
+    /**
+     * Constructs a new {@code ParseTag} instance.
+     */
     public ParseTag() {
     }
 
@@ -75,6 +78,10 @@ public class ParseTag extends TagSupport {
 
     /**
      * Factory method to create a new XMLReader
+     *
+     * @return the new XML reader.
+     * @throws ParserConfigurationException if an XML parser cannot be configured.
+     * @throws SAXException if XML processing fails.
      */
     protected XMLReader createXMLReader() throws ParserConfigurationException, SAXException {
         final SAXParserFactory factory = SecureSAXParserFactory.newNSInstance();
@@ -108,6 +115,8 @@ public class ParseTag extends TagSupport {
     }
 
     /**
+     * Gets the jelly parser.
+     *
      * @return XMLParser
      */
     public XMLParser getJellyParser() {
@@ -125,13 +134,22 @@ public class ParseTag extends TagSupport {
         return text;
     }
 
-    /** The variable name that will be used for the Document variable created
+    /**
+     * The variable name that will be used for the Document variable created
+     *
+     * @return the var.
      */
     public String getVar() {
         return var;
     }
 
-    /** @return The XMLReader used for parsing, creating one lazily if need be  */
+    /**
+     * Gets the XMLReader used for parsing, creating one lazily if need be.
+     *
+     * @return The XMLReader used for parsing, creating one lazily if need be
+     * @throws ParserConfigurationException if an XML parser cannot be configured.
+     * @throws SAXException if XML processing fails.
+     */
     public XMLReader getXMLReader() throws ParserConfigurationException, SAXException {
         if (xmlReader == null) {
             xmlReader = createXMLReader();
@@ -141,6 +159,9 @@ public class ParseTag extends TagSupport {
 
     /**
      * Parses the body of this tag and returns the parsed document
+     *
+     * @param output the XML output destination.
+     * @throws JellyTagException if the tag body cannot be evaluated.
      */
     protected void parseBody(final XMLOutput output) throws JellyTagException {
         final ContentHandler handler = getJellyParser();
@@ -158,6 +179,9 @@ public class ParseTag extends TagSupport {
 
     /**
      * Parses the give piece of text as being markup
+     *
+     * @param text the text to process.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void parseText(final String text) throws JellyTagException {
         if ( log.isDebugEnabled() ) {
@@ -190,13 +214,20 @@ public class ParseTag extends TagSupport {
         this.text = text;
     }
 
-    /** Sets the variable name that will be used for the Document variable created
+    /**
+     * Sets the variable name that will be used for the Document variable created
+     *
+     * @param var the variable name that will be used for the Document variable created.
      */
     public void setVar(final String var) {
         this.var = var;
     }
 
-    /** Sets the XMLReader used for parsing */
+    /**
+     * Sets the XMLReader used for parsing
+     *
+     * @param xmlReader the XMLReader used for parsing.
+     */
     public void setXMLReader(final XMLReader xmlReader) {
         this.xmlReader = xmlReader;
     }

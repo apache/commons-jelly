@@ -44,6 +44,13 @@ import org.xml.sax.SAXException;
  */
 public class AssertDocumentsEqualTag extends XMLUnitTagSupport {
 
+    /**
+     * Constructs a new {@code AssertDocumentsEqualTag} instance.
+     */
+    public AssertDocumentsEqualTag() {
+    }
+
+
     private Object actual;
     private Document actualDocument;
 
@@ -122,6 +129,8 @@ public class AssertDocumentsEqualTag extends XMLUnitTagSupport {
     /**
      * Sets the actual XML document which is either a Document, String (of an
      * URI), URI, Reader, or InputStream.
+     *
+     * @param actual the actual XML document which is either a Document, String (of an URI), URI, Reader, or InputStream.
      */
     public void setActual(final Object actual) {
         this.actual = actual;
@@ -130,6 +139,8 @@ public class AssertDocumentsEqualTag extends XMLUnitTagSupport {
     /**
      * Sets the expected XML document which is either a Document, String (of an
      * URI), URI, Reader, or InputStream.
+     *
+     * @param expected the expected XML document which is either a Document, String (of an URI), URI, Reader, or InputStream.
      */
     public void setExpected(final Object expected) {
         this.expected = expected;
@@ -139,6 +150,8 @@ public class AssertDocumentsEqualTag extends XMLUnitTagSupport {
      * Controls whether whitespace differences should be interpreted as
      * differences or not.  The default is {@code false}.  Note that the
      * use of the {@code trim} attribute is crucial here.
+     *
+     * @param ignoreWhitespace the ignore whitespace.
      */
     public void setIgnoreWhitespace(final boolean ignoreWhitespace) {
         this.ignoreWhitespace = ignoreWhitespace;

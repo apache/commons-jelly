@@ -32,8 +32,14 @@ public class JellyInterpreter extends Interpreter {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog( JellyInterpreter.class );
 
+    /**
+     * The Jelly context used to evaluate scripts and expressions.
+     */
     private JellyContext context;
 
+    /**
+     * Constructs a new {@code JellyInterpreter} instance.
+     */
     public JellyInterpreter() {
     }
 
@@ -41,11 +47,19 @@ public class JellyInterpreter extends Interpreter {
      * Converts variables to a beanshell allowable format or hides names that
      * can't be converted, by returning null.
      * For now lets just turn '.' into '_'
+     *
+     * @param name the name to use.
+     * @return the variable name with its namespace prefix converted.
      */
     protected String convertVariableName(final String name) {
         return name.replace('.', '_');
     }
 
+    /**
+     * Gets the jelly context.
+     *
+     * @return the jelly context.
+     */
     public JellyContext getJellyContext() {
         return context;
     }
@@ -67,6 +81,12 @@ public class JellyInterpreter extends Interpreter {
     }
 */
 
+    /**
+     * Sets the jelly context.
+     *
+     * @param context the jelly context.
+     * @throws EvalError if eval error fails.
+     */
     public void setJellyContext(final JellyContext context) throws EvalError {
         this.context = context;
 

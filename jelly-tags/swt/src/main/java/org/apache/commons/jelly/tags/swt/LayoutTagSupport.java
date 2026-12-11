@@ -40,6 +40,11 @@ public abstract class LayoutTagSupport extends UseBeanTag {
 
     private String var;
 
+    /**
+     * Constructs a new {@code LayoutTagSupport} instance.
+     *
+     * @param layoutClass the layout class.
+     */
     public LayoutTagSupport(final Class layoutClass) {
         super(layoutClass);
     }
@@ -52,6 +57,7 @@ public abstract class LayoutTagSupport extends UseBeanTag {
      * @param name is the name of the property
      * @param value The value of the property
      * @return The new value
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Object convertValue(final Object bean, final String name, final Object value)
         throws JellyTagException {
@@ -59,6 +65,8 @@ public abstract class LayoutTagSupport extends UseBeanTag {
     }
 
     /**
+     * Gets the parent widget which this widget will be added to.
+     *
      * @return The parent widget which this widget will be added to.
      */
     public Widget getParentWidget() {
@@ -116,6 +124,8 @@ public abstract class LayoutTagSupport extends UseBeanTag {
      * Sets the name of the variable to use to expose the new Layout object.
      * If this attribute is not set then the parent widget tag will have its
      * layout property set.
+     *
+     * @param var the name of the variable to use to expose the new Layout object.
      */
     public void setVar(final String var) {
         this.var = var;

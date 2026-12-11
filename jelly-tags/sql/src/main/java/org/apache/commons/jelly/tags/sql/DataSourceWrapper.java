@@ -37,6 +37,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class DataSourceWrapper implements DataSource {
 
+    /**
+     * Constructs a new {@code DataSourceWrapper} instance.
+     */
+    public DataSourceWrapper() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(DataSourceWrapper.class);
 
@@ -110,6 +117,14 @@ public class DataSourceWrapper implements DataSource {
         return false;
     }
 
+    /**
+     * Sets the driver class name.
+     *
+     * @param driverClassName the driver class name.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
+     * @throws InstantiationException if the requested object cannot be instantiated.
+     * @throws IllegalAccessException if the constructor or method is not accessible.
+     */
     public void setDriverClassName(final String driverClassName)
         throws ClassNotFoundException, InstantiationException, IllegalAccessException {
 
@@ -121,6 +136,11 @@ public class DataSourceWrapper implements DataSource {
         ClassLoaderUtils.getClassLoader(getClass()).loadClass(driverClassName).newInstance();
     }
 
+    /**
+     * Sets the JDBC URL.
+     *
+     * @param jdbcURL the JDBC URL.
+     */
     public void setJdbcURL(final String jdbcURL) {
         this.jdbcURL = jdbcURL;
     }
@@ -141,10 +161,20 @@ public class DataSourceWrapper implements DataSource {
         throw new SQLException(Resources.getMessage("NOT_SUPPORTED"));
     }
 
+    /**
+     * Sets the password.
+     *
+     * @param password the password.
+     */
     public void setPassword(final String password) {
         this.password = password;
     }
 
+    /**
+     * Sets the user name.
+     *
+     * @param userName the user name.
+     */
     public void setUserName(final String userName) {
         this.userName = userName;
     }

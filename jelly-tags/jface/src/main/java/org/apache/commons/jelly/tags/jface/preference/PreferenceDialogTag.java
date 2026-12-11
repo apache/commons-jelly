@@ -31,11 +31,18 @@ import org.eclipse.swt.widgets.Shell;
  */
 public class PreferenceDialogTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code PreferenceDialogTag} instance.
+     *
+     * @param arg0 the default bean implementation class.
+     */
     public PreferenceDialogTag(final Class arg0) {
         super(arg0);
     }
 
     /**
+     * Gets the preference dialog.
+     *
      * @return PreferenceDialog
      */
     public PreferenceDialog getPreferenceDialog() {
@@ -47,8 +54,10 @@ public class PreferenceDialogTag extends UseBeanTag {
     }
 
     /**
+     * Gets the shell.
+     *
      * @return Shell
-     * @throws JellyTagException
+     * @throws JellyTagException if the requested shell cannot be obtained.
      */
     protected Shell getShell() throws JellyTagException {
         final ApplicationWindowTag tag =

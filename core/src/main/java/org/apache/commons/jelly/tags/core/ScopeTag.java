@@ -28,6 +28,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class ScopeTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ScopeTag} instance.
+     */
+    public ScopeTag() {
+    }
+
+
     // Tag interface
     //-------------------------------------------------------------------------
     @Override

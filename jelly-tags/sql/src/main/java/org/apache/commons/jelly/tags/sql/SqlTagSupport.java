@@ -37,7 +37,13 @@ import org.apache.commons.jelly.tags.Resources;
 
 public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTag {
 
+    /**
+     * The context variable name used to expose the result.
+     */
     protected String var;
+    /**
+     * The scope of the exported result variable.
+     */
     protected String scope = "page";
 
     /*
@@ -45,16 +51,31 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
      * setter methods are implemented by the expression type
      * specific subclasses.
      */
+    /**
+     * The configured data source or data source name.
+     */
     protected Object rawDataSource;
+    /**
+     * Whether a data source was explicitly configured.
+     */
     protected boolean dataSourceSpecified;
+    /**
+     * The SQL statement to execute.
+     */
     protected String sql;
 
     /*
      * Instance variables that are not for attributes
      */
     private List parameters;
+    /**
+     * Whether this statement belongs to an enclosing transaction.
+     */
     protected boolean isPartOfTransaction;
 
+    /**
+     * Constructs a new {@code SqlTagSupport} instance.
+     */
     public SqlTagSupport() {
 		super.setEscapeText(false);
     }
@@ -71,10 +92,20 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
         parameters.add(o);
     }
 
+    /**
+     * Clears the SQL statement parameters.
+     */
     protected void clearParameters() {
         parameters = null;
     }
 
+    /**
+     * Gets the connection.
+     *
+     * @return the connection.
+     * @throws JellyTagException if the requested connection cannot be obtained.
+     * @throws SQLException if the database operation fails.
+     */
     protected Connection getConnection() throws JellyTagException, SQLException {
         // Fix: Add all other mechanisms
         Connection conn = null;
@@ -107,6 +138,8 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
     }
 
     /**
+     * Tests whether any SQL parameters have been supplied.
+     *
      * @return true if there are SQL parameters
      */
     protected boolean hasParameters() {
@@ -116,12 +149,20 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
     /**
      * Sets the SQL DataSource. DataSource can be
      * a String or a DataSource object.
+     *
+     * @param dataSource the SQL DataSource.
      */
     public void setDataSource(final Object dataSource) {
         this.rawDataSource = dataSource;
         this.dataSourceSpecified = true;
     }
 
+    /**
+     * Sets the parameters.
+     *
+     * @param ps the parameters.
+     * @throws SQLException if the database operation fails.
+     */
     protected void setParameters(final PreparedStatement ps)
         throws SQLException {
         if (parameters != null) {
@@ -135,6 +176,8 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
     /**
      * Sets the scope of the variable to hold the
      * result.
+     *
+     * @param scopeName the scope of the variable to hold the result.
      */
     public void setScope(final String scopeName) {
         this.scope = scopeName;
@@ -145,6 +188,8 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
      * query. The statement may contain parameter markers
      * (question marks, ?). If so, the parameter values must
      * be set using nested value elements.
+     *
+     * @param sql the SQL statement to use for the query.
      */
     public void setSql(final String sql) {
         this.sql = sql;
@@ -153,6 +198,8 @@ public abstract class SqlTagSupport extends TagSupport implements SQLExecutionTa
     /**
      * Sets the name of the variable to hold the
      * result.
+     *
+     * @param var the name of the variable to hold the result.
      */
     public void setVar(final String var) {
         this.var = var;

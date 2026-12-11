@@ -25,10 +25,19 @@ import org.apache.commons.jelly.impl.DynamicTagLibrary;
  */
 public abstract class DefineTagSupport extends TagSupport {
 
+    /**
+     * Constructs a new {@code DefineTagSupport} instance.
+     */
+    public DefineTagSupport() {
+    }
+
+
     // Implementation methods
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the current dynamic tag library instance or throws a JellyException if one is not available.
+     *
      * @return The current dynamic tag library instance or throws a JellyException
      * if one is not available
      */

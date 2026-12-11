@@ -42,9 +42,17 @@ public class TaglibTag extends TagSupport {
     /** Whether or not inheritance is enabled */
     private boolean inherit = true;
 
+    /**
+     * Constructs a new {@code TaglibTag} instance.
+     */
     public TaglibTag() {
     }
 
+    /**
+     * Constructs a new {@code TaglibTag} instance.
+     *
+     * @param uri the namespace URI.
+     */
     public TaglibTag(final String uri) {
         this.uri = uri;
     }
@@ -67,12 +75,22 @@ public class TaglibTag extends TagSupport {
         tagLibrary = null;
     }
 
+    /**
+     * Gets the tag library.
+     *
+     * @return the tag library.
+     */
     public DynamicTagLibrary getTagLibrary() {
         return tagLibrary;
     }
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the namespace URI.
+     *
+     * @return the namespace URI.
+     */
     public String getUri() {
         return uri;
     }
@@ -101,6 +119,8 @@ public class TaglibTag extends TagSupport {
 
     /**
      * Sets the namespace URI to register this new dynamic tag library with
+     *
+     * @param uri the namespace URI to register this new dynamic tag library with.
      */
     public void setUri(final String uri) {
         this.uri = uri;

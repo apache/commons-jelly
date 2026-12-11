@@ -30,6 +30,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class JellyBeanTag extends BeanTag {
 
+    /**
+     * Constructs a new {@code JellyBeanTag} instance.
+     */
+    public JellyBeanTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(JellyBeanTag.class);
 
@@ -56,6 +63,8 @@ public class JellyBeanTag extends BeanTag {
     }
 
     /**
+     * Gets the method name to use, which defaults to 'run' for Runnable objects.
+     *
      * @return The method name to use, which defaults to 'run' for Runnable
      * objects
      */
@@ -74,6 +83,8 @@ public class JellyBeanTag extends BeanTag {
      * This defaults to "run" so that Runnable objects can be
      * invoked, but this property can be set to whatever is required,
      * such as "execute" or "invoke"
+     *
+     * @param method the name of the method to invoke on the bean.
      */
     public void setMethod(final String method) {
         this.method = method;

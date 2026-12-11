@@ -23,6 +23,13 @@ package org.apache.commons.jelly.tags.fmt;
  */
 public class Config {
 
+    /**
+     * Constructs a new {@code Config} instance.
+     */
+    public Config() {
+    }
+
+
     /*
      * I18N/Formatting actions related configuration data
      */

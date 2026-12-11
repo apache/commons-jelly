@@ -51,6 +51,13 @@ public class ForEachTag extends TagSupport {
         private boolean first;
         private boolean last;
 
+        /**
+         * Constructs a new {@code LoopStatus} instance.
+         *
+         * @param begin the begin.
+         * @param end the end.
+         * @param step the step.
+         */
         public LoopStatus(final Integer begin, final Integer end, final Integer step) {
             this.begin = begin;
             this.end = end;
@@ -122,6 +129,8 @@ public class ForEachTag extends TagSupport {
         }
 
         /**
+         * Sets the count.
+         *
          * @param count The count to set.
          */
         public void setCount(final int count) {
@@ -129,6 +138,8 @@ public class ForEachTag extends TagSupport {
         }
 
         /**
+         * Sets the current.
+         *
          * @param current The current to set.
          */
         public void setCurrent(final Object current) {
@@ -136,6 +147,8 @@ public class ForEachTag extends TagSupport {
         }
 
         /**
+         * Sets the first.
+         *
          * @param first The first to set.
          */
         public void setFirst(final boolean first) {
@@ -143,6 +156,8 @@ public class ForEachTag extends TagSupport {
         }
 
         /**
+         * Sets the index.
+         *
          * @param index The index to set.
          */
         public void setIndex(final int index) {
@@ -150,6 +165,8 @@ public class ForEachTag extends TagSupport {
         }
 
         /**
+         * Sets the last.
+         *
          * @param last The last to set.
          */
         public void setLast(final boolean last) {
@@ -192,6 +209,9 @@ public class ForEachTag extends TagSupport {
 
     // Tag interface
 
+    /**
+     * Constructs a new {@code ForEachTag} instance.
+     */
     public ForEachTag() {
     }
 
@@ -319,19 +339,28 @@ public class ForEachTag extends TagSupport {
         }
     }
 
-    /** Sets the starting index value
+    /**
+     * Sets the starting index value
+     *
+     * @param begin the starting index value.
      */
     public void setBegin(final int begin) {
         this.begin = begin;
     }
 
-    /** Sets the ending index value
+    /**
+     * Sets the ending index value
+     *
+     * @param end the ending index value.
      */
     public void setEnd(final int end) {
         this.end = end;
     }
 
-    /** Sets the variable name to export the current index counter to
+    /**
+     * Sets the variable name to export the current index counter to
+     *
+     * @param indexVar the variable name to export the current index counter to.
      */
     public void setIndexVar(final String indexVar) {
         this.indexVar = indexVar;
@@ -341,18 +370,26 @@ public class ForEachTag extends TagSupport {
      * Sets the expression used to iterate over.
      * This expression could resolve to an Iterator, Collection, Map, Array,
      * Enumeration or comma separated String.
+     *
+     * @param items the expression used to iterate over.
      */
     public void setItems(final Expression items) {
         this.items = items;
     }
 
-    /** Sets the index increment step
+    /**
+     * Sets the index increment step
+     *
+     * @param step the index increment step.
      */
     public void setStep(final int step) {
         this.step = step;
     }
 
-    /** Sets the variable name to export for the item being iterated over
+    /**
+     * Sets the variable name to export for the item being iterated over
+     *
+     * @param var the variable name to export for the item being iterated over.
      */
     public void setVar(final String var) {
         this.var = var;
@@ -363,14 +400,16 @@ public class ForEachTag extends TagSupport {
      * The status is an implementation of the JSTL LoopTagStatus interface that provides
      * the following bean properties:
      * <ul>
-     *   <li>current - the current value of the loop items being iterated</li>
-     *   <li>index   - the current index of the items being iterated</li>
-     *   <li>first   - true if this is the first iteration, false otherwise</li>
-     *   <li>last    - true if this is the last iteration, false otherwise</li>
-     *   <li>begin   - the starting index of the loop</li>
-     *   <li>step    - the stepping value of the loop</li>
-     *   <li>end     - the end index of the loop</li>
+     * <li>current - the current value of the loop items being iterated</li>
+     * <li>index   - the current index of the items being iterated</li>
+     * <li>first   - true if this is the first iteration, false otherwise</li>
+     * <li>last    - true if this is the last iteration, false otherwise</li>
+     * <li>begin   - the starting index of the loop</li>
+     * <li>step    - the stepping value of the loop</li>
+     * <li>end     - the end index of the loop</li>
      * </ul>
+     *
+     * @param var the variable name to export the current status to.
      */
     public void setVarStatus(final String var) {
         this.statusVar = var;

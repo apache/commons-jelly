@@ -19,5 +19,11 @@ package org.apache.commons.jelly.tags.core;
 /** Interface for classes that support {@link ArgTag} children.
   */
 public interface ArgTagParent {
+    /**
+     * Adds a typed argument to the enclosing invocation.
+     *
+     * @param type the value type.
+     * @param value the value to use.
+     */
     void addArgument(Class type, Object value);
 }

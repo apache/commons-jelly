@@ -77,6 +77,9 @@ public class TagScript implements Script {
     private static final Log log = LogFactory.getLog(TagScript.class);
 
     /**
+     * Creates a tag script for the given tag class.
+     *
+     * @param tagClass the tag implementation class.
      * @return A new TagScript based on whether
      * the given Tag class is a bean tag or DynaTag
      */
@@ -135,15 +138,27 @@ public class TagScript implements Script {
      */
     private final Map threadLocalTagCache = Collections.synchronizedMap(new WeakHashMap());
 
+    /**
+     * Constructs a new {@code TagScript} instance.
+     */
     public TagScript() {
     }
 
+    /**
+     * Constructs a new {@code TagScript} instance.
+     *
+     * @param tagFactory the tag factory.
+     */
     public TagScript(final TagFactory tagFactory) {
         this.tagFactory = tagFactory;
     }
 
-    /** Add an initialization attribute for the tag.
+    /**
+     * Add an initialization attribute for the tag.
      * This method must be called after the setTag() method
+     *
+     * @param name the name to use.
+     * @param expression the expression to evaluate.
      */
     public void addAttribute(final String name, final Expression expression) {
         if (log.isDebugEnabled()) {
@@ -152,8 +167,14 @@ public class TagScript implements Script {
         attributes.put(name, new ExpressionAttribute(name, expression));
     }
 
-    /** Add an initialization attribute for the tag.
+    /**
+     * Add an initialization attribute for the tag.
      * This method must be called after the setTag() method
+     *
+     * @param name the name to use.
+     * @param prefix the namespace prefix.
+     * @param nsURI the namespace URI.
+     * @param expression the expression to evaluate.
      */
     public void addAttribute(String name, final String prefix, final String nsURI, final Expression expression) {
         if (log.isDebugEnabled()) {
@@ -165,6 +186,11 @@ public class TagScript implements Script {
         attributes.put(name, new ExpressionAttribute(name, prefix, nsURI, expression));
     }
 
+    /**
+     * Copies this script location to a location-aware object.
+     *
+     * @param locationAware the object receiving the script location.
+     */
     protected void applyLocation(final LocationAware locationAware) {
         if (locationAware.getLineNumber() == -1) {
             locationAware.setColumnNumber(columnNumber);
@@ -199,6 +225,10 @@ public class TagScript implements Script {
 
     /**
      * Compiles a newly created tag if required, sets its parent and body.
+     *
+     * @param tag the tag.
+     * @param context the Jelly execution context.
+     * @throws JellyException if the script cannot be processed.
      */
     protected void configureTag(final Tag tag, final JellyContext context) throws JellyException {
     	tag.setTagLib(tagLibrary);
@@ -226,6 +256,8 @@ public class TagScript implements Script {
      *
      * @param value is the value to be converted. This will not be null
      * @param requiredType The type that the value should be converted to
+     * @return the value converted to the requested type.
+     * @throws JellyException if the script cannot be processed.
      */
     protected Object convertType(final Object value, final Class requiredType)
         throws JellyException {
@@ -243,6 +275,9 @@ public class TagScript implements Script {
 
     /**
      * Creates a new Jelly exception, adorning it with location information
+     *
+     * @param reason the reason.
+     * @return the new jelly exception.
      */
     protected JellyException createJellyException(final String reason) {
         return new JellyException(
@@ -252,6 +287,10 @@ public class TagScript implements Script {
 
     /**
      * Creates a new Jelly exception, adorning it with location information
+     *
+     * @param reason the reason.
+     * @param cause the underlying cause.
+     * @return the new jelly exception.
      */
     protected JellyException createJellyException(final String reason, final Exception cause) {
         if (cause instanceof JellyException) {
@@ -278,6 +317,9 @@ public class TagScript implements Script {
     /**
      * Factory method to create a new Tag instance.
      * The default implementation is to delegate to the TagFactory
+     *
+     * @return the new tag.
+     * @throws JellyException if the script cannot be processed.
      */
     protected Tag createTag() throws JellyException {
         if ( tagFactory != null) {
@@ -288,6 +330,9 @@ public class TagScript implements Script {
 
     /**
      * End the new namespace prefixes mapped for the current element
+     *
+     * @param output the XML output destination.
+     * @throws SAXException if XML processing fails.
      */
     protected void endNamespacePrefixes(final XMLOutput output) throws SAXException {
         if ( tagNamespacesMap != null ) {
@@ -299,6 +344,8 @@ public class TagScript implements Script {
     }
 
     /**
+     * Gets the column number of the tag.
+     *
      * @return The column number of the tag
      */
     public int getColumnNumber() {
@@ -306,6 +353,8 @@ public class TagScript implements Script {
     }
 
     /**
+     * Gets the element name which caused the problem.
+     *
      * @return The element name which caused the problem
      */
     public String getElementName() {
@@ -313,6 +362,8 @@ public class TagScript implements Script {
     }
 
 	/**
+     * Gets the Jelly file which caused the problem.
+     *
      * @return The Jelly file which caused the problem
      */
     public String getFileName() {
@@ -331,6 +382,8 @@ public class TagScript implements Script {
     }
 
     /**
+     * Gets the line number of the tag.
+     *
      * @return The line number of the tag
      */
     public int getLineNumber() {
@@ -392,7 +445,11 @@ public class TagScript implements Script {
     }
 
     /**
+     * Gets the tag to be evaluated, creating it lazily if required.
+     *
+     * @param context the Jelly execution context.
      * @return The tag to be evaluated, creating it lazily if required.
+     * @throws JellyException if the script cannot be processed.
      */
     public Tag getTag(final JellyContext context) throws JellyException {
         final Thread t = Thread.currentThread();
@@ -424,8 +481,10 @@ public class TagScript implements Script {
     }
 
     /**
-	 * @return The tagLibrary
-	 */
+     * Gets the tagLibrary.
+     *
+     * @return The tagLibrary
+     */
 	public TagLibrary getTagLibrary() {
 		return tagLibrary;
 	}
@@ -436,6 +495,9 @@ public class TagScript implements Script {
      * while adding line number information etc.
      *
      * Is this method wise?
+     *
+     * @param e the exception being reported.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void handleException(final Error e) throws Error, JellyTagException {
         if (log.isTraceEnabled()) {
@@ -453,6 +515,9 @@ public class TagScript implements Script {
      * A helper method to handle this non-Jelly exception.
      * This method will rethrow the exception, wrapped in a JellyException
      * while adding line number information etc.
+     *
+     * @param e the exception being reported.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void handleException(final Exception e) throws JellyTagException {
         if (log.isTraceEnabled()) {
@@ -482,6 +547,9 @@ public class TagScript implements Script {
      * A helper method to handle this Jelly exception.
      * This method adorns the JellyException with location information
      * such as adding line number information etc.
+     *
+     * @param e the exception being reported.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void handleException(final JellyException e) throws JellyTagException {
         if (log.isTraceEnabled()) {
@@ -497,6 +565,9 @@ public class TagScript implements Script {
      * A helper method to handle this Jelly exception.
      * This method adorns the JellyException with location information
      * such as adding line number information etc.
+     *
+     * @param e the exception being reported.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void handleException(final JellyTagException e) throws JellyTagException {
         if (log.isTraceEnabled()) {
@@ -597,6 +668,8 @@ public class TagScript implements Script {
 
     /**
      * Sets the column number of the tag
+     *
+     * @param columnNumber the column number of the tag.
      */
     public void setColumnNumber(final int columnNumber) {
         this.columnNumber = columnNumber;
@@ -604,8 +677,9 @@ public class TagScript implements Script {
 
     /**
      * Sets the context's root and current URL if not present
-     * @param context
-     * @throws JellyTagException
+     *
+     * @param context the context's root and current URL if not present.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void setContextURLs(final JellyContext context) throws JellyTagException {
         if ((context.getCurrentURL() == null || context.getRootURL() == null) && scriptURL != null)
@@ -624,6 +698,8 @@ public class TagScript implements Script {
 
     /**
      * Sets the element name which caused the problem
+     *
+     * @param elementName the element name which caused the problem.
      */
     public void setElementName(final String elementName) {
         this.elementName = elementName;
@@ -632,6 +708,8 @@ public class TagScript implements Script {
 
     /**
      * Sets the Jelly file which caused the problem
+     *
+     * @param fileName the Jelly file which caused the problem.
      */
     public void setFileName(final String fileName) {
         this.fileName = fileName;
@@ -645,6 +723,8 @@ public class TagScript implements Script {
 
     /**
      * Sets the line number of the tag
+     *
+     * @param lineNumber the line number of the tag.
      */
     public void setLineNumber(final int lineNumber) {
         this.lineNumber = lineNumber;
@@ -661,6 +741,8 @@ public class TagScript implements Script {
     /**
      * Configures this TagScript from the SAX Locator, setting the column
      * and line numbers
+     *
+     * @param locator the locator.
      */
     public void setLocator(final Locator locator) {
         setLineNumber( locator.getLineNumber() );
@@ -686,6 +768,9 @@ public class TagScript implements Script {
     /**
      * Allows the script to set the tag instance to be used, such as in a StaticTagScript
      * when a StaticTag is switched with a DynamicTag
+     *
+     * @param tag the tag.
+     * @param context the Jelly execution context.
      */
     protected void setTag(final Tag tag, final JellyContext context) {
         final Thread t = Thread.currentThread();
@@ -709,8 +794,10 @@ public class TagScript implements Script {
     }
 
     /**
-	 * @param tagLibrary The tagLibrary to set
-	 */
+     * Sets the tag library.
+     *
+     * @param tagLibrary The tagLibrary to set
+     */
 	public void setTagLibrary(final TagLibrary tagLibrary) {
 		this.tagLibrary = tagLibrary;
 	}
@@ -718,6 +805,8 @@ public class TagScript implements Script {
     /**
      * Sets the optional namespaces prefix to URI map of
      * the namespaces attached to this Tag
+     *
+     * @param tagNamespacesMap the optional namespaces prefix to URI map of the namespaces attached to this Tag.
      */
     public void setTagNamespacesMap(Map tagNamespacesMap) {
         // lets check that this is a thread-safe map
@@ -729,6 +818,9 @@ public class TagScript implements Script {
 
     /**
      * Output the new namespace prefixes used for this element
+     *
+     * @param output the XML output destination.
+     * @throws SAXException if XML processing fails.
      */
     protected void startNamespacePrefixes(final XMLOutput output) throws SAXException {
         if ( tagNamespacesMap != null ) {

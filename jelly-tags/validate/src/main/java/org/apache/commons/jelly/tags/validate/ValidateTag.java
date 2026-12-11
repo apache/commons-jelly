@@ -37,6 +37,13 @@ import org.xml.sax.helpers.AttributesImpl;
  */
 public class ValidateTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ValidateTag} instance.
+     */
+    public ValidateTag() {
+    }
+
+
     /** The verifier that this tag will use */
     private Verifier verifier;
 
@@ -115,6 +122,8 @@ public class ValidateTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the ErrorHandler used when validating.
+     *
      * @return The ErrorHandler used when validating
      */
     public ErrorHandler getErrorHandler() {
@@ -125,6 +134,8 @@ public class ValidateTag extends TagSupport {
      * Processes whether or not the document is valid.
      * Derived classes can overload this method to do different things, such
      * as to throw assertion exceptions etc.
+     *
+     * @param valid the valid.
      */
     protected void handleValid(final boolean valid) {
         if (var != null ) {
@@ -135,6 +146,11 @@ public class ValidateTag extends TagSupport {
 
     /**
      * Outputs the given validation exception as XML to the output
+     *
+     * @param output the XML output destination.
+     * @param name the name to use.
+     * @param e the exception being reported.
+     * @throws SAXException if XML processing fails.
      */
     protected void outputException(final XMLOutput output, final String name, final SAXParseException e) throws SAXException {
         final AttributesImpl attributes = new AttributesImpl();
@@ -169,6 +185,8 @@ public class ValidateTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param errorHandler the SAX ErrorHandler which is used to capture XML validation events.
      */
     public void setErrorHandler(final ErrorHandler errorHandler) {
         this.errorHandler = errorHandler;
@@ -184,6 +202,8 @@ public class ValidateTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param var the name of the variable that will contain a boolean flag for whether or not the XML is valid.
      */
     public void setVar(final String var) {
         this.var = var;
@@ -194,6 +214,8 @@ public class ValidateTag extends TagSupport {
      * <p>
      * jelly:required
      * </p>
+     *
+     * @param verifier the schema Verifier that this tag will use to verify its body.
      */
     public void setVerifier(final Verifier verifier) {
         this.verifier = verifier;

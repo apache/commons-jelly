@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class UtilTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code UtilTagLibrary} instance.
+     */
     public UtilTagLibrary() {
         registerTag("available", AvailableTag.class);
         registerTag("file", FileTag.class);

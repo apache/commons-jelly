@@ -36,6 +36,13 @@ import org.xml.sax.SAXException;
  */
 public class UnmarshallTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code UnmarshallTag} instance.
+     */
+    public UnmarshallTag() {
+    }
+
+
     private String packages;
     private String var;
 
@@ -69,16 +76,28 @@ public class UnmarshallTag extends TagSupport {
 
     }
 
+    /**
+     * Gets the packages.
+     *
+     * @return the packages.
+     */
     public String getPackages() {
         return packages;
     }
 
+    /**
+     * Gets the var.
+     *
+     * @return the var.
+     */
     public String getVar() {
         return var;
     }
 
     /**
      * Defines the generated objects to which the XML should be unmarshalled.
+     *
+     * @param packages the packages.
      */
     public void setPackages(final String packages) {
         this.packages = packages;
@@ -87,6 +106,8 @@ public class UnmarshallTag extends TagSupport {
     /**
      * Sets the name of the jelly variable to which
      * the unmarshalled java object should be bound.
+     *
+     * @param var the name of the jelly variable to which the unmarshalled java object should be bound.
      */
     public void setVar(final String var) {
         this.var = var;

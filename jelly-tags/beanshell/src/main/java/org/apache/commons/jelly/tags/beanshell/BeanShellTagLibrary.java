@@ -25,6 +25,9 @@ public class BeanShellTagLibrary extends CoreTagLibrary {
 
     private final ExpressionFactory expressionFactory = new BeanShellExpressionFactory();
 
+    /**
+     * Constructs a new {@code BeanShellTagLibrary} instance.
+     */
     public BeanShellTagLibrary() {
         registerTag("script", ScriptTag.class);
     }

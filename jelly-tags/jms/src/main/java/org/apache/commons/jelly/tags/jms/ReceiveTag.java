@@ -35,6 +35,9 @@ public class ReceiveTag extends MessageOperationTag {
     private String var;
     private long timeout = -1L;
 
+    /**
+     * Constructs a new {@code ReceiveTag} instance.
+     */
     public ReceiveTag() {
     }
 
@@ -79,12 +82,22 @@ public class ReceiveTag extends MessageOperationTag {
         onMessage( message );
     }
 
+    /**
+     * Gets the timeout.
+     *
+     * @return the timeout.
+     */
     public long getTimeout() {
         return timeout;
     }
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the var.
+     *
+     * @return the var.
+     */
     public String getVar() {
         return var;
     }
@@ -92,6 +105,8 @@ public class ReceiveTag extends MessageOperationTag {
     /**
      * A strategy method which processes the incoming message, allowing derived classes
      * to implement different processing methods
+     *
+     * @param message the diagnostic message.
      */
     protected void onMessage( final Message message ) {
         if ( message != null ) {
@@ -105,6 +120,8 @@ public class ReceiveTag extends MessageOperationTag {
     /**
      * Sets the timeout period in milliseconds to wait for a message. A value
      * of -1 will wait forever for a message.
+     *
+     * @param timeout the timeout period in milliseconds to wait for a message.
      */
     public void setTimeout(final long timeout) {
         this.timeout = timeout;
@@ -116,6 +133,8 @@ public class ReceiveTag extends MessageOperationTag {
     /**
      * Sets the variable name to create for the received message, which will be null if no
      * message could be returned in the given time period.
+     *
+     * @param var the variable name to create for the received message, which will be null if no message could be returned in the given time period.
      */
     public void setVar(final String var) {
         this.var = var;

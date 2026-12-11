@@ -30,6 +30,13 @@ import java.util.Map;
 
 public abstract class MapTagSupport extends DynaTagSupport {
 
+    /**
+     * Constructs a new {@code MapTagSupport} instance.
+     */
+    public MapTagSupport() {
+    }
+
+
     private Map map;
 
     /**
@@ -37,6 +44,11 @@ public abstract class MapTagSupport extends DynaTagSupport {
      * implementation used by this tag
      */
 
+    /**
+     * Creates the map used to store tag attributes.
+     *
+     * @return the new map.
+     */
     protected Map createAttributes() {
         return new HashMap();
     }
@@ -44,6 +56,8 @@ public abstract class MapTagSupport extends DynaTagSupport {
     /**
      * Helper method which allows derived tags to access the attributes
      * associated with this tag
+     *
+     * @return the attributes.
      */
     protected Map getAttributes() {
         if (map == null) {

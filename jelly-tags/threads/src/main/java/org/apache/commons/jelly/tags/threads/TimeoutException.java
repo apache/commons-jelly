@@ -22,6 +22,11 @@ package org.apache.commons.jelly.tags.threads;
  */
 
 public class TimeoutException extends RuntimeException {
+    /**
+     * Constructs a new {@code TimeoutException} instance.
+     *
+     * @param message the diagnostic message.
+     */
     public TimeoutException(final String message) {
         super(message);
     }

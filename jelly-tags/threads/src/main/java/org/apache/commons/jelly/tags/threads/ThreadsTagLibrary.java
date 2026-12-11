@@ -24,6 +24,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 
 public class ThreadsTagLibrary extends TagLibrary {
+    /**
+     * Constructs a new {@code ThreadsTagLibrary} instance.
+     */
     public ThreadsTagLibrary() {
         registerTag("thread", ThreadTag.class);
         registerTag("interrupt", InterruptTag.class);

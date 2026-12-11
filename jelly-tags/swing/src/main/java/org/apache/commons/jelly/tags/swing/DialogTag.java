@@ -39,6 +39,9 @@ public class DialogTag extends UseBeanTag implements ContainerTag {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(DialogTag.class);
 
+    /**
+     * Constructs a new {@code DialogTag} instance.
+     */
     public DialogTag() {
         super(JDialog.class);
     }

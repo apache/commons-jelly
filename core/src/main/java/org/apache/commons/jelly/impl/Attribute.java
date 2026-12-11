@@ -33,6 +33,9 @@ public class Attribute {
     /** Whether this attribute is required */
     private boolean required;
 
+    /**
+     * Constructs a new {@code Attribute} instance.
+     */
     public Attribute() {
     }
 

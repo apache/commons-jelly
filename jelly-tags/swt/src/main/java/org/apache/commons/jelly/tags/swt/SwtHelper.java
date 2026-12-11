@@ -30,12 +30,24 @@ import org.apache.commons.logging.LogFactory;
  */
 public class SwtHelper extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code SwtHelper} instance.
+     */
+    public SwtHelper() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(SwtHelper.class);
 
     /**
+     * Gets the code for the given word or zero if the word doesn't match a valid style.
+     *
+     * @param constantClass the constant class.
+     * @param text the text to process.
      * @return The code for the given word or zero if the word doesn't match a
      * valid style
+     * @throws JellyTagException if the requested int cannot be obtained.
      */
     public static int getStyleCode(final Class constantClass,final String text) throws JellyTagException {
         try {
@@ -57,6 +69,7 @@ public class SwtHelper extends UseBeanTag {
      * @param constantClass is the type to look for static fields
      * @param text is a comma delimited text value such as "border, resize"
      * @return The int code
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public static int parseStyle(final Class constantClass, final String text) throws JellyTagException {
         return parseStyle(constantClass, text, true);
@@ -70,8 +83,8 @@ public class SwtHelper extends UseBeanTag {
      * @param text is a comma delimited text value such as "border, resize"
      * @param toUpperCase is whether the text should be converted to upper case
      * before its compared against the reflection fields
-     *
      * @return The int code
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public static int parseStyle(final Class constantClass, String text, final boolean toUpperCase) throws JellyTagException{
         int answer = 0;

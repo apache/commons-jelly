@@ -31,13 +31,17 @@ import org.eclipse.swt.widgets.Widget;
 public class JFaceLayoutDataTag extends LayoutDataTag {
 
     /**
-     * @param layoutDataClass
+     * Constructs a new {@code JFaceLayoutDataTag} instance.
+     *
+     * @param layoutDataClass the layout data class.
      */
     public JFaceLayoutDataTag(final Class layoutDataClass) {
         super(layoutDataClass);
     }
 
     /**
+     * Gets the parent window.
+     *
      * @return The parent window
      */
     public Window getParentWindow() {

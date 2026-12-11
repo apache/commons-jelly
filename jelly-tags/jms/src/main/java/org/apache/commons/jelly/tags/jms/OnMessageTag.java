@@ -39,6 +39,9 @@ public class OnMessageTag extends TagSupport {
 
     private String var = "message";
 
+    /**
+     * Constructs a new {@code OnMessageTag} instance.
+     */
     public OnMessageTag() {
     }
 
@@ -75,6 +78,8 @@ public class OnMessageTag extends TagSupport {
     /**
      * Sets the name of the variable used to make the JMS message available to this tags
      * body when a message is received.
+     *
+     * @param var the name of the variable used to make the JMS message available to this tags body when a message is received.
      */
     public void setVar(final String var) {
         this.var = var;

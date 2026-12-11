@@ -28,7 +28,18 @@ import bsh.EvalError;
 public class BeanShellExpressionFactory implements ExpressionFactory {
 
     /**
+     * Constructs a new {@code BeanShellExpressionFactory} instance.
+     */
+    public BeanShellExpressionFactory() {
+    }
+
+
+    /**
      * A helper method to return the JellyInterpreter for the given JellyContext
+     *
+     * @param context the Jelly execution context.
+     * @return the interpreter.
+     * @throws EvalError if eval error fails.
      */
     public static JellyInterpreter getInterpreter(final JellyContext context) throws EvalError {
 

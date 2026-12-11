@@ -192,6 +192,10 @@ public class JellyContext {
     /**
      * Attempts to parse the script from the given InputSource using the
      * {@link #getResource} method then returns the compiled script.
+     *
+     * @param source the input source.
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be processed.
      */
     public Script compileScript(final InputSource source) throws JellyException {
         final XMLParser parser = getXMLParser();
@@ -210,6 +214,10 @@ public class JellyContext {
     /**
      * Attempts to parse the script from the given uri using the
      * {@link #getResource} method then returns the compiled script.
+     *
+     * @param uri the namespace URI.
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be processed.
      */
     public Script compileScript(final String uri) throws JellyException {
         final XMLParser parser = getXMLParser();
@@ -231,6 +239,10 @@ public class JellyContext {
     /**
      * Attempts to parse the script from the given URL using the
      * {@link #getResource} method then returns the compiled script.
+     *
+     * @param url the resource URL.
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be processed.
      */
     public Script compileScript(final URL url) throws JellyException {
         final XMLParser parser = getXMLParser();
@@ -248,17 +260,20 @@ public class JellyContext {
 
     /**
      * Factory method to create a new child of this context
+     *
+     * @return the new jelly context.
      */
     protected JellyContext createChildContext() {
         return new JellyContext(this);
     }
 
     /**
-     * @return A new relative URL from the given root and with the addition of the
-     * extra relative URI
+     * Resolves a relative URI against a root URL.
      *
      * @param rootURL is the root context from which the relative URI will be applied
      * @param relativeURI is the relative URI (without a leading "/")
+     * @return A new relative URL from the given root and with the addition of the
+     * extra relative URI
      * @throws MalformedURLException if the URL is invalid.
      */
     protected URL createRelativeURL(final URL rootURL, final String relativeURI)
@@ -278,6 +293,8 @@ public class JellyContext {
     /**
      * Factory method to allow JellyContext implementations to overload how an XMLParser
      * is created - such as to overload what the default ExpressionFactory should be.
+     *
+     * @return the new XML parser.
      */
     protected XMLParser createXMLParser() {
         return new XMLParser(allowDtdToCallExternalEntities);
@@ -288,8 +305,9 @@ public class JellyContext {
      * If this context does not contain the variable, then its parent is used and then its parent
      * and so forth until the context with no parent is found.
      *
+     * @param name the name to use.
      * @return The value of the variable in this or one of its descendant contexts or null
-     *  if the variable could not be found.
+     * if the variable could not be found.
      */
     public Object findVariable(final String name) {
         Object answer = variables.get(name);
@@ -319,18 +337,25 @@ public class JellyContext {
      * <ul>
      * <li>The class loader set by {@code setClassLoader()}, if any</li>
      * <li>The thread context class loader, if it exists and the
-     *     {@code useContextClassLoader} property is set to true</li>
+     * {@code useContextClassLoader} property is set to true</li>
      * <li>The class loader used to load the XMLParser class itself.</li>
      * </ul>
+     *
+     * @return the class loader to be used for instantiating application objects when required. This is determined based upon the following rules: <ul> <li>The
+     * class loader set by {@code setClassLoader()}, if any</li> <li>The thread context class loader, if it exists and the {@code useContextClassLoader}
+     * property is set to true</li> <li>The class loader used to load the XMLParser class itself.</li> </ul>.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, useContextClassLoader, getClass());
     }
 
     /**
+     * Gets the current URL context of the current script that is executing. This URL context is used to deduce relative scripts when relative URIs are used in
+     * calls to {@link #getResource} to process relative scripts.
+     *
      * @return The current URL context of the current script that is executing.
-     *  This URL context is used to deduce relative scripts when relative URIs are
-     *  used in calls to {@link #getResource} to process relative scripts.
+     * This URL context is used to deduce relative scripts when relative URIs are
+     * used in calls to {@link #getResource} to process relative scripts.
      */
     public URL getCurrentURL() {
         return currentURL;
@@ -338,6 +363,10 @@ public class JellyContext {
 
     /**
      * Strips off the name of a script to create a new context URL
+     *
+     * @param source the input source.
+     * @return the jelly context URL.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     protected URL getJellyContextURL(final InputSource source) throws MalformedURLException {
         String text = source.getSystemId();
@@ -352,6 +381,10 @@ public class JellyContext {
 
     /**
      * Strips off the name of a script to create a new context URL
+     *
+     * @param url the resource URL.
+     * @return the jelly context URL.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     protected URL getJellyContextURL(final URL url) throws MalformedURLException {
         String text = url.toString();
@@ -361,6 +394,8 @@ public class JellyContext {
     }
 
     /**
+     * Gets the parent context for this context.
+     *
      * @return The parent context for this context
      */
     public JellyContext getParent() {
@@ -368,13 +403,19 @@ public class JellyContext {
     }
 
     /**
-     * Returns a URL for the given resource from the specified path.
+     * Gets a URL for the given resource from the specified path.
      * If the uri starts with "/" then the path is taken as relative to
      * the current context root.
      * If the uri is a well formed URL then it is used.
      * If the uri is a file that exists and can be read then it is used.
      * Otherwise the uri is interpreted as relative to the current context (the
      * location of the current script).
+     *
+     * @param uri the namespace URI.
+     * @return a URL for the given resource from the specified path. If the uri starts with "/" then the path is taken as relative to the current context root.
+     * If the uri is a well formed URL then it is used. If the uri is a file that exists and can be read then it is used. Otherwise the uri is interpreted as
+     * relative to the current context (the location of the current script).
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public URL getResource(final String uri) throws MalformedURLException {
         if (uri.startsWith("/")) {
@@ -401,8 +442,9 @@ public class JellyContext {
      * is used. Otherwise the uri is interpreted as relative to the current
      * context (the location of the current script).
      *
+     * @param uri the namespace URI.
      * @return null if this resource could not be loaded, otherwise the resources
-     *  input stream is returned.
+     * input stream is returned.
      */
     public InputStream getResourceAsStream(final String uri) {
         try {
@@ -420,15 +462,22 @@ public class JellyContext {
     }
 
     /**
+     * Gets the current root context URL from which all absolute resource URIs will be relative to. For example in a web application the root URL will map to
+     * the web directory which contains the WEB-INF directory.
+     *
      * @return The current root context URL from which all absolute resource URIs
-     *  will be relative to. For example in a web application the root URL will
-     *  map to the web directory which contains the WEB-INF directory.
+     * will be relative to. For example in a web application the root URL will
+     * map to the web directory which contains the WEB-INF directory.
      */
     public URL getRootURL() {
         return rootURL;
     }
 
     /**
+     * Gets the scope of the given name, such as the 'parent' scope. If Jelly is used in a Servlet situation then 'request', 'session' and 'application' are
+     * other names for scopes.
+     *
+     * @param name the name to use.
      * @return The scope of the given name, such as the 'parent' scope.
      * If Jelly is used in a Servlet situation then 'request', 'session' and 'application' are other names
      * for scopes
@@ -456,6 +505,9 @@ public class JellyContext {
     }
 
     /**
+     * Gets the TagLibrary for the given namespace URI or null if one could not be found.
+     *
+     * @param namespaceURI the namespace URI.
      * @return The TagLibrary for the given namespace URI or null if one could not be found
      */
     public TagLibrary getTagLibrary(final String namespaceURI) {
@@ -507,12 +559,19 @@ public class JellyContext {
 
     /**
      * Gets the boolean as to whether the context classloader should be used.
+     *
+     * @return {@code true} if the thread context class loader is used; {@code false} otherwise.
      */
     public boolean getUseContextClassLoader() {
         return useContextClassLoader;
     }
 
-    /** @return The value of the given variable name */
+    /**
+     * Gets the value of the given variable name.
+     *
+     * @param name the name to use.
+     * @return The value of the given variable name
+     */
     public Object getVariable(final String name) {
         Object value = variables.get(name);
         final boolean definedHere = value != null || variables.containsKey(name);
@@ -537,10 +596,12 @@ public class JellyContext {
     }
 
     /**
-     * @return The value of the given variable name in the given variable scope
+     * Gets the value of the given variable name in the given variable scope.
+     *
      * @param name is the name of the variable
      * @param scopeName is the optional scope name such as 'parent'. For servlet environments
      * this could be 'application', 'session' or 'request'.
+     * @return The value of the given variable name in the given variable scope
      */
     public Object getVariable(final String name, final String scopeName) {
         final JellyContext scope = getScope(scopeName);
@@ -551,6 +612,8 @@ public class JellyContext {
     }
 
     /**
+     * Gets an Iterator over the current variable names in this context.
+     *
      * @return An Iterator over the current variable names in this
      * context
      */
@@ -559,6 +622,8 @@ public class JellyContext {
     }
 
     /**
+     * Gets the Map of variables in this scope.
+     *
      * @return The Map of variables in this scope
      */
     public Map getVariables() {
@@ -566,6 +631,8 @@ public class JellyContext {
     }
 
     /**
+     * Gets a thread pooled XMLParser to avoid the startup overhead of the XMLParser.
+     *
      * @return A thread pooled XMLParser to avoid the startup overhead
      * of the XMLParser
      */
@@ -589,6 +656,8 @@ public class JellyContext {
     }
 
     /**
+     * Tests whether DTDs may resolve external entities.
+     *
      * @return whether we should allow our doctype definitions to call out to external entities.
      */
     public boolean isAllowDtdToCallExternalEntities() {
@@ -608,6 +677,8 @@ public class JellyContext {
     }
 
     /**
+     * Tests whether variables are exported to the parent context.
+     *
      * @return whether we should export variable definitions to our parent context
      */
     public boolean isExport() {
@@ -623,6 +694,8 @@ public class JellyContext {
     }
 
     /**
+     * Tests whether variables are inherited from the parent context.
+     *
      * @return whether we should inherit variables from our parent context
      */
     public boolean isInherit() {
@@ -638,6 +711,12 @@ public class JellyContext {
 		return suppressExpressionExceptions;
 	}
 
+    /**
+     * Tests whether a tag library is registered for the namespace URI.
+     *
+     * @param namespaceURI the namespace URI.
+     * @return {@code true} if a tag library is registered for the namespace URI; {@code false} otherwise.
+     */
     public boolean isTagLibraryRegistered(final String namespaceURI) {
         final boolean answer = taglibs.containsKey( namespaceURI );
         if (answer) {
@@ -652,6 +731,8 @@ public class JellyContext {
     /**
      * A factory method to create a new child context of the
      * current context.
+     *
+     * @return the child Jelly context.
      */
     public JellyContext newJellyContext() {
         return createChildContext();
@@ -660,6 +741,9 @@ public class JellyContext {
     /**
      * A factory method to create a new child context of the
      * current context.
+     *
+     * @param newVariables the new variables.
+     * @return the child Jelly context.
      */
     public JellyContext newJellyContext(final Map newVariables) {
         // XXXX: should allow this new context to
@@ -672,9 +756,13 @@ public class JellyContext {
         return answer;
     }
 
-    /** Registers the given tag library class name against the given namespace URI.
+    /**
+     * Registers the given tag library class name against the given namespace URI.
      * The class will be loaded via the given ClassLoader
      * This should be called before the parser is used.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param className the fully qualified class name.
      */
     public void registerTagLibrary(
         final String namespaceURI,
@@ -693,8 +781,12 @@ public class JellyContext {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Registers the given tag library against the given namespace URI.
+    /**
+     * Registers the given tag library against the given namespace URI.
      * This should be called before the parser is used.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param taglib the taglib.
      */
     public void registerTagLibrary(final String namespaceURI, final TagLibrary taglib) {
         if (log.isDebugEnabled()) {
@@ -707,7 +799,11 @@ public class JellyContext {
         }
     }
 
-    /** Removes the given variable */
+    /**
+     * Removes the given variable
+     *
+     * @param name the name to use.
+     */
     public void removeVariable(final String name) {
         variables.remove(name);
     }
@@ -729,7 +825,10 @@ public class JellyContext {
     /**
      * Parses the script from the given File then compiles it and runs it.
      *
+     * @param file the file to use.
+     * @param output the XML output destination.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final File file, final XMLOutput output) throws JellyException {
         try {
@@ -743,7 +842,12 @@ public class JellyContext {
     /**
      * Parses the script from the given file then compiles it and runs it.
      *
+     * @param file the file to use.
+     * @param output the XML output destination.
+     * @param export the export.
+     * @param inherit the inherit.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final File file, final XMLOutput output,
                           final boolean export, final boolean inherit) throws JellyException {
@@ -757,7 +861,10 @@ public class JellyContext {
     /**
      * Parses the script from the given InputSource then compiles it and runs it.
      *
+     * @param source the input source.
+     * @param output the XML output destination.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final InputSource source, final XMLOutput output) throws JellyException {
         return runScript(source, output, JellyContext.DEFAULT_EXPORT,
@@ -767,7 +874,12 @@ public class JellyContext {
     /**
      * Parses the script from the given InputSource then compiles it and runs it.
      *
+     * @param source the input source.
+     * @param output the XML output destination.
+     * @param export the export.
+     * @param inherit the inherit.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final InputSource source, final XMLOutput output,
                           final boolean export, final boolean inherit) throws JellyException {
@@ -806,7 +918,10 @@ public class JellyContext {
      * Parses the script from the given uri using the
      * JellyContext.getResource() API then compiles it and runs it.
      *
+     * @param uri the namespace URI.
+     * @param output the XML output destination.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final String uri, final XMLOutput output) throws JellyException {
         URL url = null;
@@ -827,7 +942,12 @@ public class JellyContext {
      * Parses the script from the given uri using the
      * JellyContext.getResource() API then compiles it and runs it.
      *
+     * @param uri the namespace URI.
+     * @param output the XML output destination.
+     * @param export the export.
+     * @param inherit the inherit.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final String uri, final XMLOutput output,
                           final boolean export, final boolean inherit) throws JellyException {
@@ -848,7 +968,10 @@ public class JellyContext {
     /**
      * Parses the script from the given URL then compiles it and runs it.
      *
+     * @param url the resource URL.
+     * @param output the XML output destination.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final URL url, final XMLOutput output) throws JellyException {
         return runScript(url, output, JellyContext.DEFAULT_EXPORT,
@@ -858,7 +981,12 @@ public class JellyContext {
     /**
      * Parses the script from the given URL then compiles it and runs it.
      *
+     * @param url the resource URL.
+     * @param output the XML output destination.
+     * @param export the export.
+     * @param inherit the inherit.
      * @return The new child context that was used to run the script
+     * @throws JellyException if the script cannot be processed.
      */
     public JellyContext runScript(final URL url, final XMLOutput output,
                           final boolean export, final boolean inherit) throws JellyException {
@@ -867,6 +995,8 @@ public class JellyContext {
 
     /**
      * Sets whether we should allow our doctype definitions to call out to external entities.
+     *
+     * @param allowDtdToCallExternalEntities whether we should allow our doctype definitions to call out to external entities.
      */
     public void setAllowDtdToCallExternalEntities(final boolean allowDtdToCallExternalEntities) {
         this.allowDtdToCallExternalEntities = allowDtdToCallExternalEntities;
@@ -897,8 +1027,10 @@ public class JellyContext {
 
     /**
      * Sets the current URL context of the current script that is executing.
-     *  This URL context is used to deduce relative scripts when relative URIs are
-     *  used in calls to {@link #getResource} to process relative scripts.
+     * This URL context is used to deduce relative scripts when relative URIs are
+     * used in calls to {@link #getResource} to process relative scripts.
+     *
+     * @param currentURL the current URL context of the current script that is executing.
      */
     public void setCurrentURL(final URL currentURL) {
         this.currentURL = currentURL;
@@ -906,6 +1038,8 @@ public class JellyContext {
 
     /**
      * Sets whether we should export variable definitions to our parent context
+     *
+     * @param export whether we should export variable definitions to our parent context.
      */
     public void setExport(final boolean export) {
         this.export = export;
@@ -921,6 +1055,8 @@ public class JellyContext {
 
     /**
      * Sets whether we should inherit variables from our parent context
+     *
+     * @param inherit whether we should inherit variables from our parent context.
      */
     public void setInherit(final boolean inherit) {
         this.inherit = inherit;
@@ -955,8 +1091,10 @@ public class JellyContext {
 
     /**
      * Sets the current root context URL from which all absolute resource URIs
-     *  will be relative to. For example in a web application the root URL will
-     *  map to the web directory which contains the WEB-INF directory.
+     * will be relative to. For example in a web application the root URL will
+     * map to the web directory which contains the WEB-INF directory.
+     *
+     * @param rootURL the current root context URL from which all absolute resource URIs will be relative to.
      */
     public void setRootURL(final URL rootURL) {
         this.rootURL = rootURL;
@@ -984,7 +1122,12 @@ public class JellyContext {
         useContextClassLoader = use;
     }
 
-    /** Sets the value of the named variable */
+    /**
+     * Sets the value of the named variable
+     *
+     * @param name the name to use.
+     * @param value the value to use.
+     */
     public void setVariable(final String name, final Object value) {
         if ( isExport() ) {
             getParent().setVariable( name, value );
@@ -1014,6 +1157,8 @@ public class JellyContext {
 
 	/**
      * Sets the Map of variables to use
+     *
+     * @param variables the Map of variables to use.
      */
     public void setVariables(final Map variables) {
         // I have seen this fail when the passed Map contains a key, value

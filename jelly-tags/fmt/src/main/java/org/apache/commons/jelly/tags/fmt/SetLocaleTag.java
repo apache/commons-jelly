@@ -176,6 +176,9 @@ public class SetLocaleTag extends TagSupport {
 
     /**
      * See parseLocale(String, String) for details.
+     *
+     * @param locale the locale.
+     * @return the parsed locale.
      */
     public static Locale parseLocale(final String locale) {
         return parseLocale(locale, null);
@@ -282,14 +285,29 @@ public class SetLocaleTag extends TagSupport {
         //setResponseLocale(jc, locale);
     }
 
+    /**
+     * Sets the scope.
+     *
+     * @param scope the scope.
+     */
     public void setScope(final String scope) {
         this.scope = scope;
     }
 
+    /**
+     * Sets the value.
+     *
+     * @param value the value.
+     */
     public void setValue(final Expression value) {
         this.value = value;
     }
 
+    /**
+     * Sets the variant.
+     *
+     * @param variant the variant.
+     */
     public void setVariant(final Expression variant) {
         this.variant = variant;
     }

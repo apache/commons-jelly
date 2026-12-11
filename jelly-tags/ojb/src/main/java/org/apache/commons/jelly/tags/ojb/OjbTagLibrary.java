@@ -24,6 +24,9 @@ import org.apache.commons.jelly.tags.core.CoreTagLibrary;
 
 public class OjbTagLibrary extends CoreTagLibrary {
 
+    /**
+     * Constructs a new {@code OjbTagLibrary} instance.
+     */
     public OjbTagLibrary() {
         registerTag("broker", BrokerTag.class);
         registerTag("store", StoreTag.class);

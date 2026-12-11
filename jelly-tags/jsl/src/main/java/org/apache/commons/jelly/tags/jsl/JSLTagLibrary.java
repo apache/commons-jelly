@@ -35,6 +35,9 @@ public class JSLTagLibrary extends XMLTagLibrary {
     /** The Log to which logging calls will be made. */
     private final Log log = LogFactory.getLog(JSLTagLibrary.class);
 
+    /**
+     * Constructs a new {@code JSLTagLibrary} instance.
+     */
     public JSLTagLibrary() {
         registerTag("stylesheet", StylesheetTag.class);
         registerTag("style", StyleTag.class);

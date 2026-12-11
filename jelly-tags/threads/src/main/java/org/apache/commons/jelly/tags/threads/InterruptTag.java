@@ -27,6 +27,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class InterruptTag extends UseThreadTag {
 
+    /**
+     * Constructs a new {@code InterruptTag} instance.
+     */
+    public InterruptTag() {
+    }
+
+
     /** Interrupt one thread */
     @Override
     protected void useThread(final Thread thread, final XMLOutput output) {

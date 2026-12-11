@@ -34,6 +34,13 @@ import org.apache.ws.jaxme.generator.sg.impl.JAXBSchemaReader;
  */
 public class GeneratorTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code GeneratorTag} instance.
+     */
+    public GeneratorTag() {
+    }
+
+
     private String schemaUrl;
     private String target;
 
@@ -73,10 +80,20 @@ public class GeneratorTag extends TagSupport {
         return new File(schemaUrl);
     }
 
+    /**
+     * Gets the schema URL.
+     *
+     * @return the schema URL.
+     */
     public String getSchemaUrl() {
         return schemaUrl;
     }
 
+    /**
+     * Gets the target.
+     *
+     * @return the target.
+     */
     public String getTarget() {
         return target;
     }
@@ -89,6 +106,8 @@ public class GeneratorTag extends TagSupport {
     /**
      * Defines the schema against which the java object representations
      * should be generated.
+     *
+     * @param schemaUrl the schema URL.
      */
     public void setSchemaUrl(final String schemaUrl) {
         this.schemaUrl = schemaUrl;
@@ -97,6 +116,8 @@ public class GeneratorTag extends TagSupport {
     /**
      * Defines the target directory into which
      * the generated objects will be placed.
+     *
+     * @param target the target object.
      */
     public void setTarget(final String target) {
         this.target = target;

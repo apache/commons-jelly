@@ -45,6 +45,9 @@ public class WindowListenerTag extends TagSupport {
     private Script iconified;
     private Script opened;
 
+    /**
+     * Constructs a new {@code WindowListenerTag} instance.
+     */
     public WindowListenerTag() {
     }
 
@@ -101,6 +104,13 @@ public class WindowListenerTag extends TagSupport {
 
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Runs a script with the event exposed in the Jelly context.
+     *
+     * @param output the XML output destination.
+     * @param event the event that triggered the script.
+     * @param script the script to execute.
+     */
     protected void invokeScript(final XMLOutput output, final WindowEvent event, final Script script) {
         if ( var != null ) {
             // define a variable of the event
@@ -123,6 +133,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is activated.
+     *
+     * @param activated the Script to be executed when the window is activated.
      */
     public void setActivated(final Script activated) {
         this.activated = activated;
@@ -130,6 +142,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is closed.
+     *
+     * @param closed the Script to be executed when the window is closed.
      */
     public void setClosed(final Script closed) {
         this.closed = closed;
@@ -137,6 +151,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is closing.
+     *
+     * @param closing the Script to be executed when the window is closing.
      */
     public void setClosing(final Script closing) {
         this.closing = closing;
@@ -144,6 +160,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is deactivated.
+     *
+     * @param deactivated the Script to be executed when the window is deactivated.
      */
     public void setDeactivated(final Script deactivated) {
         this.deactivated = deactivated;
@@ -151,6 +169,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is deiconified.
+     *
+     * @param deiconified the Script to be executed when the window is deiconified.
      */
     public void setDeiconified(final Script deiconified) {
         this.deiconified = deiconified;
@@ -158,6 +178,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is iconified.
+     *
+     * @param iconified the Script to be executed when the window is iconified.
      */
     public void setIconified(final Script iconified) {
         this.iconified = iconified;
@@ -165,6 +187,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the Script to be executed when the window is opened.
+     *
+     * @param opened the Script to be executed when the window is opened.
      */
     public void setOpened(final Script opened) {
         this.opened = opened;
@@ -172,6 +196,8 @@ public class WindowListenerTag extends TagSupport {
 
     /**
      * Sets the name of the variable to use to expose the Event object
+     *
+     * @param var the name of the variable to use to expose the Event object.
      */
     public void setVar(final String var) {
         this.var = var;

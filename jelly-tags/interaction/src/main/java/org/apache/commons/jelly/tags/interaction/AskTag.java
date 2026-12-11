@@ -40,6 +40,13 @@ import jline.console.history.MemoryHistory;
    */
 public class AskTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code AskTag} instance.
+     */
+    public AskTag() {
+    }
+
+
     private static Log logger = LogFactory.getLog(AskTag.class);
 
     /** The history of previous user-inputs.*/

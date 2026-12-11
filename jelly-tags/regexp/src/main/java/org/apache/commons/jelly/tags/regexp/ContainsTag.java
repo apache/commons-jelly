@@ -21,6 +21,13 @@ package org.apache.commons.jelly.tags.regexp;
  * This tag checks whether a regexp contains a string.
  */
 public class ContainsTag extends RegexpTag {
+
+    /**
+     * Constructs a new {@code ContainsTag} instance.
+     */
+    public ContainsTag() {
+    }
+
     @Override
     protected boolean getResult() {
         return getPatternMatcher().contains(getText(), getPattern());

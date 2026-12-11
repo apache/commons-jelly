@@ -66,12 +66,12 @@ public class JellyServiceImpl implements JellyService, Configurable {
      * &lt;/jelly&gt;
      * </pre>
      * <p>
-     *   Where each &lt;script&gt; element defines a separate script. The validate attribute
-     *   on the url tag is optional and defaults to false.
+     * Where each &lt;script&gt; element defines a separate script. The validate attribute
+     * on the url tag is optional and defaults to false.
      * </p>
      *
      * @param config The configuration
-     * @throws ConfigurationException
+     * @throws ConfigurationException if configuration fails.
      */
     @Override
     public void configure( final Configuration config ) throws ConfigurationException {
@@ -130,16 +130,20 @@ public class JellyServiceImpl implements JellyService, Configurable {
     /**
      * Factory method to create a new JellyContext instance. Derived classes
      * could overload this method to provide a custom JellyContext instance.
+     *
+     * @return the new jelly context.
      */
     protected JellyContext createJellyContext() {
         return new JellyContext();
     }
 
      /**
-     * Factory method to create a new XMLOutput to give to scripts as they run.
-     * Derived classes could overload this method, such as to pipe output to
-     * some log file etc.
-     */
+      * Factory method to create a new XMLOutput to give to scripts as they run.
+      * Derived classes could overload this method, such as to pipe output to
+      * some log file etc.
+      *
+      * @return the new XML output.
+      */
     protected XMLOutput createXMLOutput() {
         // output will just be ignored
         return new XMLOutput();

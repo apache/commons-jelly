@@ -22,6 +22,9 @@ import org.apache.bsf.BSFManager;
   */
 public class PNutsTagLibrary extends BSFTagLibrary {
 
+    /**
+     * Constructs a new {@code PNutsTagLibrary} instance.
+     */
     public PNutsTagLibrary() {
         BSFManager.registerScriptingEngine(
             "pnuts",

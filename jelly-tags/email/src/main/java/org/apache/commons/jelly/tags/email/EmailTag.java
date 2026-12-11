@@ -47,6 +47,13 @@ import org.apache.commons.logging.LogFactory;
  */
 
 public class EmailTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code EmailTag} instance.
+     */
+    public EmailTag() {
+    }
+
     private final Log logger = LogFactory.getLog(EmailTag.class);
 
     /** Smtp server */
@@ -201,6 +208,9 @@ public class EmailTag extends TagSupport {
 
     /**
      * Sets the email attachment for the message. Only 1 attachment is supported right now
+     *
+     * @param attachment the email attachment for the message.
+     * @throws FileNotFoundException if file not found fails.
      */
     public void setAttach(final File attachment) throws FileNotFoundException {
         if (!attachment.exists()) {
@@ -212,6 +222,8 @@ public class EmailTag extends TagSupport {
 
     /**
      * ";" separated list of people to cc
+     *
+     * @param cc the cc.
      */
     public void setCC(final Expression cc) {
         this.cc = cc;
@@ -220,6 +232,8 @@ public class EmailTag extends TagSupport {
     /**
      * Sets whether we should encode the XML body as text or not. The default
      * is false so that the body will assumed to be valid XML
+     *
+     * @param encodeXML whether we should encode the XML body as text or not.
      */
     public void setEncodeXML(final boolean encodeXML) {
         this.encodeXML = encodeXML;
@@ -227,6 +241,8 @@ public class EmailTag extends TagSupport {
 
     /**
      * Sets the from address for the message
+     *
+     * @param from the from address for the message.
      */
     public void setFrom(final Expression from) {
         this.from = from;
@@ -234,6 +250,8 @@ public class EmailTag extends TagSupport {
 
     /**
      * Sets the message body. This will override the Jelly tag body
+     *
+     * @param message the message body.
      */
     public void setMessage(final Expression message) {
         this.message = message;
@@ -242,6 +260,8 @@ public class EmailTag extends TagSupport {
     /**
      * Sets the smtp server for the message. If not set the system
      * property "mail.smtp.host" will be used.
+     *
+     * @param server the smtp server for the message.
      */
     public void setServer(final Expression server) {
         this.server = server;
@@ -249,6 +269,8 @@ public class EmailTag extends TagSupport {
 
     /**
      * Sets the email subject
+     *
+     * @param subject the email subject.
      */
     public void setSubject(final Expression subject) {
         this.subject = subject;
@@ -256,6 +278,8 @@ public class EmailTag extends TagSupport {
 
     /**
      * ";" separated list of people to send to
+     *
+     * @param to the to.
      */
     public void setTo(final Expression to) {
         this.to = to;

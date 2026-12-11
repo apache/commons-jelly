@@ -40,6 +40,9 @@ public class AssertTag extends AssertTagSupport {
     /** The XPath expression to evaluate */
     private XPath xpath;
 
+    /**
+     * Constructs a new {@code AssertTag} instance.
+     */
     public AssertTag() {
     }
 
@@ -76,6 +79,8 @@ public class AssertTag extends AssertTagSupport {
      * Sets the boolean expression to evaluate. If this expression returns true
      * then the test succeeds otherwise if it returns false then the text will
      * fail with the content of the tag being the error message.
+     *
+     * @param test the boolean expression to evaluate.
      */
     public void setTest(final Expression test) {
         this.test = test;
@@ -85,6 +90,8 @@ public class AssertTag extends AssertTagSupport {
      * Sets the boolean XPath expression to evaluate. If this expression returns true
      * then the test succeeds otherwise if it returns false then the text will
      * fail with the content of the tag being the error message.
+     *
+     * @param xpath the boolean XPath expression to evaluate.
      */
     public void setXpath(final XPath xpath) {
         this.xpath = xpath;

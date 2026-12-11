@@ -26,8 +26,20 @@ import org.eclipse.swt.graphics.Point;
  */
 public class PointConverter implements Converter {
 
+    /**
+     * Constructs a new {@code PointConverter} instance.
+     */
+    public PointConverter() {
+    }
+
+
     private static final PointConverter instance = new PointConverter();
 
+    /**
+     * Gets the shared command-line parser instance.
+     *
+     * @return the shared command-line parser instance.
+     */
     public static PointConverter getInstance() {
         return instance;
     }
@@ -49,7 +61,8 @@ public class PointConverter implements Converter {
 
     /**
      * Parsers a String in the form "x, y" into an SWT Point class
-     * @param text
+     *
+     * @param text the text to process.
      * @return Point
      */
     public Point parse(final String text) {
@@ -65,6 +78,12 @@ public class PointConverter implements Converter {
         return new Point( x, y );
     }
 
+    /**
+     * Parses a numeric component from text.
+     *
+     * @param text the text to process.
+     * @return the parsed integer.
+     */
     protected int parseNumber(String text) {
         text = text.trim();
         return Integer.parseInt(text.trim());

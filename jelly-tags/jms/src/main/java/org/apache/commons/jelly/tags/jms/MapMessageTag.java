@@ -29,9 +29,19 @@ import org.apache.commons.jelly.JellyTagException;
   */
 public class MapMessageTag extends MessageTag {
 
+    /**
+     * Constructs a new {@code MapMessageTag} instance.
+     */
     public MapMessageTag() {
     }
 
+    /**
+     * Adds a named value to the JMS map message.
+     *
+     * @param name the name to use.
+     * @param value the value to use.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     public void addEntry(final String name, final Object value) throws JellyTagException {
         final MapMessage message = (MapMessage) getMessage();
         try {
@@ -58,6 +68,9 @@ public class MapMessageTag extends MessageTag {
 
     /**
      * Sets the Map of entries to be used for this Map Message
+     *
+     * @param map the Map of entries to be used for this Map Message.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setMap(final Map map) throws JellyTagException {
         final MapMessage message = (MapMessage) getMessage();

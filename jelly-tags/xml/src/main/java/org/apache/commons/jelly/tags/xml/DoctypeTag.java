@@ -33,6 +33,9 @@ public class DoctypeTag extends XPathTagSupport {
     private String publicId;
     private String systemId;
 
+    /**
+     * Constructs a new {@code DoctypeTag} instance.
+     */
     public DoctypeTag() {
     }
 
@@ -77,6 +80,8 @@ public class DoctypeTag extends XPathTagSupport {
 
     /**
      * Sets the document type name of the DOCTYPE
+     *
+     * @param name the document type name of the DOCTYPE.
      */
     public void setName(final String name) {
         this.name = name;
@@ -84,6 +89,8 @@ public class DoctypeTag extends XPathTagSupport {
 
     /**
      * Sets the declared public identifier for DTD
+     *
+     * @param publicId the declared public identifier for DTD.
      */
     public void setPublicId(final String publicId) {
         this.publicId = publicId;
@@ -91,6 +98,8 @@ public class DoctypeTag extends XPathTagSupport {
 
     /**
      * Sets the declared system identifier for the DTD
+     *
+     * @param systemId the declared system identifier for the DTD.
      */
     public void setSystemId(final String systemId) {
         this.systemId = systemId;

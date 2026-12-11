@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
   */
 public class DynabeanTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code DynabeanTagLibrary} instance.
+     */
     public DynabeanTagLibrary() {
         registerTag("dynaclass", DynaclassTag.class);
         registerTag("property", PropertyTag.class);

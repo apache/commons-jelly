@@ -41,13 +41,30 @@ public class JellyException extends Exception implements LocationAware {
     /** The column number in the script of the error */
     private int columnNumber = -1;
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     */
     public JellyException() {
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param message the diagnostic message.
+     */
     public JellyException(final String message) {
         super(message);
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param reason the reason.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyException(final String reason, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         super(reason);
         this.fileName = fileName;
@@ -56,11 +73,27 @@ public class JellyException extends Exception implements LocationAware {
         this.lineNumber = lineNumber;
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param message the diagnostic message.
+     * @param cause the underlying cause.
+     */
     public JellyException(final String message, final Throwable cause) {
         super(message);
         this.cause = cause;
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param reason the reason.
+     * @param cause the underlying cause.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyException(final String reason, final Throwable cause, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         super( reason == null ? cause.getClass().getName() : reason );
         this.cause = cause;
@@ -70,11 +103,25 @@ public class JellyException extends Exception implements LocationAware {
         this.lineNumber = lineNumber;
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param cause the underlying cause.
+     */
     public JellyException(final Throwable cause) {
         super(cause.getLocalizedMessage());
         this.cause = cause;
     }
 
+    /**
+     * Constructs a new {@code JellyException} instance.
+     *
+     * @param cause the underlying cause.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyException(final Throwable cause, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         this(cause.getLocalizedMessage(), cause, fileName, elementName, columnNumber, lineNumber);
     }
@@ -125,6 +172,11 @@ public class JellyException extends Exception implements LocationAware {
         return fileName + ":" + lineNumber + ":" + columnNumber + ": <" + elementName + "> " + getReason();
     }
 
+    /**
+     * Gets the reason.
+     *
+     * @return the reason.
+     */
     public String getReason() {
         return super.getMessage();
     }

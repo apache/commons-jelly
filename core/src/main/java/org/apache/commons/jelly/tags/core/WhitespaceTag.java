@@ -30,6 +30,9 @@ public class WhitespaceTag extends TagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog( WhitespaceTag.class );
 
+    /**
+     * Constructs a new {@code WhitespaceTag} instance.
+     */
     public WhitespaceTag() {
         setTrim(false);
     }

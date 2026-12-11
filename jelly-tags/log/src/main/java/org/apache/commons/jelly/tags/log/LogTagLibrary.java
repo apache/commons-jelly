@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
   */
 public class LogTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code LogTagLibrary} instance.
+     */
     public LogTagLibrary() {
         registerTag("trace", TraceTag.class);
         registerTag("debug", DebugTag.class);

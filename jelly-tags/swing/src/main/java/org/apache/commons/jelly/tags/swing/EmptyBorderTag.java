@@ -32,6 +32,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class EmptyBorderTag extends BorderTagSupport {
 
+    /**
+     * Constructs a new {@code EmptyBorderTag} instance.
+     */
+    public EmptyBorderTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(EmptyBorderTag.class);
 
@@ -67,7 +74,8 @@ public class EmptyBorderTag extends BorderTagSupport {
 
     /**
      * Sets the bottom inset
-     * @param bottom
+     *
+     * @param bottom the bottom inset.
      */
     public void setBottom( final int bottom ) {
         this.bottom = bottom;
@@ -75,7 +83,8 @@ public class EmptyBorderTag extends BorderTagSupport {
 
     /**
      * Sets the left inset
-     * @param left
+     *
+     * @param left the left inset.
      */
     public void setLeft( final int left ) {
         this.left = left;
@@ -83,7 +92,8 @@ public class EmptyBorderTag extends BorderTagSupport {
 
     /**
      * Sets the right inset
-     * @param right
+     *
+     * @param right the right inset.
      */
     public void setRight( final int right ) {
         this.right = right;
@@ -91,7 +101,8 @@ public class EmptyBorderTag extends BorderTagSupport {
 
     /**
      * Sets the top inset
-     * @param top
+     *
+     * @param top the top inset.
      */
     public void setTop( final int top ) {
         this.top = top;

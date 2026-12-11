@@ -22,6 +22,13 @@ package org.apache.commons.jelly.tags.jetty;
  */
 public class PutRequestTag extends AbstractMethodHandlerTag {
 
+    /**
+     * Constructs a new {@code PutRequestTag} instance.
+     */
+    public PutRequestTag() {
+    }
+
+
     /** Gets the name of the http method handled by this tag */
     @Override
     public String getMethodHandled() {

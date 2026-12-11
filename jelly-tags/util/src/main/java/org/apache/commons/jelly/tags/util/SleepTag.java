@@ -27,6 +27,9 @@ import org.apache.commons.jelly.XMLOutput;
 public class SleepTag extends TagSupport {
     private long millis;
 
+    /**
+     * Constructs a new {@code SleepTag} instance.
+     */
     public SleepTag() {
     }
 
@@ -48,6 +51,8 @@ public class SleepTag extends TagSupport {
 
     /**
      * Sets the amount of time that this thread should sleep for in milliseconds.
+     *
+     * @param millis the amount of time that this thread should sleep for in milliseconds.
      */
     public void setMillis(final long millis) {
         this.millis = millis;

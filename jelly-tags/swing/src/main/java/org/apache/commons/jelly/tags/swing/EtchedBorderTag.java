@@ -35,6 +35,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class EtchedBorderTag extends BorderTagSupport {
 
+    /**
+     * Constructs a new {@code EtchedBorderTag} instance.
+     */
+    public EtchedBorderTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(EtchedBorderTag.class);
 
@@ -73,7 +80,8 @@ public class EtchedBorderTag extends BorderTagSupport {
 
     /**
      * Sets the etch type. Must be either EtchedBorder.LOWERED or EtchedBorder.RAISED
-     * @param type
+     *
+     * @param type the etch type.
      */
     public void setEtchType( final int type ) {
         etchType = type;
@@ -81,7 +89,8 @@ public class EtchedBorderTag extends BorderTagSupport {
 
     /**
      * Sets the highlight color
-     * @param highlight
+     *
+     * @param highlight the highlight color.
      */
     public void setHighlight( final Color highlight ) {
         this.highlight = highlight;
@@ -89,7 +98,8 @@ public class EtchedBorderTag extends BorderTagSupport {
 
     /**
      * Sets the shadow color
-     * @param shadow
+     *
+     * @param shadow the shadow color.
      */
     public void setTop( final Color shadow ) {
         this.shadow = shadow;

@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class GcTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code GcTag} instance.
+     */
+    public GcTag() {
+    }
+
+
     // Tag interface
     //-------------------------------------------------------------------------
     @Override

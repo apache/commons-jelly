@@ -19,8 +19,14 @@ package org.apache.commons.jelly.tags.xmlunit;
 
 import org.apache.commons.jelly.TagLibrary;
 
+/**
+ * Registers tags for XML document assertions.
+ */
 public class XMLUnitTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code XMLUnitTagLibrary} instance.
+     */
     public XMLUnitTagLibrary() {
         registerTag("assertDocumentsEqual", AssertDocumentsEqualTag.class);
         registerTag("actual", ActualTag.class);

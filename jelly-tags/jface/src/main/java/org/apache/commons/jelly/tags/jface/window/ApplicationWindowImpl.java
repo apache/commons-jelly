@@ -27,7 +27,9 @@ import org.eclipse.swt.widgets.Shell;
 public class ApplicationWindowImpl extends ApplicationWindow {
 
     /**
-     * @param shell
+     * Constructs a new {@code ApplicationWindowImpl} instance.
+     *
+     * @param shell the shell.
      */
     public ApplicationWindowImpl(final Shell shell) {
 

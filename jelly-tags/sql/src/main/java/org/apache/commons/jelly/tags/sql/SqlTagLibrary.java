@@ -24,6 +24,9 @@ import org.apache.commons.jelly.tags.core.CoreTagLibrary;
 
 public class SqlTagLibrary extends CoreTagLibrary {
 
+    /**
+     * Constructs a new {@code SqlTagLibrary} instance.
+     */
     public SqlTagLibrary() {
         registerTag("driver", DriverTag.class);
         registerTag("param", ParamTag.class);

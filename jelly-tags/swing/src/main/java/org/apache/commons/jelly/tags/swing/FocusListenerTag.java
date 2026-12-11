@@ -26,16 +26,31 @@ import org.apache.commons.jelly.XMLOutput;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+/**
+ * Runs Jelly scripts when a component gains or loses focus.
+ */
 public class FocusListenerTag extends TagSupport
 {
+  /**
+   * The logger for this tag.
+   */
   protected static final Log log = LogFactory.getLog(FocusListenerTag.class);
 
+  /**
+   * The context variable name used to expose the result.
+   */
   protected String var;
+  /**
+   * The script run when focus is gained.
+   */
   protected Script gained;
+  /**
+   * The script run when focus is lost.
+   */
   protected Script lost;
 
   /**
-   *
+   * Constructs a new {@code FocusListenerTag} instance.
    */
   public FocusListenerTag()
   {
@@ -66,6 +81,13 @@ public void doTag(final XMLOutput output) throws JellyTagException
     }
   }
 
+  /**
+   * Runs a script with the event exposed in the Jelly context.
+   *
+   * @param output the XML output destination.
+   * @param event the event that triggered the script.
+   * @param script the script to execute.
+   */
   protected void invokeScript(final XMLOutput output, final FocusEvent event, final Script script)
   {
     if (var != null)
@@ -93,7 +115,9 @@ public void doTag(final XMLOutput output) throws JellyTagException
   }
 
   /**
-   * @param gained
+   * Sets the gained.
+   *
+   * @param gained the gained.
    */
   public void setGained(final Script gained)
   {
@@ -101,7 +125,9 @@ public void doTag(final XMLOutput output) throws JellyTagException
   }
 
   /**
-   * @param lost
+   * Sets the lost.
+   *
+   * @param lost the lost.
    */
   public void setLost(final Script lost)
   {
@@ -109,8 +135,10 @@ public void doTag(final XMLOutput output) throws JellyTagException
   }
 
   /**
-  * @param var
-  */
+   * Sets the var.
+   *
+   * @param var the var.
+   */
   public void setVar(final String var)
   {
     this.var = var;

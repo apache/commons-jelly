@@ -20,6 +20,9 @@ package org.apache.commons.jelly.tags.bsf;
   */
 public class JavaScriptTagLibrary extends BSFTagLibrary {
 
+    /**
+     * Constructs a new {@code JavaScriptTagLibrary} instance.
+     */
     public JavaScriptTagLibrary() {
         setLanguage( "javascript" );
     }

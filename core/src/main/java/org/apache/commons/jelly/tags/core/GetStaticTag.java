@@ -43,6 +43,13 @@ import org.apache.commons.jelly.util.ClassLoaderUtils;
 
 public class GetStaticTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code GetStaticTag} instance.
+     */
+    public GetStaticTag() {
+    }
+
+
     /** The variable to which to assign the resulting value. */
     private String var;
 

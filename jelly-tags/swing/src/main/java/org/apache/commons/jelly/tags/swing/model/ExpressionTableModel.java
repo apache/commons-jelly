@@ -33,21 +33,50 @@ public class ExpressionTableModel extends AbstractTableModel {
 
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Exposes the table column list to the expression table model.
+     */
     protected static class MyTableColumnModel extends DefaultTableColumnModel {
+
+        /**
+         * Constructs a new {@code MyTableColumnModel} instance.
+         */
+        protected MyTableColumnModel() {
+        }
+
+        /**
+         * Gets the column list.
+         *
+         * @return the column list.
+         */
         public List getColumnList() {
             return tableColumns;
         }
     }
+    /**
+     * The Jelly context used to evaluate scripts and expressions.
+     */
     private JellyContext context;
+    /**
+     * The objects represented by the table rows.
+     */
     private List rows = new ArrayList();
 
+    /**
+     * The model containing the table columns.
+     */
     private final MyTableColumnModel columnModel = new MyTableColumnModel();
 
+    /**
+     * Constructs a new {@code ExpressionTableModel} instance.
+     */
     public ExpressionTableModel() {
     }
 
     /**
      * Adds a new column definition to the table
+     *
+     * @param column the column.
      */
     public void addColumn(final ExpressionTableColumn column) {
         columnModel.addColumn(column);
@@ -67,6 +96,8 @@ public class ExpressionTableModel extends AbstractTableModel {
     }
 
     /**
+     * Gets the TableColumnModel.
+     *
      * @return The TableColumnModel
      */
     public TableColumnModel getColumnModel() {
@@ -131,6 +162,8 @@ public class ExpressionTableModel extends AbstractTableModel {
 
     /**
      * Removes a column definition from the table
+     *
+     * @param column the column.
      */
     public void removeColumn(final ExpressionTableColumn column) {
         columnModel.removeColumn(column);

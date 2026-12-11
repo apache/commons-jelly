@@ -40,10 +40,18 @@ public class AttributeTag extends TagSupport {
     /** The attribute definition */
     private final Attribute attribute;
 
+    /**
+     * Constructs a new {@code AttributeTag} instance.
+     */
     public AttributeTag() {
         attribute = new Attribute();
     }
 
+    /**
+     * Constructs a new {@code AttributeTag} instance.
+     *
+     * @param attribute the attribute.
+     */
     public AttributeTag(final Attribute attribute) {
         this.attribute = attribute;
     }
@@ -65,6 +73,8 @@ public class AttributeTag extends TagSupport {
 
     /**
      * Sets the default value of this attribute
+     *
+     * @param defaultValue the default value of this attribute.
      */
     public void setDefaultValue(final Expression defaultValue) {
         attribute.setDefaultValue(defaultValue);
@@ -72,6 +82,8 @@ public class AttributeTag extends TagSupport {
 
     /**
      * Sets the name of the attribute
+     *
+     * @param name the name of the attribute.
      */
     public void setName(final String name) {
         attribute.setName(name);
@@ -79,6 +91,8 @@ public class AttributeTag extends TagSupport {
 
     /**
      * Sets whether this attribute is mandatory or not
+     *
+     * @param required whether this attribute is mandatory or not.
      */
     public void setRequired(final boolean required) {
         attribute.setRequired(required);

@@ -37,6 +37,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class BeanTag extends DefineTagSupport {
 
+    /**
+     * Constructs a new {@code BeanTag} instance.
+     */
+    public BeanTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(BeanTag.class);
 
@@ -60,6 +67,8 @@ public class BeanTag extends DefineTagSupport {
 
     /**
      * Adds a new attribute definition to this dynamic tag
+     *
+     * @param attribute the attribute.
      */
     public void addAttribute(final Attribute attribute) {
         if ( attributes == null ) {
@@ -111,8 +120,11 @@ public class BeanTag extends DefineTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the ClassLoader to use to load classes specified by this object, the thread context loader if the context flag is set, or the class used to load
+     * this class.
+     *
      * @return The ClassLoader to use to load classes specified by this object,
-     *  the thread context loader if the context flag is set, or the class used to load this class.
+     * the thread context loader if the context flag is set, or the class used to load this class.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, getContext().getUseContextClassLoader(), getClass());
@@ -120,6 +132,9 @@ public class BeanTag extends DefineTagSupport {
 
     /**
      * Extracts the invoke method for the class if one is used.
+     *
+     * @param theClass the implementation class to register.
+     * @return the invoke method.
      */
     protected Method getInvokeMethod( final Class theClass ) {
         return null;
@@ -129,6 +144,8 @@ public class BeanTag extends DefineTagSupport {
      * Sets the ClassLoader to use to load the class.
      * If no value is set then the current threads context class
      * loader is used.
+     *
+     * @param classLoader the ClassLoader to use to load the class.
      */
     public void setClassLoader(final ClassLoader classLoader) {
         this.classLoader = classLoader;
@@ -136,6 +153,8 @@ public class BeanTag extends DefineTagSupport {
 
     /**
      * Sets the Java class name to use for the tag
+     *
+     * @param className the Java class name to use for the tag.
      */
     public void setClassName(final String className) {
         this.className = className;
@@ -143,6 +162,8 @@ public class BeanTag extends DefineTagSupport {
 
     /**
      * Sets the name of the tag to create
+     *
+     * @param name the name of the tag to create.
      */
     public void setName(final String name) {
         this.name = name;
@@ -155,6 +176,8 @@ public class BeanTag extends DefineTagSupport {
      * Sets the name of the attribute used to define the bean variable that this dynamic
      * tag will output its results as. This defaults to 'var' though this property
      * can be used to change this if it conflicts with a bean property called 'var'.
+     *
+     * @param varAttribute the name of the attribute used to define the bean variable that this dynamic tag will output its results as.
      */
     public void setVarAttribute(final String varAttribute) {
         this.varAttribute = varAttribute;

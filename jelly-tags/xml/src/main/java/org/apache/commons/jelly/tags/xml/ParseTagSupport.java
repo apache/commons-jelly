@@ -51,15 +51,26 @@ public abstract class ParseTagSupport extends TagSupport {
     /** The SAXReader used to parser the document */
     private SAXReader saxReader;
 
+    /**
+     * Constructs a new {@code ParseTagSupport} instance.
+     */
     public ParseTagSupport() {
     }
 
     /**
      * Factory method to create a new SAXReader
+     *
+     * @return the new SAX reader.
+     * @throws SAXException if XML processing fails.
      */
     protected abstract SAXReader createSAXReader() throws SAXException;
 
-    /** @return The SAXReader used for parsing, creating one lazily if need be  */
+    /**
+     * Gets the SAXReader used for parsing, creating one lazily if need be.
+     *
+     * @return The SAXReader used for parsing, creating one lazily if need be
+     * @throws SAXException if XML processing fails.
+     */
     public SAXReader getSAXReader() throws SAXException {
         if (saxReader == null) {
             saxReader = createSAXReader();
@@ -75,7 +86,10 @@ public abstract class ParseTagSupport extends TagSupport {
         return text;
     }
 
-    /** The variable name that will be used for the Document variable created
+    /**
+     * The variable name that will be used for the Document variable created
+     *
+     * @return the var.
      */
     public String getVar() {
         return var;
@@ -83,6 +97,10 @@ public abstract class ParseTagSupport extends TagSupport {
 
     /**
      * Parses the given source
+     *
+     * @param source the input source.
+     * @return the parsed document.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Document parse(Object source) throws JellyTagException {
         // #### we should allow parsing to output XML events to
@@ -120,6 +138,10 @@ public abstract class ParseTagSupport extends TagSupport {
 
     /**
      * Parses the body of this tag and returns the parsed document
+     *
+     * @param output the XML output destination.
+     * @return the parsed document.
+     * @throws JellyTagException if the tag body cannot be evaluated.
      */
     protected Document parseBody(final XMLOutput output) throws JellyTagException {
         final SAXContentHandler handler = new SAXContentHandler();
@@ -140,6 +162,10 @@ public abstract class ParseTagSupport extends TagSupport {
 
     /**
      * Parses the give piece of text as being markup
+     *
+     * @param text the text to process.
+     * @return the parsed document.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Document parseText(final String text) throws JellyTagException {
         if ( log.isDebugEnabled() ) {
@@ -154,7 +180,11 @@ public abstract class ParseTagSupport extends TagSupport {
         }
     }
 
-    /** Sets the SAXReader used for parsing */
+    /**
+     * Sets the SAXReader used for parsing
+     *
+     * @param saxReader the SAXReader used for parsing.
+     */
     public void setSAXReader(final SAXReader saxReader) {
         this.saxReader = saxReader;
     }
@@ -167,7 +197,10 @@ public abstract class ParseTagSupport extends TagSupport {
         this.text = text;
     }
 
-    /** Sets the variable name that will be used for the Document variable created
+    /**
+     * Sets the variable name that will be used for the Document variable created
+     *
+     * @param var the variable name that will be used for the Document variable created.
      */
     public void setVar(final String var) {
         this.var = var;

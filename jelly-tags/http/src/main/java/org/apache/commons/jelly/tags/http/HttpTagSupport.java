@@ -217,6 +217,8 @@ public abstract class HttpTagSupport extends TagSupport {
     //--------------------------------------------------------------------------
 
     /**
+     * Gets the url specified by the tag, either the url if not null, or a combination of the host, port and path.
+     *
      * @return The url specified by the tag, either the url if not null, or
      * a combination of the host, port and path
      */

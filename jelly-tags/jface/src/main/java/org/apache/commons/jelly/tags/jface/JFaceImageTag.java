@@ -30,6 +30,13 @@ import org.eclipse.swt.widgets.Widget;
  */
 public class JFaceImageTag extends ImageTag {
 
+    /**
+     * Constructs a new {@code JFaceImageTag} instance.
+     */
+    public JFaceImageTag() {
+    }
+
+
     /*
      * @see org.apache.commons.jelly.Tag#doTag(org.apache.commons.jelly.XMLOutput)
      */
@@ -62,6 +69,8 @@ public class JFaceImageTag extends ImageTag {
     }
 
     /**
+     * Gets the parent window.
+     *
      * @return The parent window
      */
     public Window getParentWindow() {

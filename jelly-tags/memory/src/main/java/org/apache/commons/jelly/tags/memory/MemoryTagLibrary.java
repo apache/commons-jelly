@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
  * A Jelly custom tag library that performs memory related tasks.
  */
 public class MemoryTagLibrary extends TagLibrary {
+    /**
+     * Constructs a new {@code MemoryTagLibrary} instance.
+     */
     public MemoryTagLibrary() {
         registerTag("gc", GcTag.class);
         registerTag("showFree", FreeMemoryTag.class);

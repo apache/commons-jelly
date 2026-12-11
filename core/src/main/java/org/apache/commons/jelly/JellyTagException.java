@@ -25,29 +25,76 @@ package org.apache.commons.jelly;
 
 public class JellyTagException extends JellyException {
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     */
     public JellyTagException() {
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param message the diagnostic message.
+     */
     public JellyTagException(final String message) {
         super(message);
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param reason the reason.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyTagException(final String reason, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         super(reason, fileName, elementName, columnNumber, lineNumber);
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param message the diagnostic message.
+     * @param cause the underlying cause.
+     */
     public JellyTagException(final String message, final Throwable cause) {
         super(message, cause);
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param reason the reason.
+     * @param cause the underlying cause.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyTagException(final String reason, final Throwable cause, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         super(reason, cause, fileName, elementName, columnNumber, lineNumber);
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param cause the underlying cause.
+     */
     public JellyTagException(final Throwable cause) {
         super(cause);
     }
 
+    /**
+     * Constructs a new {@code JellyTagException} instance.
+     *
+     * @param cause the underlying cause.
+     * @param fileName the source file name.
+     * @param elementName the source element name.
+     * @param columnNumber the column number in the source document.
+     * @param lineNumber the line number in the source document.
+     */
     public JellyTagException(final Throwable cause, final String fileName, final String elementName, final int columnNumber, final int lineNumber) {
         super(cause, fileName, elementName, columnNumber, lineNumber);
     }

@@ -41,6 +41,9 @@ public class BeanTag extends UseBeanTag {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(BeanTag.class);
 
+    /**
+     * The empty argument array used for reflective invocation.
+     */
     protected static final Object[] EMPTY_ARGUMENTS = {};
 
     /** The name of the property to create */
@@ -52,14 +55,30 @@ public class BeanTag extends UseBeanTag {
     /** If present this is used to call a doit method when the bean is constructed */
     private final Method invokeMethod;
 
+    /**
+     * Constructs a new {@code BeanTag} instance.
+     */
     public BeanTag() {
         this(null, "bean", null);
     }
 
+    /**
+     * Constructs a new {@code BeanTag} instance.
+     *
+     * @param defaultClass the default class.
+     * @param tagName the tag name.
+     */
     public BeanTag(final Class defaultClass, final String tagName) {
         this(defaultClass, tagName, null);
     }
 
+    /**
+     * Constructs a new {@code BeanTag} instance.
+     *
+     * @param defaultClass the default class.
+     * @param tagName the tag name.
+     * @param invokeMethod the invoke method.
+     */
     public BeanTag(final Class defaultClass, final String tagName, final Method invokeMethod) {
         super(defaultClass);
         this.tagName = tagName;
@@ -74,6 +93,10 @@ public class BeanTag extends UseBeanTag {
 
     /**
      * Finds the Method to add the new bean
+     *
+     * @param beanClass the bean implementation class.
+     * @param valueClass the value class.
+     * @return the resolved method.
      */
     protected Method findAddMethod(final Class beanClass, final Class valueClass) {
         if (addMethodName == null) {
@@ -86,7 +109,10 @@ public class BeanTag extends UseBeanTag {
     }
 
     /**
+     * Gets the parent bean object.
+     *
      * @return The parent bean object
+     * @throws JellyTagException if the requested object cannot be obtained.
      */
     protected Object getParentObject() throws JellyTagException {
         final BeanSource tag = (BeanSource) findAncestorWithClass(BeanSource.class);
@@ -97,6 +123,8 @@ public class BeanTag extends UseBeanTag {
     }
 
     /**
+     * Gets the local name of the XML tag to which this tag is bound.
+     *
      * @return The local name of the XML tag to which this tag is bound
      */
     public String getTagName() {

@@ -22,7 +22,17 @@ import org.apache.commons.jelly.XMLOutput;
 import org.dom4j.Document;
 import org.dom4j.io.SAXReader;
 
+/**
+ * Supplies the actual XML document for a document equality assertion.
+ */
 public class ActualTag extends XMLUnitTagSupport {
+
+    /**
+     * Constructs a new {@code ActualTag} instance.
+     */
+    public ActualTag() {
+    }
+
 
     @Override
     protected SAXReader createSAXReader() {

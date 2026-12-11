@@ -52,6 +52,21 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class GbcTag extends UseBeanTag implements ContainerTag {
 
+    /**
+     * Constructs a new {@code GbcTag} instance.
+     */
+    public GbcTag() {
+    }
+
+
+    /**
+     * Finds an ancestor of the requested type before reaching the specified parent.
+     *
+     * @param from the tag at which to start the search.
+     * @param tagClass the tag implementation class.
+     * @param parent the parent tag.
+     * @return the resolved tag.
+     */
     public static Tag findAncestorWithClass(
         Tag from,
         final Class tagClass,
@@ -101,6 +116,11 @@ public class GbcTag extends UseBeanTag implements ContainerTag {
         return super.convertToClass(classObject);
     }
 
+    /**
+     * Gets the constraints.
+     *
+     * @return the constraints.
+     */
     public GridBagConstraints getConstraints() {
         return (GridBagConstraints) getBean();
     }

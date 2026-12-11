@@ -34,6 +34,11 @@ public class LayoutTag extends LayoutTagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(LayoutTag.class);
 
+    /**
+     * Constructs a new {@code LayoutTag} instance.
+     *
+     * @param layoutClass the layout class.
+     */
     public LayoutTag(final Class layoutClass) {
         super(layoutClass);
     }
@@ -61,6 +66,8 @@ public class LayoutTag extends LayoutTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the Layout if there is one otherwise null.
+     *
      * @return The Layout if there is one otherwise null
      */
     public Layout getLayout() {

@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class ErrorTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code ErrorTag} instance.
+     */
     public ErrorTag() {
     }
 

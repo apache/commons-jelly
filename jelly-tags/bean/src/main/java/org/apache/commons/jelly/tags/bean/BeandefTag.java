@@ -42,6 +42,9 @@ public class BeandefTag extends TagSupport {
     /** An empty Map as I think Collections.EMPTY_MAP is only JDK 1.3 onwards */
     private static final Map EMPTY_MAP = new HashMap();
 
+    /**
+     * The empty parameter type array used for reflective lookup.
+     */
     protected static final Class[] EMPTY_ARGUMENT_TYPES = {};
 
     /** The name of the tag to create */
@@ -59,6 +62,11 @@ public class BeandefTag extends TagSupport {
     /** The library in which to define this new bean tag */
     private final BeanTagLibrary library;
 
+    /**
+     * Constructs a new {@code BeandefTag} instance.
+     *
+     * @param library the library.
+     */
     public BeandefTag(final BeanTagLibrary library) {
         this.library = library;
     }
@@ -97,8 +105,10 @@ public class BeandefTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the ClassLoader to use to load classes or will use the thread context loader if none is specified.
+     *
      * @return The ClassLoader to use to load classes
-     *  or will use the thread context loader if none is specified.
+     * or will use the thread context loader if none is specified.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, true, getClass());
@@ -106,6 +116,12 @@ public class BeandefTag extends TagSupport {
 
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Gets the invoke method.
+     *
+     * @param theClass the implementation class to register.
+     * @return the invoke method.
+     */
     protected Method getInvokeMethod(final Class theClass) {
         if (methodName != null) {
             // lets lookup the method name
@@ -115,6 +131,8 @@ public class BeandefTag extends TagSupport {
     }
 
     /**
+     * Gets the method name.
+     *
      * @return String
      */
     public String getMethodName() {
@@ -125,6 +143,8 @@ public class BeandefTag extends TagSupport {
      * Sets the ClassLoader to use to load the class.
      * If no value is set then the current threads context class
      * loader is used.
+     *
+     * @param classLoader the ClassLoader to use to load the class.
      */
     public void setClassLoader(final ClassLoader classLoader) {
         this.classLoader = classLoader;
@@ -132,6 +152,8 @@ public class BeandefTag extends TagSupport {
 
     /**
      * Sets the Java class name to use for the tag
+     *
+     * @param className the Java class name to use for the tag.
      */
     public void setClassName(final String className) {
         this.className = className;
@@ -147,6 +169,8 @@ public class BeandefTag extends TagSupport {
 
     /**
      * Sets the name of the tag to create
+     *
+     * @param name the name of the tag to create.
      */
     public void setName(final String name) {
         this.name = name;

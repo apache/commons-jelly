@@ -36,9 +36,18 @@ public class DateParamTag extends TagSupport {
     private static final String TIME_TYPE = "time";
     private static final String DATE_TYPE = "date";
 
+    /**
+     * The SQL date type to use.
+     */
     protected String type;
+    /**
+     * The date value supplied to the SQL parameter.
+     */
     protected java.util.Date value;
 
+    /**
+     * Constructs a new {@code DateParamTag} instance.
+     */
     public DateParamTag() {
     }
 
@@ -80,10 +89,20 @@ public class DateParamTag extends TagSupport {
         parent.addSQLParameter(value);
     }
 
+    /**
+     * Sets the type.
+     *
+     * @param type the type.
+     */
     public void setType(final String type) {
         this.type = type;
     }
 
+    /**
+     * Sets the value.
+     *
+     * @param value the value.
+     */
     public void setValue(final Date value) {
         this.value = value;
     }

@@ -28,9 +28,17 @@ public class DefaultTagFactory implements TagFactory {
 
     private Class tagClass;
 
+    /**
+     * Constructs a new {@code DefaultTagFactory} instance.
+     */
     public DefaultTagFactory() {
     }
 
+    /**
+     * Constructs a new {@code DefaultTagFactory} instance.
+     *
+     * @param tagClass the tag implementation class.
+     */
     public DefaultTagFactory(final Class tagClass) {
         this.tagClass = tagClass;
     }

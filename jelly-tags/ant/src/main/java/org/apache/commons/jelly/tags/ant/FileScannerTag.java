@@ -36,6 +36,11 @@ public class FileScannerTag extends TagSupport implements TaskSource {
     /** The variable exported */
     private String var;
 
+    /**
+     * Constructs a new {@code FileScannerTag} instance.
+     *
+     * @param fileScanner the file scanner.
+     */
     public FileScannerTag(final FileScanner fileScanner) {
         this.fileScanner = fileScanner;
     }
@@ -60,6 +65,8 @@ public class FileScannerTag extends TagSupport implements TaskSource {
     }
 
     /**
+     * Gets the Ant task.
+     *
      * @return The Ant task
      */
     public FileScanner getFileScanner() {
@@ -89,7 +96,11 @@ public class FileScannerTag extends TagSupport implements TaskSource {
         }
     }
 
-    /** Sets the name of the variable exported by this tag */
+    /**
+     * Sets the name of the variable exported by this tag
+     *
+     * @param var the name of the variable exported by this tag.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

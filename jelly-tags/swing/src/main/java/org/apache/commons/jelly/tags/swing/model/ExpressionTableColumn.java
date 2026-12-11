@@ -31,14 +31,29 @@ public class ExpressionTableColumn extends TableColumn {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog( ExpressionTableColumn.class );
 
+    /**
+     * The expression used to compute the cell value.
+     */
     private Expression value;
+    /**
+     * The declared type of the column values.
+     */
     private Class type = Object.class;
 
+    /**
+     * Constructs a new {@code ExpressionTableColumn} instance.
+     */
     public ExpressionTableColumn() {
     }
 
     /**
      * Evaluates the value of a cell
+     *
+     * @param model the model.
+     * @param row the row.
+     * @param rowIndex the row index.
+     * @param columnIndex the column index.
+     * @return the value computed for the table cell.
      */
     public Object evaluateValue(final ExpressionTableModel model, final Object row, final int rowIndex, final int columnIndex) {
         if (value == null) {

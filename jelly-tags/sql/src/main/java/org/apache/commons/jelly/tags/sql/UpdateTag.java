@@ -42,6 +42,9 @@ public class UpdateTag extends SqlTagSupport {
      */
     private Connection conn;
 
+    /**
+     * Constructs a new {@code UpdateTag} instance.
+     */
     public UpdateTag() {
     }
 

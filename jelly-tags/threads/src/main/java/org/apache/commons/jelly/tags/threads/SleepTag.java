@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class SleepTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code SleepTag} instance.
+     */
+    public SleepTag() {
+    }
+
+
     /** How long to sleep for */
     private long howLong = 0;
 

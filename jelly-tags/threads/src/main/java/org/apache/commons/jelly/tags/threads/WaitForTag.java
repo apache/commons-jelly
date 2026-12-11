@@ -30,6 +30,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 
 public class WaitForTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code WaitForTag} instance.
+     */
+    public WaitForTag() {
+    }
+
     private int status = RunnableStatus.NONE;
     private JellyThread thread = null;
     private List group = null;
@@ -68,6 +75,8 @@ public class WaitForTag extends TagSupport {
 
     /**
      * Sets the group of threads to wait on
+     *
+     * @param group the group of threads to wait on.
      */
     public void setGroup(final List group) {
         this.group = group;
@@ -76,6 +85,8 @@ public class WaitForTag extends TagSupport {
     /**
      * Sets how long to wait for the thread to finish. If waiting for a group
      * this will be the time to wait for each thread in the group to finish.
+     *
+     * @param onlyWait how long to wait for the thread to finish.
      */
     public void setOnlyWait(final long onlyWait) {
         this.onlyWait = onlyWait;
@@ -85,6 +96,8 @@ public class WaitForTag extends TagSupport {
      * Wait for a specific status. "SUCCESS", "FAILURE", "TIMED_OUT", or "AVOIDED". If
      * waiting on a thread group each thread in the group will have to have this status
      * set.
+     *
+     * @param status the status to compare.
      */
     public void setStatus(final String status) {
         this.status = RunnableStatus.getStatusCode(status);
@@ -92,6 +105,8 @@ public class WaitForTag extends TagSupport {
 
     /**
      * Which thread will this tag check the status of
+     *
+     * @param thread the thread.
      */
     public void setThread(final JellyThread thread) {
         this.thread = thread;

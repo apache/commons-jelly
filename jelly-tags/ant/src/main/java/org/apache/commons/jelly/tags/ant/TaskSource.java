@@ -24,12 +24,19 @@ import org.apache.commons.jelly.JellyTagException;
 public interface TaskSource {
 
     /**
+     * Gets the Ant object which may be an Ant Task or nested element.
+     *
      * @return The Ant object which may be an Ant Task or nested element
+     * @throws JellyTagException if the requested object cannot be obtained.
      */
     Object getTaskObject() throws JellyTagException;
 
     /**
      * Allows nested tags to set a property on the task object of this tag
+     *
+     * @param name the name to use.
+     * @param value the value to use.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     void setTaskProperty(String name, Object value) throws JellyTagException;
 }

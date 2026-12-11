@@ -24,6 +24,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class BetwixtTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code BetwixtTagLibrary} instance.
+     */
     public BetwixtTagLibrary() {
         registerTag( "parse", ParseTag.class );
         registerTag( "introspector", IntrospectorTag.class );

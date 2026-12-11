@@ -59,7 +59,9 @@ public class ActionTag extends UseBeanTag {
     private final String var = "event";
 
     /**
-     * @param arg0
+     * Constructs a new {@code ActionTag} instance.
+     *
+     * @param arg0 the default bean implementation class.
      */
     public ActionTag(final Class arg0) {
         super(arg0);
@@ -86,6 +88,8 @@ public class ActionTag extends UseBeanTag {
     }
 
     /**
+     * Gets the parent contribution manager.
+     *
      * @return IContributionManager
      */
     protected IContributionManager getParentContributionManager() {

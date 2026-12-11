@@ -30,6 +30,9 @@ public class SendTag extends MessageOperationTag {
     /** The JMS Message to be sent */
     private Message message;
 
+    /**
+     * Constructs a new {@code SendTag} instance.
+     */
     public SendTag() {
     }
 
@@ -59,12 +62,19 @@ public class SendTag extends MessageOperationTag {
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the message.
+     *
+     * @return the message.
+     */
     public Message getMessage() {
         return message;
     }
 
     /**
      * Sets the JMS message to be sent
+     *
+     * @param message the JMS message to be sent.
      */
     public void setMessage(final Message message) {
         this.message = message;

@@ -32,6 +32,11 @@ import org.eclipse.swt.widgets.Composite;
  */
 public class FieldEditorTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code FieldEditorTag} instance.
+     *
+     * @param arg0 the default bean implementation class.
+     */
     public FieldEditorTag(final Class arg0) {
         super(arg0);
     }

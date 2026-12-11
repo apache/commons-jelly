@@ -40,6 +40,9 @@ public class ParseTag extends ParseTagSupport {
     private String element = "match";
     private String attribute = "no-change";
 
+    /**
+     * Constructs a new {@code ParseTag} instance.
+     */
     public ParseTag() {
     }
 
@@ -102,7 +105,11 @@ public class ParseTag extends ParseTagSupport {
         this.element = element;
     }
 
-    /** Sets the source of the HTML which is either a String URI, Reader or InputStream */
+    /**
+     * Sets the source of the HTML which is either a String URI, Reader or InputStream
+     *
+     * @param html the source of the HTML which is either a String URI, Reader or InputStream.
+     */
     public void setHtml(final Object html) {
         this.html = html;
     }

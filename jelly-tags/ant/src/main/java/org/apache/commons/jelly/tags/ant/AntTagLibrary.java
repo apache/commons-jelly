@@ -36,6 +36,16 @@ import org.xml.sax.Attributes;
  */
 public class AntTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code AntTagLibrary} instance.
+     */
+    public AntTagLibrary() {
+    }
+
+
+    /**
+     * The context variable name used to store the Ant project.
+     */
     public static final String PROJECT_CONTEXT_HANDLE = "org.apache.commons.jelly.ant.Project";
 
     static {
@@ -84,6 +94,9 @@ public class AntTagLibrary extends TagLibrary {
      * A helper method to create a new project
      *
      * #### this method could move to an AntUtils class.
+     *
+     * @param context the Jelly execution context.
+     * @return the new project.
      */
     public static Project createProject(final JellyContext context) {
         final GrantProject project = new GrantProject();
@@ -112,6 +125,9 @@ public class AntTagLibrary extends TagLibrary {
      * or install one if need be.
      *
      * #### this method could move to an AntUtils class.
+     *
+     * @param context the Jelly execution context.
+     * @return the project.
      */
     public static Project getProject(final JellyContext context) {
         Project project = (Project) context.findVariable( PROJECT_CONTEXT_HANDLE );
@@ -126,12 +142,19 @@ public class AntTagLibrary extends TagLibrary {
      * Sets the Ant Project to be used for this JellyContext.
      *
      * #### this method could move to an AntUtils class.
+     *
+     * @param context the Jelly execution context.
+     * @param project the project.
      */
     public static void setProject(final JellyContext context, final Project project) {
         context.setVariable( PROJECT_CONTEXT_HANDLE, project );
     }
 
     /**
+     * Creates a script for an Ant task or data type.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
      * @return A new TagScript for any custom, statically defined tags, like 'fileScanner'
      */
     public TagScript createCustomTagScript(final String name, final Attributes attributes) {

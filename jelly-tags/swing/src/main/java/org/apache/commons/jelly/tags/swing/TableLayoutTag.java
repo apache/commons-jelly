@@ -35,11 +35,17 @@ public class TableLayoutTag extends LayoutTagSupport {
 
     private int rowCount;
 
+    /**
+     * Constructs a new {@code TableLayoutTag} instance.
+     */
     public TableLayoutTag() {
     }
 
     /**
      * Adds a new cell to the current grid
+     *
+     * @param cell the cell.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addCell(final Cell cell) throws JellyTagException {
         // find the parent container and add the component with the grid bag constraints
@@ -67,6 +73,8 @@ public class TableLayoutTag extends LayoutTagSupport {
 
     /**
      * Creates a new row index for child {@code <tr>} tags
+     *
+     * @return the next row index.
      */
     public int nextRowIndex() {
         return rowCount++;

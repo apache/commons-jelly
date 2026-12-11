@@ -33,6 +33,9 @@ public class BorderLayoutTag extends LayoutTagSupport {
     private int hgap;
     private int vgap;
 
+    /**
+     * Constructs a new {@code BorderLayoutTag} instance.
+     */
     public BorderLayoutTag() {
     }
 
@@ -65,6 +68,8 @@ public class BorderLayoutTag extends LayoutTagSupport {
 
     /**
      * Sets the horizontal gap in pixels.
+     *
+     * @param hgap the horizontal gap in pixels.
      */
     public void setHgap(final int hgap) {
         this.hgap = hgap;
@@ -75,6 +80,8 @@ public class BorderLayoutTag extends LayoutTagSupport {
 
     /**
      * Sets the vertical gap in pixels
+     *
+     * @param vgap the vertical gap in pixels.
      */
     public void setVgap(final int vgap) {
         this.vgap = vgap;

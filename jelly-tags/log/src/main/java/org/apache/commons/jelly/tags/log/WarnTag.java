@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class WarnTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code WarnTag} instance.
+     */
     public WarnTag() {
     }
 

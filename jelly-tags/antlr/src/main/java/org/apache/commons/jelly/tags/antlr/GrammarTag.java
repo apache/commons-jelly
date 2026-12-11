@@ -21,8 +21,14 @@ import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
 
+/**
+ * Adds a grammar file name to an enclosing ANTLR tag.
+ */
 public class GrammarTag extends TagSupport
 {
+    /**
+     * Constructs a new {@code GrammarTag} instance.
+     */
     public GrammarTag()
     {
     }

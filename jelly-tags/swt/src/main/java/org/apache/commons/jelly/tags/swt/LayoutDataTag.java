@@ -37,6 +37,11 @@ public class LayoutDataTag extends LayoutTagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(LayoutDataTag.class);
 
+    /**
+     * Constructs a new {@code LayoutDataTag} instance.
+     *
+     * @param layoutDataClass the layout data class.
+     */
     public LayoutDataTag(final Class layoutDataClass) {
         super(layoutDataClass);
     }

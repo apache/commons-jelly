@@ -34,6 +34,13 @@ import org.apache.commons.beanutils2.Converter;
  */
 public class ColorConverter implements Converter {
 
+    /**
+     * Constructs a new {@code ColorConverter} instance.
+     */
+    public ColorConverter() {
+    }
+
+
     private static String usageText =
         "A color is encoded as a java.awt.Color name or a #xxxxxx triple of hex-bytes.";
 

@@ -26,15 +26,36 @@ import org.apache.commons.jelly.XMLOutput;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+/**
+ * Runs Jelly scripts in response to keyboard events.
+ */
 public class KeyListenerTag extends TagSupport
 {
+  /**
+   * The logger for this tag.
+   */
   protected static final Log log = LogFactory.getLog(KeyListenerTag.class);
 
+  /**
+   * The context variable name used to expose the result.
+   */
   protected String var;
+  /**
+   * The script run when a key is pressed.
+   */
   protected Script pressed;
+  /**
+   * The script run when a key is typed.
+   */
   protected Script typed;
+  /**
+   * The script run when a key is released.
+   */
   protected Script released;
 
+  /**
+   * Constructs a new {@code KeyListenerTag} instance.
+   */
   public KeyListenerTag()
   {
   }
@@ -70,6 +91,13 @@ public void doTag(final XMLOutput output) throws JellyTagException
     }
   }
 
+  /**
+   * Runs a script with the event exposed in the Jelly context.
+   *
+   * @param output the XML output destination.
+   * @param event the event that triggered the script.
+   * @param script the script to execute.
+   */
   protected void invokeScript(final XMLOutput output, final KeyEvent event, final Script script)
   {
     if (var != null)
@@ -96,21 +124,41 @@ public void doTag(final XMLOutput output) throws JellyTagException
     }
   }
 
+  /**
+   * Sets the pressed.
+   *
+   * @param pressed the pressed.
+   */
   public void setPressed(final Script pressed)
   {
     this.pressed = pressed;
   }
 
+  /**
+   * Sets the released.
+   *
+   * @param released the released.
+   */
   public void setReleased(final Script released)
   {
     this.released = released;
   }
 
+  /**
+   * Sets the typed.
+   *
+   * @param typed the typed.
+   */
   public void setTyped(final Script typed)
   {
     this.typed = typed;
   }
 
+  /**
+   * Sets the var.
+   *
+   * @param var the var.
+   */
   public void setVar(final String var)
   {
     this.var = var;

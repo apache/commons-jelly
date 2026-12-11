@@ -31,9 +31,17 @@ public class ExpressionScript implements Script {
     /** The expression evaluated as a String and output by this script */
     private Expression expression;
 
+    /**
+     * Constructs a new {@code ExpressionScript} instance.
+     */
     public ExpressionScript() {
     }
 
+    /**
+     * Constructs a new {@code ExpressionScript} instance.
+     *
+     * @param expression the expression to evaluate.
+     */
     public ExpressionScript(final Expression expression) {
         this.expression = expression;
     }
@@ -45,7 +53,11 @@ public class ExpressionScript implements Script {
         return this;
     }
 
-    /** @return The expression evaluated as a String and output by this script */
+    /**
+     * Gets the expression evaluated as a String and output by this script.
+     *
+     * @return The expression evaluated as a String and output by this script
+     */
     public Expression getExpression() {
         return expression;
     }
@@ -65,7 +77,11 @@ public class ExpressionScript implements Script {
         }
     }
 
-    /** Sets the expression evaluated as a String and output by this script */
+    /**
+     * Sets the expression evaluated as a String and output by this script
+     *
+     * @param expression the expression evaluated as a String and output by this script.
+     */
     public void setExpression(final Expression expression) {
         this.expression = expression;
     }

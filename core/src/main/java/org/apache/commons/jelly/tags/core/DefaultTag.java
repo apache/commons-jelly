@@ -39,6 +39,9 @@ public class DefaultTag extends TagSupport {
     // Tag interface
     //-------------------------------------------------------------------------
 
+    /**
+     * Constructs a new {@code DefaultTag} instance.
+     */
     public DefaultTag() {
     }
 
@@ -59,6 +62,11 @@ public class DefaultTag extends TagSupport {
         }
     }
 
+    /**
+     * Sets the fall thru.
+     *
+     * @param fallThru the fall thru.
+     */
     public void setFallThru(final boolean fallThru) {
         this.fallThru = fallThru;
     }

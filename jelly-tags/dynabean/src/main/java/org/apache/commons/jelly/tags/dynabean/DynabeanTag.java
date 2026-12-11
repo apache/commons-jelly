@@ -30,6 +30,9 @@ public class DynabeanTag extends TagSupport {
     private DynaClass dynaClass;
     private String var;
 
+    /**
+     * Constructs a new {@code DynabeanTag} instance.
+     */
     public DynabeanTag() {
     }
 
@@ -60,12 +63,19 @@ public class DynabeanTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
+    /**
+     * Gets the var.
+     *
+     * @return the var.
+     */
     public String getVar() {
         return var;
     }
 
     /**
      * Sets the DynaClass of the new instance to create
+     *
+     * @param dynaClass the DynaClass of the new instance to create.
      */
     public void setDynaclass(final DynaClass dynaClass) {
         this.dynaClass = dynaClass;
@@ -73,6 +83,8 @@ public class DynabeanTag extends TagSupport {
 
     /**
      * Sets the name of the variable to export the new DynaBean instance to
+     *
+     * @param var the name of the variable to export the new DynaBean instance to.
      */
     public void setVar(final String var) {
         this.var = var;

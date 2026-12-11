@@ -42,11 +42,18 @@ public class TrTag extends TagSupport {
     private final List cells = new ArrayList();
     private int rowIndex;
 
+    /**
+     * Constructs a new {@code TrTag} instance.
+     */
     public TrTag() {
     }
 
     /**
      * Adds a new cell to this row
+     *
+     * @param component the component.
+     * @param constraints the constraints.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addCell(final Component component, final GridBagConstraints constraints) throws JellyTagException {
         constraints.gridx = cells.size();
@@ -94,6 +101,8 @@ public class TrTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the row index of this row.
+     *
      * @return The row index of this row
      */
     public int getRowIndex() {

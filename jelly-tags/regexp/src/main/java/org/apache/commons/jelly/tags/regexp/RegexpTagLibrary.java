@@ -23,6 +23,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class RegexpTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code RegexpTagLibrary} instance.
+     */
     public RegexpTagLibrary()
     {
         registerTag("match", MatchTag.class);

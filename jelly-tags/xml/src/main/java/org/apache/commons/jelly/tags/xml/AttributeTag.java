@@ -31,6 +31,9 @@ public class AttributeTag extends TagSupport {
     /** The name of the attribute. */
     private String name;
 
+    /**
+     * Constructs a new {@code AttributeTag} instance.
+     */
     public AttributeTag() {
     }
 
@@ -50,6 +53,8 @@ public class AttributeTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the name of the attribute.
+     *
      * @return The name of the attribute.
      */
     public String getName() {
@@ -57,6 +62,8 @@ public class AttributeTag extends TagSupport {
     }
 
     /**
+     * Gets the namespace URI of the element.
+     *
      * @return The namespace URI of the element
      */
     public String getURI() {
@@ -65,6 +72,8 @@ public class AttributeTag extends TagSupport {
 
     /**
      * Sets the name of the attribute.
+     *
+     * @param name the name of the attribute.
      */
     public void setName(final String name) {
         this.name = name;
@@ -72,6 +81,8 @@ public class AttributeTag extends TagSupport {
 
     /**
      * Sets the namespace URI of the element
+     *
+     * @param namespace the namespace URI of the element.
      */
     public void setURI(final String namespace) {
         this.namespace = namespace;

@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
  * a simple DataSource for prototyping.</p>
  */
 public class DriverTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code DriverTag} instance.
+     */
+    public DriverTag() {
+    }
+
     private static final String DRIVER_CLASS_NAME =
         "javax.servlet.jsp.jstl.sql.driver";
     private static final String JDBC_URL = "javax.servlet.jsp.jstl.sql.jdbcURL";
@@ -60,6 +67,12 @@ public class DriverTag extends TagSupport {
         return getInitParameter(DRIVER_CLASS_NAME);
     }
 
+    /**
+     * Gets the init parameter.
+     *
+     * @param key the key.
+     * @return the init parameter.
+     */
     protected String getInitParameter(final String key) {
         return "";
     }
@@ -82,10 +95,20 @@ public class DriverTag extends TagSupport {
         return getInitParameter(USER_NAME);
     }
 
+    /**
+     * Sets the driver.
+     *
+     * @param driverClassName the driver.
+     */
     public void setDriver(final String driverClassName) {
         this.driverClassName = driverClassName;
     }
 
+    /**
+     * Sets the JDBC URL.
+     *
+     * @param jdbcURL the JDBC URL.
+     */
     public void setJdbcURL(final String jdbcURL) {
         this.jdbcURL = jdbcURL;
     }
@@ -94,15 +117,26 @@ public class DriverTag extends TagSupport {
      * Sets the scope of the variable to hold the
      * result.
      *
+     * @param scopeName the scope of the variable to hold the result.
      */
     public void setScope(final String scopeName) {
         this.scope = scopeName;
     }
 
+    /**
+     * Sets the user name.
+     *
+     * @param userName the user name.
+     */
     public void setUserName(final String userName) {
         this.userName = userName;
     }
 
+    /**
+     * Sets the var.
+     *
+     * @param var the var.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

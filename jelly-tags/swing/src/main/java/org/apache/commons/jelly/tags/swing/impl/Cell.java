@@ -27,9 +27,18 @@ public class Cell {
     private GridBagConstraints constraints;
     private Component component;
 
+    /**
+     * Constructs a new {@code Cell} instance.
+     */
     public Cell() {
     }
 
+    /**
+     * Constructs a new {@code Cell} instance.
+     *
+     * @param constraints the constraints.
+     * @param component the component.
+     */
     public Cell(final GridBagConstraints constraints, final Component component) {
         this.constraints = constraints;
         this.component = component;

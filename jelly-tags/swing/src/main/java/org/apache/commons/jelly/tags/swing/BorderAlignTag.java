@@ -28,6 +28,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class BorderAlignTag extends TagSupport implements ContainerTag {
 
+    /**
+     * Constructs a new {@code BorderAlignTag} instance.
+     */
+    public BorderAlignTag() {
+    }
+
+
     private String align;
 
     // ContainerTag interface
@@ -63,6 +70,11 @@ public class BorderAlignTag extends TagSupport implements ContainerTag {
         return align;
     }
 
+    /**
+     * Gets the constraints.
+     *
+     * @return the constraints.
+     */
     protected Object getConstraints() {
         if ("north".equalsIgnoreCase(align)) {
             return BorderLayout.NORTH;
@@ -86,6 +98,8 @@ public class BorderAlignTag extends TagSupport implements ContainerTag {
     /**
      * Sets the alignment of the child component which is a case insensitive value
      * of {NORTH, SOUTH, EAST, WEST, CENTER} which defaults to CENTER
+     *
+     * @param align the alignment of the child component which is a case insensitive value of {NORTH, SOUTH, EAST, WEST, CENTER} which defaults to CENTER.
      */
     public void setAlign(final String align) {
         this.align = align;

@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class DebugTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code DebugTag} instance.
+     */
     public DebugTag() {
     }
 

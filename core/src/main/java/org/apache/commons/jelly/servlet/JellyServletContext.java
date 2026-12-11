@@ -26,20 +26,34 @@ import javax.servlet.ServletContext;
 import org.apache.commons.jelly.JellyContext;
 
 /**
- * @version 1.1
+ * Resolves Jelly resources relative to a servlet context.
  */
 public class JellyServletContext extends JellyContext {
 
     private ServletContext ctx;
 
+    /**
+     * Constructs a new {@code JellyServletContext} instance.
+     */
     public JellyServletContext() {
     }
 
+    /**
+     * Constructs a new {@code JellyServletContext} instance.
+     *
+     * @param parent the parent execution context.
+     * @param ctx the servlet context.
+     */
     public JellyServletContext(final JellyContext parent, final ServletContext ctx) {
         super(parent);
         this.ctx = ctx;
     }
 
+    /**
+     * Constructs a new {@code JellyServletContext} instance.
+     *
+     * @param ctx the servlet context.
+     */
     public JellyServletContext(final ServletContext ctx) {
         this.ctx = ctx;
     }
@@ -52,9 +66,9 @@ public class JellyServletContext extends JellyContext {
     /**
      * Allow access of relative URIs when performing &lt;j:include&gt;.
      *
-     * @param s
-     * @return The {@code InputStream} returned to the servlet, or {@code null} if no resource exists at the specified path
-     * @throws MalformedURLException
+     * @param s the resource path.
+     * @return the resource URL, or {@code null} if no resource exists at the specified path.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     @Override
     public URL getResource(final String s) throws MalformedURLException {
@@ -64,7 +78,7 @@ public class JellyServletContext extends JellyContext {
     /**
      * Allow access of relative URIs when performing &lt;j:include&gt;.
      *
-     * @param s
+     * @param s the resource path.
      * @return The {@code InputStream} returned to the servlet, or {@code null} if no resource exists at the specified path.
      */
     @Override

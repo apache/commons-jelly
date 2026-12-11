@@ -26,6 +26,9 @@ import org.apache.commons.jelly.JellyTagException;
 
 public class BreakException extends JellyTagException {
 
+    /**
+     * Constructs a new {@code BreakException} instance.
+     */
     public BreakException() {
         super("Break exception, terminating the parent loop");
     }

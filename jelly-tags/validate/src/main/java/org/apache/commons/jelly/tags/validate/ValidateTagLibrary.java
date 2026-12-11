@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
   */
 public class ValidateTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code ValidateTagLibrary} instance.
+     */
     public ValidateTagLibrary() {
         registerTag("validate", ValidateTag.class);
         registerTag("verifier", VerifierTag.class);

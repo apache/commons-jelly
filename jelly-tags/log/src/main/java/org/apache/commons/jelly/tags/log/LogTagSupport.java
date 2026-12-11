@@ -28,6 +28,9 @@ public abstract class LogTagSupport extends TagSupport {
     private Log log;
     private boolean encode;
 
+    /**
+     * Constructs a new {@code LogTagSupport} instance.
+     */
     public LogTagSupport() {
     }
 
@@ -35,6 +38,8 @@ public abstract class LogTagSupport extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the Log being used by this tag. If none is returned then a new one will be created.
+     *
      * @return The Log being used by this tag. If none is returned then a new one will be created.
      */
     public Log getLog() {
@@ -48,6 +53,8 @@ public abstract class LogTagSupport extends TagSupport {
 
     /**
      * Returns whether the body of this tag will be XML encoded or not.
+     *
+     * @return {@code true} if body text is XML-escaped; {@code false} otherwise.
      */
     public boolean isEncode() {
         return encode;
@@ -56,18 +63,27 @@ public abstract class LogTagSupport extends TagSupport {
     /**
      * Sets whether the body of the tag should be encoded as text (so that &lt; and &gt; are
      * encoded as &amp;lt; and &amp;gt;) or leave the text as XML which is the default.
+     *
+     * @param encode whether the body of the tag should be encoded as text (so that &lt; and &gt; are encoded as &amp;lt; and &amp;gt;) or leave the text as XML
+     * which is the default.
      */
     public void setEncode(final boolean encode) {
         this.encode = encode;
     }
 
-    /** Sets the Log instance to use for logging. */
+    /**
+     * Sets the Log instance to use for logging.
+     *
+     * @param log the Log instance to use for logging.
+     */
     public void setLog(final Log log) {
         this.log = log;
     }
 
     /**
      * Sets the name of the logger to use
+     *
+     * @param name the name of the logger to use.
      */
     public void setName(final String name) {
         setLog( LogFactory.getLog(name) );

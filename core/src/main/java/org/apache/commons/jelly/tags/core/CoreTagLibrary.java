@@ -25,6 +25,9 @@ import org.apache.commons.jelly.TagLibrary;
   */
 public class CoreTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code CoreTagLibrary} instance.
+     */
     public CoreTagLibrary() {
         registerTag("jelly", JellyTag.class);
 

@@ -29,6 +29,12 @@ public class XPathPatternExpression extends ExpressionSupport implements Variabl
     private final Pattern pattern;
     private JellyContext context;
 
+    /**
+     * Constructs a new {@code XPathPatternExpression} instance.
+     *
+     * @param text the text to process.
+     * @param pattern the pattern.
+     */
     public XPathPatternExpression(final String text, final Pattern pattern) {
         this.text = text;
         this.pattern = pattern;

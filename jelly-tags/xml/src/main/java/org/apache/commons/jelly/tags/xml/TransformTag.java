@@ -468,8 +468,7 @@ public class TransformTag extends ParseTag {
      * @return XMLReader for the transform input
      * @throws SAXException
      *             If the reader cannot be created.
-     */
-    /**
+     *
      * Creates a namespace-aware XMLReader through the secure SAX parser factory.
      */
     private static XMLReader newSecureXMLReader() throws SAXException {
@@ -480,6 +479,12 @@ public class TransformTag extends ParseTag {
         }
     }
 
+    /**
+     * Creates an XML reader for the transformation.
+     *
+     * @return the new XML reader.
+     * @throws SAXException if XML processing fails.
+     */
     protected XMLReader createXMLReader() throws SAXException {
         XMLReader xmlReader = null;
         final Object xmlReaderSourceObj = this.getXml();
@@ -587,6 +592,7 @@ public class TransformTag extends ParseTag {
     /**
      * Helper method to get an XML input source for the supplied object
      *
+     * @param sourceObj the source obj.
      * @return InputSource for the object or null
      */
     protected InputSource getInputSourceFromObj(final Object sourceObj ) {
@@ -633,6 +639,7 @@ public class TransformTag extends ParseTag {
     /**
      * Helper method to convert the specified object to a SAX source
      *
+     * @param saxSourceObj the SAX source obj.
      * @return SAXSource from the source object or null
      */
     protected SAXSource getObjAsSAXSource(final Object saxSourceObj) {
@@ -681,6 +688,12 @@ public class TransformTag extends ParseTag {
     }
 
 
+    /**
+     * Sets the parameter value.
+     *
+     * @param name the name to use.
+     * @param value the value to use.
+     */
     public void setParameterValue(final String name, final Object value) {
         this.transformerHandler.getTransformer().setParameter(name, value);
     }

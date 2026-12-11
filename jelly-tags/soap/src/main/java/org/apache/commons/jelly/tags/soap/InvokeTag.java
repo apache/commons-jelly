@@ -44,11 +44,16 @@ public class InvokeTag extends TagSupport {
     private Service service;
     private Object params;
 
+    /**
+     * Constructs a new {@code InvokeTag} instance.
+     */
     public InvokeTag() {
     }
 
     /**
      * Factory method to create a new default Service instance
+     *
+     * @return the new service.
      */
     protected Service createService() {
         return new Service();
@@ -110,6 +115,8 @@ public class InvokeTag extends TagSupport {
     /**
      * Performs any type coercion on the given parameters to form an Object[]
      * or returns null if no parameter has been specified
+     *
+     * @return the param array.
      */
     protected Object[] getParamArray() {
         if (params == null) {
@@ -136,17 +143,26 @@ public class InvokeTag extends TagSupport {
 
     /**
      * Sets the end point to which the invocation will occur
+     *
+     * @param endpoint the end point to which the invocation will occur.
      */
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
 
+    /**
+     * Sets the method.
+     *
+     * @param method the method.
+     */
     public void setMethod(final String method) {
         this.method = method;
     }
 
     /**
      * Sets the namespace of the operation
+     *
+     * @param namespace the namespace of the operation.
      */
     public void setNamespace(final String namespace) {
         this.namespace = namespace;
@@ -155,6 +171,8 @@ public class InvokeTag extends TagSupport {
     /**
      * Sets the parameters for this SOAP call. This can be an array or collection of
      * SOAPBodyElements or types.
+     *
+     * @param params the parameters for this SOAP call.
      */
     public void setParams(final Object params) {
         this.params = params;
@@ -162,6 +180,8 @@ public class InvokeTag extends TagSupport {
 
     /**
      * Sets the password for the SOAP call.
+     *
+     * @param password the password for the SOAP call.
      */
     public void setPassword(final String password)
     {
@@ -171,6 +191,8 @@ public class InvokeTag extends TagSupport {
     /**
      * Sets the service to be used by this invocation.
      * If none is specified then a default is used.
+     *
+     * @param service the service to be used by this invocation.
      */
     public void setService(final Service service) {
         this.service = service;
@@ -181,6 +203,8 @@ public class InvokeTag extends TagSupport {
 
     /**
      * Sets the user name for the SOAP call.
+     *
+     * @param userName the user name for the SOAP call.
      */
     public void setUsername(final String userName)
     {
@@ -189,6 +213,8 @@ public class InvokeTag extends TagSupport {
 
     /**
      * Sets the name of the variable to output the results of the SOAP call to.
+     *
+     * @param var the name of the variable to output the results of the SOAP call to.
      */
     public void setVar(final String var) {
         this.var = var;

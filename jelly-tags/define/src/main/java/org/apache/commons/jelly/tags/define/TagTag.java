@@ -32,6 +32,9 @@ public class TagTag extends DefineTagSupport {
 
     private String name;
 
+    /**
+     * Constructs a new {@code TagTag} instance.
+     */
     public TagTag() {
     }
 
@@ -45,12 +48,20 @@ public class TagTag extends DefineTagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** @return The name of the tag to create */
+    /**
+     * Gets the name of the tag to create.
+     *
+     * @return The name of the tag to create
+     */
     public String getName() {
         return name;
     }
 
-    /** Sets the name of the tag to create */
+    /**
+     * Sets the name of the tag to create
+     *
+     * @param name the name of the tag to create.
+     */
     public void setName(final String name) {
         this.name = name;
     }

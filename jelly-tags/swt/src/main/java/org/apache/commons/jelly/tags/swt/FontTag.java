@@ -31,6 +31,13 @@ import org.eclipse.swt.widgets.Widget;
  */
 public class FontTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code FontTag} instance.
+     */
+    public FontTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(FontTag.class);
 
@@ -97,6 +104,8 @@ public class FontTag extends TagSupport {
     }
 
     /**
+     * Gets the parent widget which will deliver us a {@link Device} reference.
+     *
      * @return The parent widget which will deliver us a {@link Device} reference
      */
     public Widget getParentWidget() {

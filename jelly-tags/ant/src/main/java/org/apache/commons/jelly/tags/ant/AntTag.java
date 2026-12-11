@@ -97,6 +97,12 @@ public class AntTag extends MapTagSupport implements TaskSource {
     // TaskSource interface
     //-------------------------------------------------------------------------
 
+    /**
+     * Creates an Ant data type by name.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @return the new object.
+     */
     public Object createDataType(final String name) {
 
         Object dataType = null;
@@ -140,6 +146,10 @@ public class AntTag extends MapTagSupport implements TaskSource {
 
     /**
      * Creates a nested object of the given object with the specified name
+     *
+     * @param object the object.
+     * @param name the name used to identify the tag or resource.
+     * @return the new object.
      */
     public Object createNestedObject(final Object object, final String name) {
         Object dataType = null;
@@ -170,15 +180,25 @@ public class AntTag extends MapTagSupport implements TaskSource {
     }
 
     /**
-     * @param taskName
-     * @return
-     * @throws JellyTagException
+     * Creates and configures an Ant task.
+     *
+     * @param taskName the Ant task name.
+     * @return the new task.
+     * @throws JellyTagException if the requested task cannot be obtained.
      */
     public Task createTask(final String taskName) throws JellyTagException {
         return createTask( taskName,
                            (Class) getAntProject().getTaskDefinitions().get( taskName ) );
     }
 
+    /**
+     * Creates and configures an Ant task.
+     *
+     * @param taskName the Ant task name.
+     * @param taskType the Ant task implementation class.
+     * @return the new task.
+     * @throws JellyTagException if the requested task cannot be obtained.
+     */
     public Task createTask(final String taskName,
                            final Class taskType) throws JellyTagException {
 
@@ -396,6 +416,9 @@ public class AntTag extends MapTagSupport implements TaskSource {
      * TaskSource interface, which returns an Ant Task object or that implements
      * BeanSource interface which creates a bean,
      * or will return the parent tag, which is also a bean.
+     *
+     * @return the resolved object.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Object findBeanAncestor() throws JellyTagException {
         Tag tag = getParent();
@@ -418,6 +441,9 @@ public class AntTag extends MapTagSupport implements TaskSource {
 
     /**
      * Walks the hierarchy until it finds a parent TaskSource and returns its source or returns null
+     *
+     * @return the resolved object.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Object findParentTaskObject() throws JellyTagException {
         Tag tag = getParent();
@@ -431,12 +457,22 @@ public class AntTag extends MapTagSupport implements TaskSource {
         return null;
     }
 
+    /**
+     * Gets the ant project.
+     *
+     * @return the ant project.
+     */
     public Project getAntProject() {
         return Objects.requireNonNull(AntTagLibrary.getProject(context), "No Ant Project object is available");
     }
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the tag name.
+     *
+     * @return the tag name.
+     */
     public String getTagName() {
         return this.tagName;
     }
@@ -482,6 +518,8 @@ public class AntTag extends MapTagSupport implements TaskSource {
 
     /**
      * Sets the properties on the Ant task
+     *
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setBeanProperties() throws JellyTagException {
         final Object object = getTaskObject();
@@ -496,6 +534,14 @@ public class AntTag extends MapTagSupport implements TaskSource {
         }
     }
 
+    /**
+     * Sets the bean property.
+     *
+     * @param object the object.
+     * @param name the name to use.
+     * @param value the value to use.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     public void setBeanProperty(final Object object, final String name, final Object value) throws JellyTagException {
         if ( log.isDebugEnabled() ) {
             log.debug( "Setting bean property on: "+  safeToString(object )+ " name: " + name + " value: " + safeToString(value));

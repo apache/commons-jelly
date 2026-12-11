@@ -27,6 +27,9 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class SuperTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code SuperTag} instance.
+     */
     public SuperTag() {
     }
 

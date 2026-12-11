@@ -51,11 +51,16 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
     /** The XPath source used by TemplateTag and ApplyTemplatesTag to pass XPath contexts */
     private Object xpathSource;
 
+    /**
+     * Constructs a new {@code StylesheetTag} instance.
+     */
     public StylesheetTag() {
     }
 
     /**
      * Adds a new template rule to this stylesheet
+     *
+     * @param rule the rule.
      */
     public void addTemplate( final Rule rule ) {
         getStylesheet().addRule( rule );
@@ -63,6 +68,9 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
 
     /**
      * Factory method to create a new stylesheet
+     *
+     * @param output the XML output destination.
+     * @return the new stylesheet.
      */
     protected Stylesheet createStylesheet(final XMLOutput output) {
         final JellyStylesheet answer = new JellyStylesheet();
@@ -113,7 +121,11 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
         return mode;
     }
 
-    /** @return The source on which the stylesheet should run
+    /**
+     * Gets the source on which the stylesheet should run.
+     *
+     * @return The source on which the stylesheet should run
+     * @throws JaxenException if the XPath expression cannot be evaluated.
      */
     protected Object getSource() throws JaxenException {
         final Object source = getXPathContext();
@@ -126,11 +138,18 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
     // Properties
     //-------------------------------------------------------------------------
 
+    /**
+     * Gets the stylesheet.
+     *
+     * @return the stylesheet.
+     */
     public Stylesheet getStylesheet() {
         return stylesheet;
     }
 
     /**
+     * Gets the XMLOutput from the stylesheet if available.
+     *
      * @return The XMLOutput from the stylesheet if available
      */
     public XMLOutput getStylesheetOutput() {
@@ -158,7 +177,11 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
         this.mode = mode;
     }
 
-    /** Sets the XPath expression to evaluate. */
+    /**
+     * Sets the XPath expression to evaluate.
+     *
+     * @param select the XPath expression to evaluate.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }
@@ -168,6 +191,8 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
 
     /**
      * Sets the XMLOutput to use by the current stylesheet
+     *
+     * @param output the XMLOutput to use by the current stylesheet.
      */
     public void setStylesheetOutput(final XMLOutput output) {
         if (stylesheet instanceof JellyStylesheet) {
@@ -176,7 +201,10 @@ public class StylesheetTag extends XPathTagSupport implements XPathSource {
         }
     }
 
-    /** Sets the variable name to define for this expression
+    /**
+     * Sets the variable name to define for this expression
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

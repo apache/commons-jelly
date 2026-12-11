@@ -62,9 +62,18 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class ButtonGroupTag extends ComponentTag {
 
-    /**If the child is an AbstractButton, add it to the button group. Otherwise,
+    /**
+     * Constructs a new {@code ButtonGroupTag} instance.
+     */
+    public ButtonGroupTag() {
+    }
+
+
+    /**
+     * If the child is an AbstractButton, add it to the button group. Otherwise,
      * pass through to the parent component tag.
-     * @throws JellyTagException
+     *
+     * @throws JellyTagException if the tag cannot be evaluated.
      * @see org.apache.commons.jelly.tags.swing.ContainerTag#addChild(java.awt.Component, Object)
      */
     @Override
@@ -80,6 +89,11 @@ public class ButtonGroupTag extends ComponentTag {
         }
     }
 
+    /**
+     * Gets the button group.
+     *
+     * @return the button group.
+     */
     protected ButtonGroup getButtonGroup() {
         return (ButtonGroup) getBean();
     }

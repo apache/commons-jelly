@@ -26,6 +26,13 @@ import org.apache.commons.jelly.expression.Expression;
  */
 public class AssertEqualsTag extends AssertTagSupport {
 
+    /**
+     * Constructs a new {@code AssertEqualsTag} instance.
+     */
+    public AssertEqualsTag() {
+    }
+
+
     private Expression actual;
     private Expression expected;
 
@@ -59,6 +66,8 @@ public class AssertEqualsTag extends AssertTagSupport {
     /**
      * Sets the actual value which will be compared against the
      * expected value.
+     *
+     * @param actual the actual value which will be compared against the expected value.
      */
     public void setActual(final Expression actual) {
         this.actual = actual;
@@ -66,6 +75,8 @@ public class AssertEqualsTag extends AssertTagSupport {
 
     /**
      * Sets the expected value to be tested against
+     *
+     * @param expected the expected value to be tested against.
      */
     public void setExpected(final Expression expected) {
         this.expected = expected;

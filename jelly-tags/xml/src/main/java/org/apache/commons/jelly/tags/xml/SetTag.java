@@ -67,6 +67,9 @@ public class SetTag extends XPathTagSupport {
 
     private final String delim = null;
 
+    /**
+     * Constructs a new {@code SetTag} instance.
+     */
     public SetTag() {
 
     }
@@ -213,19 +216,25 @@ public class SetTag extends XPathTagSupport {
         return l;
     }
 
-    /** If set to true, will ensure that the (XPath) text-value
-      * of the selected node is taken instead of the node
-      * itself.
-      * This ensures that, thereafter, string manipulations
-      * can be performed on the result.
-      */
+    /**
+     * If set to true, will ensure that the (XPath) text-value
+     * of the selected node is taken instead of the node
+     * itself.
+     * This ensures that, thereafter, string manipulations
+     * can be performed on the result.
+     *
+     * @param asString the as string.
+     */
     public void setAsString(final boolean asString) {
         this.asString = new Boolean(asString);
     }
 
-    /** If set, returns a string delimited by this delimiter.
-      * Implies {@code asString} to be true.
-      */
+    /**
+     * If set, returns a string delimited by this delimiter.
+     * Implies {@code asString} to be true.
+     *
+     * @param delim the delim.
+     */
     public void setDelim(final String delim) {
         this.delimiter = delim;
         if ( delim!=null ) {
@@ -235,6 +244,8 @@ public class SetTag extends XPathTagSupport {
 
     /**
      * Sets whether to sort ascending or descending.
+     *
+     * @param descending whether to sort ascending or descending.
      */
     public void setDescending(final boolean descending) {
         if (xpCmp == null) {
@@ -246,29 +257,40 @@ public class SetTag extends XPathTagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Sets the XPath expression to evaluate. */
+    /**
+     * Sets the XPath expression to evaluate.
+     *
+     * @param select the XPath expression to evaluate.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }
 
-    /** If set to true will only take the first element matching.
-        It then guarantees that the result is of type
-        {@link org.dom4j.Node} thereby making sure that, for example,
-        when an element is selected, one can directly call such methods
-        as setAttribute.
-        <p>
-        If set to false, guarantees that a list is returned.
-        </p>
-        <p>
-        If set to false, guarantees that a list is returned.
-        </p>
-        */
+    /**
+     * If set to true will only take the first element matching.
+     * It then guarantees that the result is of type
+     * {@link org.dom4j.Node} thereby making sure that, for example,
+     * when an element is selected, one can directly call such methods
+     * as setAttribute.
+     * <p>
+     * If set to false, guarantees that a list is returned.
+     * </p>
+     * <p>
+     * If set to false, guarantees that a list is returned.
+     * </p>
+     *
+     * @param single the single.
+     */
     public void setSingle(final boolean single) {
         this.single = new Boolean(single);
     }
 
-    /** Sets the xpath expression to use to sort selected nodes.
-     *  Ignored if single is true.
+    /**
+     * Sets the xpath expression to use to sort selected nodes.
+     * Ignored if single is true.
+     *
+     * @param sortXPath the xpath expression to use to sort selected nodes.
+     * @throws JaxenException if the XPath expression cannot be evaluated.
      */
     public void setSort(final XPath sortXPath) throws JaxenException {
         if (xpCmp == null) {
@@ -277,7 +299,10 @@ public class SetTag extends XPathTagSupport {
         xpCmp.setXpath(sortXPath);
     }
 
-    /** Sets the variable name to define for this expression
+    /**
+     * Sets the variable name to define for this expression
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

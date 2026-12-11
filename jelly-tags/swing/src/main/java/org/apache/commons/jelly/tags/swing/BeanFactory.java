@@ -23,6 +23,11 @@ public class BeanFactory implements Factory {
 
     private final Class beanClass;
 
+    /**
+     * Constructs a new {@code BeanFactory} instance.
+     *
+     * @param beanClass the bean implementation class.
+     */
     public BeanFactory(final Class beanClass) {
         this.beanClass = beanClass;
     }

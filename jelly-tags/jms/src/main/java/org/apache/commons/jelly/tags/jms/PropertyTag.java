@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
   */
 public class PropertyTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code PropertyTag} instance.
+     */
+    public PropertyTag() {
+    }
+
+
     /** Stores the name of the property */
     private String name;
 
@@ -50,15 +57,21 @@ public class PropertyTag extends TagSupport {
         }
     }
 
-    /** Sets the name of the JMS property
-      */
+    /**
+     * Sets the name of the JMS property
+     *
+     * @param name the name of the JMS property.
+     */
     public void setName(final String name) {
         this.name = name;
     }
 
-    /** Sets the value of the JMS property.
-      * If no value is set then the body of the tag is used
-      */
+    /**
+     * Sets the value of the JMS property.
+     * If no value is set then the body of the tag is used
+     *
+     * @param value the value of the JMS property.
+     */
     public void setValue(final Object value) {
         this.value = value;
     }

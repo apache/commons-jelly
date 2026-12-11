@@ -28,24 +28,36 @@ public interface Expression {
     /**
      * Evaluates the expression with the given context
      * and returns the result
+     *
+     * @param context the Jelly execution context.
+     * @return the value of the expression.
      */
     Object evaluate(JellyContext context);
 
     /**
      * Evaluates the expression with the given context
      * coercing the result to be a boolean.
+     *
+     * @param context the Jelly execution context.
+     * @return the expression result converted to a boolean.
      */
     boolean evaluateAsBoolean(JellyContext context);
 
     /**
      * Evaluates the expression with the given context
      * coercing the result to be an Iterator.
+     *
+     * @param context the Jelly execution context.
+     * @return an iterator over the expression result.
      */
     Iterator evaluateAsIterator(JellyContext context);
 
     /**
      * Evaluates the expression with the given context
      * coercing the result to be a String.
+     *
+     * @param context the Jelly execution context.
+     * @return the expression result converted to a string.
      */
     String evaluateAsString(JellyContext context);
 
@@ -64,10 +76,15 @@ public interface Expression {
      * <p>
      * So using this method, nested expressions can be evaluated to the
      * actual underlying value object.
+     *
+     * @param context the Jelly execution context.
+     * @return the evaluated value after resolving nested expressions.
      */
     Object evaluateRecurse(JellyContext context);
 
     /**
+     * Gets the textual representation of this expression.
+     *
      * @return The textual representation of this expression
      */
     String getExpressionText();

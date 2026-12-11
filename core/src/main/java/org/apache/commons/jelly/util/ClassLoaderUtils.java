@@ -25,6 +25,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class ClassLoaderUtils {
 
+    /**
+     * Constructs a new {@code ClassLoaderUtils} instance.
+     */
+    public ClassLoaderUtils() {
+    }
+
+
     /** Log for debug etc output */
     private static final Log log = LogFactory.getLog(ClassLoaderUtils.class);
 
@@ -50,6 +57,13 @@ public class ClassLoaderUtils {
      * <li>The class loader used to load the calling class.</li>
      * <li>The System class loader.</li>
      * </ul>
+     *
+     * @param specifiedLoader the explicitly configured class loader.
+     * @param useContextClassLoader the use context class loader.
+     * @param callingClass the class requesting the lookup.
+     * @return the class loader to be used for instantiating application objects when required. This is determined based upon the following rules: <ul> <li>The
+     * specified class loader, if any</li> <li>The thread context class loader, if it exists and {@code useContextClassLoader} is true</li> <li>The class loader
+     * used to load the calling class.</li> <li>The System class loader.</li> </ul>.
      */
     public static ClassLoader getClassLoader(final ClassLoader specifiedLoader, final boolean useContextClassLoader, final Class callingClass) {
         if (specifiedLoader != null) {
@@ -72,6 +86,12 @@ public class ClassLoaderUtils {
      * <li>The class loader used to load the calling class.</li>
      * <li>The System class loader.</li>
      * </ul>
+     *
+     * @param specifiedLoader the explicitly configured class loader.
+     * @param callingClass the class requesting the lookup.
+     * @return the class loader to be used for instantiating application objects when a context class loader is not specified. This is determined based upon the
+     * following rules: <ul> <li>The specified class loader, if any</li> <li>The class loader used to load the calling class.</li> <li>The System class
+     * loader.</li> </ul>.
      */
     public static ClassLoader getClassLoader(final ClassLoader specifiedLoader, final Class callingClass) {
         if (specifiedLoader != null) {
@@ -83,6 +103,11 @@ public class ClassLoaderUtils {
     /**
      * Loads the given class using the current Thread's context class loader first
      * otherwise use the class loader which loaded this class.
+     *
+     * @param className the fully qualified class name.
+     * @param callingClass the class requesting the lookup.
+     * @return the loaded class.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     public static Class loadClass(final String className, final Class callingClass) throws ClassNotFoundException {
         final ClassLoader loader = Thread.currentThread().getContextClassLoader();
@@ -99,6 +124,13 @@ public class ClassLoaderUtils {
      * <li>the current Thread's context class loader first, if asked</li>
      * <li>otherwise use the class loader which loaded this class.</li>
      * </ol>
+     *
+     * @param className the fully qualified class name.
+     * @param specifiedLoader the explicitly configured class loader.
+     * @param useContextLoader whether to use the thread context class loader.
+     * @param callingClass the class requesting the lookup.
+     * @return the loaded class.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     public static Class loadClass(final String className, final ClassLoader specifiedLoader, final boolean useContextLoader, final Class callingClass) throws ClassNotFoundException {
         Class clazz = null;

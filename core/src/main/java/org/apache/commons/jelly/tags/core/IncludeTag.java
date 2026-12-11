@@ -35,6 +35,9 @@ public class IncludeTag extends TagSupport {
     private boolean shouldExport;
     private boolean shouldInherit;
 
+    /**
+     * Constructs a new {@code IncludeTag} instance.
+     */
     public IncludeTag() {
         this.shouldExport = false;
         this.shouldInherit = true;
@@ -70,14 +73,29 @@ public class IncludeTag extends TagSupport {
         return file;
     }
 
+    /**
+     * Tests whether variables are exported to the parent context.
+     *
+     * @return {@code true} if variables are exported to the parent context; {@code false} otherwise.
+     */
     public boolean isExport() {
         return this.shouldExport;
     }
 
+    /**
+     * Tests whether variables are inherited from the parent context.
+     *
+     * @return {@code true} if variables are inherited from the parent context; {@code false} otherwise.
+     */
     public boolean isInherit() {
         return this.shouldInherit;
     }
 
+    /**
+     * Sets the export.
+     *
+     * @param export the export.
+     */
     public void setExport(final String export) {
         if ("true".equals(export)) {
             this.shouldExport = true;
@@ -95,6 +113,11 @@ public class IncludeTag extends TagSupport {
         this.file = file;
     }
 
+    /**
+     * Sets the inherit.
+     *
+     * @param inherit the inherit.
+     */
     public void setInherit(final String inherit) {
         if ("true".equals(inherit)) {
             this.shouldInherit = true;
@@ -103,7 +126,11 @@ public class IncludeTag extends TagSupport {
         }
     }
 
-    /** Sets the URI (relative URI or absolute URL) for the script to evaluate. */
+    /**
+     * Sets the URI (relative URI or absolute URL) for the script to evaluate.
+     *
+     * @param uri the URI (relative URI or absolute URL) for the script to evaluate.
+     */
     public void setUri(final String uri) {
         this.uri = uri;
     }

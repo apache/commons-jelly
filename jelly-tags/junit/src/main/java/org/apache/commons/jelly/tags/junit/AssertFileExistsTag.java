@@ -28,6 +28,13 @@ import org.apache.commons.jelly.XMLOutput;
 public class AssertFileExistsTag extends AssertTagSupport
 {
 
+    /**
+     * Constructs a new {@code AssertFileExistsTag} instance.
+     */
+    public AssertFileExistsTag() {
+    }
+
+
 	/** The file to check */
 	private File file;
 

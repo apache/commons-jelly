@@ -27,6 +27,9 @@ public class TextMessageTag extends MessageTag {
 
     private String text;
 
+    /**
+     * Constructs a new {@code TextMessageTag} instance.
+     */
     public TextMessageTag() {
     }
 
@@ -48,6 +51,8 @@ public class TextMessageTag extends MessageTag {
     /**
      * Sets the body of the message, a String. If this value is not set or
      * the value is null then the content of the tag will be used instead.
+     *
+     * @param text the body of the message, a String.
      */
     public void setText(final String text) {
         this.text = text;

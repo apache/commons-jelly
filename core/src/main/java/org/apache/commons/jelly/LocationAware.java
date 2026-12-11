@@ -26,42 +26,58 @@ package org.apache.commons.jelly;
 public interface LocationAware {
 
     /**
+     * Gets the column number of the tag.
+     *
      * @return The column number of the tag
      */
     int getColumnNumber();
 
     /**
+     * Gets the element name which caused the problem.
+     *
      * @return The element name which caused the problem
      */
     String getElementName();
 
     /**
+     * Gets the Jelly file which caused the problem.
+     *
      * @return The Jelly file which caused the problem
      */
     String getFileName();
 
     /**
+     * Gets the line number of the tag.
+     *
      * @return The line number of the tag
      */
     int getLineNumber();
 
     /**
      * Sets the column number of the tag
+     *
+     * @param columnNumber the column number of the tag.
      */
     void setColumnNumber(int columnNumber);
 
     /**
      * Sets the element name which caused the problem
+     *
+     * @param elementName the element name which caused the problem.
      */
     void setElementName(String elementName);
 
     /**
      * Sets the Jelly file which caused the problem
+     *
+     * @param fileName the Jelly file which caused the problem.
      */
     void setFileName(String fileName);
 
     /**
      * Sets the line number of the tag
+     *
+     * @param lineNumber the line number of the tag.
      */
     void setLineNumber(int lineNumber);
 }

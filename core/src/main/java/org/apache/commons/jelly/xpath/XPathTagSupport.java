@@ -22,8 +22,20 @@ import org.apache.commons.jelly.TagSupport;
   */
 public abstract class XPathTagSupport extends TagSupport {
 
+    /**
+     * Constructs a new {@code XPathTagSupport} instance.
+     */
+    public XPathTagSupport() {
+    }
+
+
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Gets the x path context.
+     *
+     * @return the x path context.
+     */
     protected Object getXPathContext() {
         final XPathSource tag = (XPathSource) findAncestorWithClass( XPathSource.class );
         if ( tag != null ) {

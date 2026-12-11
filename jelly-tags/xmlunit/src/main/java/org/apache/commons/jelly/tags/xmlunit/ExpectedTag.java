@@ -22,7 +22,16 @@ import org.apache.commons.jelly.XMLOutput;
 import org.dom4j.Document;
 import org.dom4j.io.SAXReader;
 
+/**
+ * Supplies the expected XML document for a document equality assertion.
+ */
 public class ExpectedTag extends XMLUnitTagSupport {
+
+    /**
+     * Constructs a new {@code ExpectedTag} instance.
+     */
+    public ExpectedTag() {
+    }
 
     @Override
     protected SAXReader createSAXReader() {

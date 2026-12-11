@@ -28,6 +28,13 @@ import org.apache.commons.jelly.XMLOutput;
 public class AssertFileNotFoundTag extends AssertTagSupport
 {
 
+    /**
+     * Constructs a new {@code AssertFileNotFoundTag} instance.
+     */
+    public AssertFileNotFoundTag() {
+    }
+
+
     /** The file to check */
     private File file;
 

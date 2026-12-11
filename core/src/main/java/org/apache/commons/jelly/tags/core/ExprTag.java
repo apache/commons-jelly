@@ -31,6 +31,9 @@ public class ExprTag extends TagSupport {
     /** The expression to evaluate. */
     private Expression value;
 
+    /**
+     * Constructs a new {@code ExprTag} instance.
+     */
     public ExprTag() {
     }
 

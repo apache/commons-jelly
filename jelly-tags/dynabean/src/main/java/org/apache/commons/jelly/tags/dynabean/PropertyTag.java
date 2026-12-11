@@ -37,6 +37,9 @@ public class PropertyTag extends TagSupport {
     private Class propertyClass;
     private DynaProperty prop;
 
+    /**
+     * Constructs a new {@code PropertyTag} instance.
+     */
     public PropertyTag() {
     }
 
@@ -115,7 +118,9 @@ public class PropertyTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
-     * Returns the Class for this property
+     * Gets the Class for this property
+     *
+     * @return the Class for this property.
      */
     public Class getPropertyClass() {
         return propertyClass;
@@ -123,6 +128,8 @@ public class PropertyTag extends TagSupport {
 
     /**
      * Sets the name of this property
+     *
+     * @param name the name of this property.
      */
     public void setName(final String name) {
         this.name = name;
@@ -130,6 +137,8 @@ public class PropertyTag extends TagSupport {
 
     /**
      * Sets the Class instance for this property
+     *
+     * @param propertyClass the Class instance for this property.
      */
     public void setPropertyClass(final Class propertyClass) {
         this.propertyClass = propertyClass;
@@ -137,6 +146,8 @@ public class PropertyTag extends TagSupport {
 
     /**
      * Sets the type name of this property
+     *
+     * @param type the type name of this property.
      */
     public void setType(final String type) {
         this.type = type;

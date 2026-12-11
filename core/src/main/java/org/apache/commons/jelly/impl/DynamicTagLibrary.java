@@ -35,9 +35,17 @@ public class DynamicTagLibrary extends TagLibrary {
     private final Map templates = new HashMap();
     private TagLibrary parent;
 
+    /**
+     * Constructs a new {@code DynamicTagLibrary} instance.
+     */
     public DynamicTagLibrary() {
     }
 
+    /**
+     * Constructs a new {@code DynamicTagLibrary} instance.
+     *
+     * @param uri the namespace URI.
+     */
     public DynamicTagLibrary(final String uri) {
         this.uri = uri;
     }
@@ -117,12 +125,20 @@ public class DynamicTagLibrary extends TagLibrary {
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the namespace URI.
+     *
+     * @return the namespace URI.
+     */
     public String getUri() {
         return uri;
     }
 
     /**
      * Creates a new Jelly Bean Tag with the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param factory the factory to use.
      */
     public void registerBeanTag(final String name, final TagFactory factory) {
         templates.put(name, factory);
@@ -130,6 +146,9 @@ public class DynamicTagLibrary extends TagLibrary {
 
     /**
      * Creates a new tag with the given name and template
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param template the template.
      */
     public void registerDynamicTag(final String name, final Script template) {
         templates.put(name, template);
@@ -143,6 +162,11 @@ public class DynamicTagLibrary extends TagLibrary {
         this.parent = parent;
     }
 
+    /**
+     * Sets the namespace URI.
+     *
+     * @param uri the namespace URI.
+     */
     public void setUri(final String uri) {
         this.uri = uri;
     }

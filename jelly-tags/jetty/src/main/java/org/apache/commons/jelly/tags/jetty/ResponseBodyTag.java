@@ -31,6 +31,13 @@ import org.mortbay.util.ByteArrayISO8859Writer;
 public class ResponseBodyTag extends TagSupport {
 
     /**
+     * Constructs a new {@code ResponseBodyTag} instance.
+     */
+    public ResponseBodyTag() {
+    }
+
+
+    /**
      * Perform the tag functionality. In this case, set the body of a
      * http response found in the jelly context
      *

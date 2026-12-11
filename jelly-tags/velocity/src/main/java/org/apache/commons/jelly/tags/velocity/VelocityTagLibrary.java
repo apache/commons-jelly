@@ -24,6 +24,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class VelocityTagLibrary extends TagLibrary
 {
+    /**
+     * Constructs a new {@code VelocityTagLibrary} instance.
+     */
     public VelocityTagLibrary()
     {
         registerTag( "merge", MergeTag.class );

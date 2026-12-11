@@ -35,6 +35,12 @@ public class XPathComparator implements Comparator {
      * My own runtime exception in case something goes wrong with sort.
      */
     public static class XPathSortException extends NestedRuntimeException {
+        /**
+         * Constructs a new {@code XPathSortException} instance.
+         *
+         * @param message the diagnostic message.
+         * @param cause the underlying cause.
+         */
         public XPathSortException(final String message, final Throwable cause) {
             super(message, cause);
         }
@@ -46,15 +52,31 @@ public class XPathComparator implements Comparator {
     /** Sort descending or ascending */
     private boolean descending = false;
 
+    /**
+     * Constructs a new {@code XPathComparator} instance.
+     */
     public XPathComparator() {
 
     }
 
+    /**
+     * Constructs a new {@code XPathComparator} instance.
+     *
+     * @param xpath the XPath.
+     * @param descending whether to sort in descending order.
+     */
     public XPathComparator(final XPath xpath, final boolean descending) {
         this.xpath = xpath;
         this.descending = descending;
     }
 
+    /**
+     * Compares two nodes using the configured XPath expression and sort order.
+     *
+     * @param n1 the first node to compare.
+     * @param n2 the second node to compare.
+     * @return a negative value, zero, or a positive value according to the node ordering.
+     */
     public int compare(final Node n1, final Node n2) {
         try {
 
@@ -91,6 +113,9 @@ public class XPathComparator implements Comparator {
 
     /**
      * Turns the XPath result value into a Comparable object.
+     *
+     * @param value the value to use.
+     * @return the comparable value.
      */
     protected Comparable getComparableValue(Object value) {
         if (value instanceof List) {
@@ -113,14 +138,29 @@ public class XPathComparator implements Comparator {
         return value.toString();
     }
 
+    /**
+     * Gets the XPath.
+     *
+     * @return the XPath.
+     */
     public XPath getXpath() {
         return xpath;
     }
 
+    /**
+     * Sets the descending.
+     *
+     * @param descending the descending.
+     */
     public void setDescending(final boolean descending) {
         this.descending = descending;
     }
 
+    /**
+     * Sets the XPath.
+     *
+     * @param xpath the XPath.
+     */
     public void setXpath(final XPath xpath) {
         this.xpath = xpath;
     }

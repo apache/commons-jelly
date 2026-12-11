@@ -124,6 +124,9 @@ public class SwingTagLibrary extends TagLibrary {
     /** A map of element name to bean class objects */
     private Map factoryMap;
 
+    /**
+     * Constructs a new {@code SwingTagLibrary} instance.
+     */
     public SwingTagLibrary() {
         registerTag( "action", ActionTag.class );
         registerTag( "buttonGroup", ButtonGroupTag.class );
@@ -186,6 +189,9 @@ public class SwingTagLibrary extends TagLibrary {
     }
 
     /**
+     * Gets the Factory of the Swing component for the given element name.
+     *
+     * @param elementName the source element name.
      * @return The Factory of the Swing component for the given element name
      */
     public Factory getFactory(final String elementName) {
@@ -195,6 +201,11 @@ public class SwingTagLibrary extends TagLibrary {
     // Implementation methods
     //-------------------------------------------------------------------------
 
+    /**
+     * Gets the factory map.
+     *
+     * @return the factory map.
+     */
     protected Map getFactoryMap() {
         if ( factoryMap == null ) {
             factoryMap = new HashMap();
@@ -205,6 +216,9 @@ public class SwingTagLibrary extends TagLibrary {
 
     /**
      * Register a bean factory for the given element name and class
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param beanClass the bean implementation class.
      */
     protected void registerBeanFactory(final String name, final Class beanClass) {
         registerFactory(name, new BeanFactory(beanClass));
@@ -275,6 +289,9 @@ public class SwingTagLibrary extends TagLibrary {
 
     /**
      * Register a widget factory for the given element name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param factory the factory to use.
      */
     protected void registerFactory(final String name, final Factory factory) {
         getFactoryMap().put(name, factory);

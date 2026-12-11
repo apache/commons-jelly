@@ -40,6 +40,13 @@ import org.apache.commons.jelly.XMLOutput;
 public class JellyServlet extends HttpServlet {
 
     /**
+     * Constructs a new {@code JellyServlet} instance.
+     */
+    public JellyServlet() {
+    }
+
+
+    /**
      * The HTTP request object context key.
      */
     public static final String REQUEST = "request";
@@ -51,8 +58,9 @@ public class JellyServlet extends HttpServlet {
 
     /**
      * See org.apache.velocity.servlet.VelocityServlet#createContext
-     * @param req
-     * @param res
+     *
+     * @param req the req.
+     * @param res the res.
      * @return A new context.
      */
     protected JellyContext createContext(
@@ -85,10 +93,11 @@ public class JellyServlet extends HttpServlet {
 
     /**
      * Handles all requests
+     *
      * @param req HttpServletRequest object containing client request
      * @param res HttpServletResponse object for the response
-     * @throws ServletException
-     * @throws IOException
+     * @throws ServletException if servlet fails.
+     * @throws IOException if an I/O error occurs.
      */
     protected void doRequest(final HttpServletRequest req, final HttpServletResponse res)
         throws ServletException, IOException {
@@ -107,12 +116,14 @@ public class JellyServlet extends HttpServlet {
      * Invoked when there is an error thrown in any part of doRequest() processing.
      * <br><br>
      * Default will send a simple HTML response indicating there was a problem.
-     *<br><br>
+     * <br><br>
      * Ripped from VelocityServlet.
      *
      * @param request original HttpServletRequest from servlet container.
      * @param response HttpServletResponse object from servlet container.
-     * @param cause  Exception that was thrown by some other part of process.
+     * @param cause Exception that was thrown by some other part of process.
+     * @throws ServletException if servlet fails.
+     * @throws IOException if an I/O error occurs.
      */
     protected void error(
         final HttpServletRequest request,
@@ -152,9 +163,10 @@ public class JellyServlet extends HttpServlet {
      * </p>
      *
      * See org.apache.velocity.servlet.VelocityServlet#getTemplate
-     * @param req
+     *
+     * @param req the req.
      * @return A URL.
-     * @throws MalformedURLException
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     protected URL getScript(final HttpServletRequest req)
         throws MalformedURLException {
@@ -172,13 +184,14 @@ public class JellyServlet extends HttpServlet {
 
     /**
      * See org.apache.velocity.servlet.VelocityServlet#mergeTemplate
-     * @param script
-     * @param context
-     * @param req
-     * @param res
-     * @throws IOException
-     * @throws UnsupportedEncodingException
-     * @throws JellyException
+     *
+     * @param script the script to execute.
+     * @param context the Jelly execution context.
+     * @param req the req.
+     * @param res the res.
+     * @throws IOException if an I/O error occurs.
+     * @throws UnsupportedEncodingException if unsupported encoding fails.
+     * @throws JellyException if the script cannot be processed.
      */
     protected void runScript(
         final URL script,

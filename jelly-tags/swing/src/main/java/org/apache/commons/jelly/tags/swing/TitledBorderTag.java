@@ -36,6 +36,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class TitledBorderTag extends BorderTagSupport {
 
+    /**
+     * Constructs a new {@code TitledBorderTag} instance.
+     */
+    public TitledBorderTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(TitledBorderTag.class);
 
@@ -47,6 +54,9 @@ public class TitledBorderTag extends BorderTagSupport {
     private Color color;
 
     /**
+     * Resolves a border title justification name to its numeric constant.
+     *
+     * @param text the text to process.
      * @return The enumeration for the title justification
      */
     protected int asTitleJustification(final String text) {
@@ -72,6 +82,9 @@ public class TitledBorderTag extends BorderTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Resolves a border title position name to its numeric constant.
+     *
+     * @param text the text to process.
      * @return The enumeration for the title position
      */
     protected int asTitlePosition(final String text) {
@@ -131,6 +144,8 @@ public class TitledBorderTag extends BorderTagSupport {
 
     /**
      * Sets the color of the title for this border. Can be set via a nested {@code <color>} tag.
+     *
+     * @param color the color of the title for this border.
      */
     public void setColor(final Color color) {
         this.color = color;
@@ -138,6 +153,8 @@ public class TitledBorderTag extends BorderTagSupport {
 
     /**
      * Sets the Font to be used by the title. Can be set via a nested {@code <font>} tag.
+     *
+     * @param font the Font to be used by the title.
      */
     public void setFont(final Font font) {
         this.font = font;
@@ -148,6 +165,8 @@ public class TitledBorderTag extends BorderTagSupport {
 
     /**
      * Sets the title text for this border.
+     *
+     * @param title the title text for this border.
      */
     public void setTitle(final String title) {
         this.title = title;
@@ -156,6 +175,8 @@ public class TitledBorderTag extends BorderTagSupport {
     /**
      * Sets the justification of the title. The String is case insensitive.
      * Possible values are {LEFT, CENTER, RIGHT, LEADING, TRAILING}
+     *
+     * @param titleJustification the justification of the title.
      */
     public void setTitleJustification(final String titleJustification) {
         this.titleJustification = titleJustification;
@@ -164,6 +185,8 @@ public class TitledBorderTag extends BorderTagSupport {
     /**
      * Sets the position of the title. The String is case insensitive.
      * Possible values are {ABOVE_TOP, TOP, BELOW_TOP, ABOVE_BOTTOM, BOTTOM, BELOW_BOTTOM}
+     *
+     * @param titlePosition the position of the title.
      */
     public void setTitlePosition(final String titlePosition) {
         this.titlePosition = titlePosition;

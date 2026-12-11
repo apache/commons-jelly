@@ -24,7 +24,10 @@ import org.apache.commons.jelly.JellyTagException;
 public interface BeanSource {
 
     /**
+     * Gets the bean to which this tag is associated.
+     *
      * @return The bean to which this tag is associated
+     * @throws JellyTagException if the requested object cannot be obtained.
      */
     Object getBean() throws JellyTagException;
 }

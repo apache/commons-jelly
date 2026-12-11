@@ -50,9 +50,19 @@ public class TemplateTag extends TagSupport implements XPathSource {
     /** The source XPath context for any child tags */
     private Object xpathSource;
 
+    /**
+     * Constructs a new {@code TemplateTag} instance.
+     */
     public TemplateTag() {
     }
 
+    /**
+     * Creates the action that evaluates this template.
+     *
+     * @param tag the tag.
+     * @param output the XML output destination.
+     * @return the new action.
+     */
     protected Action createAction(final StylesheetTag tag, final XMLOutput output) {
         return node -> {
 
@@ -79,6 +89,13 @@ public class TemplateTag extends TagSupport implements XPathSource {
 
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Creates a stylesheet rule for this template.
+     *
+     * @param tag the tag.
+     * @param output the XML output destination.
+     * @return the new rule.
+     */
     protected Rule createRule(final StylesheetTag tag, final XMLOutput output) {
         return new Rule( match, createAction(tag, output) );
     }
@@ -128,6 +145,11 @@ public class TemplateTag extends TagSupport implements XPathSource {
         return xpathSource;
     }
 
+    /**
+     * Sets the match.
+     *
+     * @param match the match.
+     */
     public void setMatch(final Pattern match) {
         this.match = match;
     }

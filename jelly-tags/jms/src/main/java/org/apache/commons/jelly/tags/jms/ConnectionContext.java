@@ -25,5 +25,12 @@ import org.apache.commons.messenger.Messenger;
   */
 public interface ConnectionContext {
 
+    /**
+     * Gets the connection.
+     *
+     * @return the connection.
+     * @throws JellyTagException if the requested messenger cannot be obtained.
+     * @throws JMSException if the JMS operation fails.
+     */
     Messenger getConnection() throws JellyTagException, JMSException;
 }

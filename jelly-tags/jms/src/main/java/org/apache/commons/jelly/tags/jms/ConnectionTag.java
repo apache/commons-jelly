@@ -28,6 +28,13 @@ import org.apache.commons.messenger.MessengerManager;
   */
 public class ConnectionTag extends TagSupport implements ConnectionContext {
 
+    /**
+     * Constructs a new {@code ConnectionTag} instance.
+     */
+    public ConnectionTag() {
+    }
+
+
     /** The variable name to create */
     private String var;
 
@@ -70,14 +77,20 @@ public class ConnectionTag extends TagSupport implements ConnectionContext {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Sets the name of the Messenger (JMS connection pool) to use
-      */
+    /**
+     * Sets the name of the Messenger (JMS connection pool) to use
+     *
+     * @param name the name of the Messenger (JMS connection pool) to use.
+     */
     public void setName(final String name) {
         this.name = name;
     }
 
-    /** Sets the variable name to use for the exported Messenger (JMS connection pool)
-      */
+    /**
+     * Sets the variable name to use for the exported Messenger (JMS connection pool)
+     *
+     * @param var the variable name to use for the exported Messenger (JMS connection pool).
+     */
     public void setVar(final String var) {
         this.var = var;
     }

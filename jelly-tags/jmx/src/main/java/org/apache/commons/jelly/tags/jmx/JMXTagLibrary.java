@@ -34,6 +34,9 @@ public class JMXTagLibrary extends BeanTagLibrary {
         ConvertUtils.register( new ObjectNameConverter(), ObjectName.class );
     }
 
+    /**
+     * Constructs a new {@code JMXTagLibrary} instance.
+     */
     public JMXTagLibrary() {
         registerTag("mbean", BeanTag.class);
         registerTag("operation", OperationTag.class);

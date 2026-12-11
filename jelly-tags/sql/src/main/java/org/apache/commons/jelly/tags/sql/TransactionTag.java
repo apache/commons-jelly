@@ -38,13 +38,22 @@ public class TransactionTag extends TagSupport {
     private static final String TRANSACTION_REPEATABLE_READ = "repeatable_read";
     private static final String TRANSACTION_SERIALIZABLE = "serializable";
 
+    /**
+     * The configured data source or data source name.
+     */
     protected Object rawDataSource;
+    /**
+     * Whether a data source was explicitly configured.
+     */
     protected boolean dataSourceSpecified;
 
     private Connection conn;
     private int isolation = Connection.TRANSACTION_NONE;
     private int origIsolation;
 
+    /**
+     * Constructs a new {@code TransactionTag} instance.
+     */
     public TransactionTag() {
     }
 
@@ -134,6 +143,8 @@ public class TransactionTag extends TagSupport {
     /**
      * Called by nested parameter elements to get a reference to
      * the Connection.
+     *
+     * @return the shared connection.
      */
     public Connection getSharedConnection() {
         return conn;
@@ -142,6 +153,8 @@ public class TransactionTag extends TagSupport {
     /**
      * Sets the SQL DataSource. DataSource can be
      * a String or a DataSource object.
+     *
+     * @param dataSource the SQL DataSource.
      */
     public void setDataSource(final Object dataSource) {
         this.rawDataSource = dataSource;
@@ -150,6 +163,9 @@ public class TransactionTag extends TagSupport {
 
     /**
      * Sets the transaction isolation level.
+     *
+     * @param iso the transaction isolation level.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setIsolation(final String iso) throws JellyTagException {
 

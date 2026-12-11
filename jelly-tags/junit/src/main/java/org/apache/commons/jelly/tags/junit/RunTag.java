@@ -40,6 +40,13 @@ import junit.framework.TestResult;
  */
 public class RunTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code RunTag} instance.
+     */
+    public RunTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(RunTag.class);
 
@@ -50,6 +57,9 @@ public class RunTag extends TagSupport {
     /**
      * Factory method to create a new TestResult to capture the output of
      * the test cases
+     *
+     * @param output the XML output destination.
+     * @return the new test result.
      */
     protected TestResult createResult(final XMLOutput output) {
         return new TestResult();
@@ -61,6 +71,9 @@ public class RunTag extends TagSupport {
     /**
      * Factory method to create a new TestListener to capture the output of
      * the test cases
+     *
+     * @param output the XML output destination.
+     * @return the new test listener.
      */
     protected TestListener createTestListener(final XMLOutput output) {
         return new TestListener() {
@@ -179,6 +192,8 @@ public class RunTag extends TagSupport {
 
     /**
      * Handles SAX Exceptions
+     *
+     * @param e the exception being reported.
      */
     protected void handleSAXException(final SAXException e) {
         log.error( "Caught: " + e, e );
@@ -212,6 +227,9 @@ public class RunTag extends TagSupport {
     }
 
     /**
+     * Formats a throwable stack trace as text.
+     *
+     * @param t the throwable to inspect.
      * @return The stack trace as a String
      */
     protected String stackTraceToString(final Throwable t) {

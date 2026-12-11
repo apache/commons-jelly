@@ -185,7 +185,7 @@ public class XMLParser extends DefaultHandler {
     }
 
     /**
-    * Constructs s a new XMLParser, with the boolean
+     * Constructs s a new XMLParser, with the boolean
      * allowDtdToCallExternalEntities being passed in. If this is set to false,
      * the XMLParser will be created with:
      * XMLReader spf = XMLReaderFactory.createXMLReader();
@@ -194,28 +194,34 @@ public class XMLParser extends DefaultHandler {
      * spf.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd",false);
      * as given by
      * https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#XMLReader
+     *
+     * @param allowDtdToCallExternalEntities the allow dtd to call external entities.
      */
     public XMLParser(final boolean allowDtdToCallExternalEntities) {
         this.allowDtdToCallExternalEntities = allowDtdToCallExternalEntities;
     }
 
     /**
-   * Constructs ts a new XMLParser, allowing a SAXParser to be passed in.  This
+     * Constructs ts a new XMLParser, allowing a SAXParser to be passed in.  This
      * allows XMLParser to be used in environments which are unfriendly to
      * JAXP1.1 (such as WebLogic 6.0).  Thanks for the request to change go to
      * James House (james@interobjective.com).  This may help in places where
      * you are able to load JAXP 1.1 classes yourself.
+     *
+     * @param parser the parser.
      */
     public XMLParser(final SAXParser parser) {
         this.parser = parser;
     }
 
     /**
-  * Constructs cts a new XMLParser, allowing an XMLReader to be passed in.  This
+     * Constructs cts a new XMLParser, allowing an XMLReader to be passed in.  This
      * allows XMLParser to be used in environments which are unfriendly to
      * JAXP1.1 (such as WebLogic 6.0).  Note that if you use this option you
      * have to configure namespace and validation support yourself, as these
      * properties only affect the SAXParser and empty constructor.
+     *
+     * @param reader the XML reader.
      */
     public XMLParser(final XMLReader reader) {
         this.reader = reader;
@@ -223,6 +229,9 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Adds the given Expression object to the current Script.
+     *
+     * @param script the script to execute.
+     * @param expression the expression to evaluate.
      */
     protected void addExpressionScript(final ScriptBlock script, final Expression expression) {
         if ( expression instanceof ConstantExpression ) {
@@ -253,6 +262,9 @@ public class XMLParser extends DefaultHandler {
     /**
      * Adds the text to the current script block parsing any embedded
      * expressions into ExpressionScript objects.
+     *
+     * @param text the text to process.
+     * @throws JellyException if the script cannot be processed.
      */
     protected void addTextScript(final String text) throws JellyException {
     	final Expression expression = createExpression(tagScript, "", text);
@@ -309,7 +321,8 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Configure a newly created TagScript instance before any Expressions are created
-     * @param aTagScript
+     *
+     * @param aTagScript the a tag script.
      */
     protected void configureTagScript(final TagScript aTagScript) {
         // set parent relationship...
@@ -322,6 +335,14 @@ public class XMLParser extends DefaultHandler {
         }
     }
 
+    /**
+     * Creates a constant expression for a tag attribute.
+     *
+     * @param tagName the tag name.
+     * @param attributeName the attribute name.
+     * @param attributeValue the attribute value.
+     * @return the new expression.
+     */
     protected Expression createConstantExpression(
         final String tagName,
         final String attributeName,
@@ -332,10 +353,12 @@ public class XMLParser extends DefaultHandler {
     /**
      * Creates an expression, using the ExpressionFactory returned by getExpressionFactory();
      * the default implementation defers to the TagLibrary to create the Expression
-     * @param attributeName
-     * @param value
+     *
+     * @param attributeName the attribute name.
+     * @param value the value to use.
+     * @param script the script to execute.
      * @return The parsed exception.
-     * @throws JellyException
+     * @throws JellyException if the script cannot be processed.
      */
     public Expression createExpression(final TagScript script, final String attributeName, final String value) throws JellyException {
     	final ExpressionFactory factory = getExpressionFactory(script);
@@ -359,6 +382,7 @@ public class XMLParser extends DefaultHandler {
      * Create a SAX exception which also understands about the location in
      * the digester file where the exception occurs
      *
+     * @param e the exception being reported.
      * @return The new exception
      */
     protected SAXException createSAXException(final Exception e) {
@@ -369,6 +393,7 @@ public class XMLParser extends DefaultHandler {
      * Create a SAX exception which also understands about the location in
      * the digester file where the exception occurs
      *
+     * @param message the diagnostic message.
      * @return The new exception
      */
     protected SAXException createSAXException(final String message) {
@@ -379,6 +404,8 @@ public class XMLParser extends DefaultHandler {
      * Create a SAX exception which also understands about the location in
      * the file where the exception occurs
      *
+     * @param message the diagnostic message.
+     * @param e the exception being reported.
      * @return The new exception
      */
     protected SAXException createSAXException(final String message, final Exception e) {
@@ -408,6 +435,13 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Factory method to create a static Tag that represents some static content.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param localName the local element name.
+     * @param qName the qualified name.
+     * @param list the list.
+     * @return the new tag script.
+     * @throws SAXException if XML processing fails.
      */
     protected TagScript createStaticTag(
         final String namespaceURI,
@@ -454,6 +488,12 @@ public class XMLParser extends DefaultHandler {
     /**
      * Factory method to create new Tag script for the given namespaceURI and name or
      * return null if this is not a custom Tag.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param localName the local element name.
+     * @param list the list.
+     * @return the new tag script.
+     * @throws SAXException if XML processing fails.
      */
     protected TagScript createTag(
         final String namespaceURI,
@@ -693,19 +733,28 @@ public class XMLParser extends DefaultHandler {
      * <ul>
      * <li>The class loader set by {@code setClassLoader()}, if any</li>
      * <li>The thread context class loader, if it exists and the
-     *     {@code useContextClassLoader} property is set to true</li>
+     * {@code useContextClassLoader} property is set to true</li>
      * <li>The class loader used to load the XMLParser class itself.</li>
      * </ul>
+     *
+     * @return the class loader.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, useContextClassLoader, getClass());
     }
 
+    /**
+     * Gets the context.
+     *
+     * @return the context.
+     */
     public JellyContext getContext() {
         return context;
     }
 
     /**
+     * Gets the current context URI as a String or null if there is no current context defined on the JellyContext.
+     *
      * @return The current context URI as a String or null if there is no
      * current context defined on the JellyContext
      */
@@ -716,16 +765,33 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Return the error handler for this XMLParser.
+     *
+     * @return the error handler.
      */
     public ErrorHandler getErrorHandler() {
         return this.errorHandler;
     }
 
     /**
+     * Gets the default expression factory used to evaluate expressions.
+     *
+     * @return the default expression factory.
+     * @deprecated Use {@link #getExpressionFactory(TagScript)} to honor the tag library's expression factory.
+     */
+    @Deprecated
+    public ExpressionFactory getExpressionFactory() {
+        if (expressionFactory == null) {
+            expressionFactory = createExpressionFactory();
+        }
+        return expressionFactory;
+    }
+
+    /**
      * Locates an expression factory by looking at the TagLibrary for the specified
      * tag and falling back by creating one.  If the current tag is a StaticTag (IE
      * has no TagLibrary) then continues up the stack looking for a valid one.
-     * @param tagScript
+     *
+     * @param tagScript the tag script being processed.
      * @return The expression factory used to evaluate tag attributes
      */
     public ExpressionFactory getExpressionFactory(final TagScript tagScript) {
@@ -755,14 +821,13 @@ public class XMLParser extends DefaultHandler {
                 return factory;
             }
     	}
-        if (expressionFactory == null) {
-            expressionFactory = createExpressionFactory();
-        }
-        return expressionFactory;
+        return getExpressionFactory();
     }
 
     /**
      * A helper method which loads the static Jelly properties once on startup
+     *
+     * @return the jelly properties.
      */
     protected synchronized Properties getJellyProperties() {
         if (jellyProperties == null) {
@@ -797,6 +862,8 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Return the current Logger associated with this instance of the XMLParser
+     *
+     * @return the logger.
      */
     public Log getLogger() {
         return log;
@@ -805,6 +872,8 @@ public class XMLParser extends DefaultHandler {
     /**
      * Return the SAXParser we will use to parse the input stream.  If there
      * is a problem creating the parser, return {@code null}.
+     *
+     * @return the parser.
      */
     public SAXParser getParser() {
         // Return the parser we already created (if any)
@@ -832,8 +901,9 @@ public class XMLParser extends DefaultHandler {
      * By setting the reader in the constructor, you can bypass JAXP and
      * be able to use digester in Weblogic 6.0.
      *
+     * @return the reader.
      * @deprecated Use getXMLReader() instead, which can throw a
-     *  SAXException if the reader cannot be instantiated
+     * SAXException if the reader cannot be instantiated
      */
     @Deprecated
     public XMLReader getReader() {
@@ -859,6 +929,8 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Return the boolean as to whether the context classloader should be used.
+     *
+     * @return {@code true} if the thread context class loader is used; {@code false} otherwise.
      */
     public boolean getUseContextClassLoader() {
         return useContextClassLoader;
@@ -866,6 +938,8 @@ public class XMLParser extends DefaultHandler {
 
     /**
      * Return the validating parser flag.
+     *
+     * @return {@code true} if XML validation is enabled; {@code false} otherwise.
      */
     public boolean getValidating() {
         return this.validating;
@@ -874,6 +948,7 @@ public class XMLParser extends DefaultHandler {
     /**
      * Return the XMLReader to be used for parsing the input document.
      *
+     * @return the XML reader.
      * @throws SAXException Thrown if no XMLReader can be instantiated
      */
     public synchronized XMLReader getXMLReader() throws SAXException {
@@ -1060,6 +1135,8 @@ public class XMLParser extends DefaultHandler {
      * spf.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd",false);
      * as given by
      * https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#XMLReader
+     *
+     * @param allowDtdToCallExternalEntities the boolean allowDtdToCallExternalEntities.
      */
     public void setAllowDtdToCallExternalEntities(final boolean allowDtdToCallExternalEntities) {
         this.allowDtdToCallExternalEntities = allowDtdToCallExternalEntities;
@@ -1076,6 +1153,11 @@ public class XMLParser extends DefaultHandler {
         this.classLoader = classLoader;
     }
 
+    /**
+     * Sets the context.
+     *
+     * @param context the context.
+     */
     public void setContext(final JellyContext context) {
         this.context = context;
     }
@@ -1110,13 +1192,19 @@ public class XMLParser extends DefaultHandler {
         this.errorHandler = errorHandler;
     }
 
-    /** Sets the expression factory used to evaluate tag attributes */
+    /**
+     * Sets the expression factory used to evaluate tag attributes
+     *
+     * @param expressionFactory the expression factory used to evaluate tag attributes.
+     */
     public void setExpressionFactory(final ExpressionFactory expressionFactory) {
         this.expressionFactory = expressionFactory;
     }
 
     /**
      * Sets the current logger for this XMLParser.
+     *
+     * @param log the current logger for this XMLParser.
      */
     public void setLogger(final Log log) {
         this.log = log;

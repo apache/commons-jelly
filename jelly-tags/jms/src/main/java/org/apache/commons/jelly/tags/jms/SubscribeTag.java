@@ -41,6 +41,9 @@ public class SubscribeTag extends MessageOperationTag implements ConsumerTag {
     /** The JMS MessageListener used to create the subscription */
     private MessageListener messageListener;
 
+    /**
+     * Constructs a new {@code SubscribeTag} instance.
+     */
     public SubscribeTag() {
     }
 
@@ -112,6 +115,8 @@ public class SubscribeTag extends MessageOperationTag implements ConsumerTag {
 
     /**
      * Sets the optional JMS Message selector for the subscription
+     *
+     * @param selector the optional JMS Message selector for the subscription.
      */
     public void setSelector(final String selector) {
         this.selector = selector;

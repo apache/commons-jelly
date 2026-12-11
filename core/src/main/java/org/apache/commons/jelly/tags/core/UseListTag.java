@@ -37,6 +37,9 @@ public class UseListTag extends UseBeanTag implements CollectionTag {
 
     private Expression items;
 
+    /**
+     * Constructs a new {@code UseListTag} instance.
+     */
     public UseListTag(){
     }
 
@@ -65,6 +68,11 @@ public class UseListTag extends UseBeanTag implements CollectionTag {
     // Implementation methods
     //-------------------------------------------------------------------------
 
+    /**
+     * Gets the list.
+     *
+     * @return the list.
+     */
     public List getList() {
         return (List) getBean();
     }

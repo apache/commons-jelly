@@ -28,6 +28,11 @@ import org.eclipse.jface.action.IContributionManager;
  */
 public class ContributionItemTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code ContributionItemTag} instance.
+     *
+     * @param arg0 the default bean implementation class.
+     */
     public ContributionItemTag(final Class arg0) {
         super(arg0);
     }
@@ -52,6 +57,8 @@ public class ContributionItemTag extends UseBeanTag {
     }
 
     /**
+     * Gets the parent contribution manager.
+     *
      * @return IContributionManager
      */
     protected IContributionManager getParentContributionManager() {

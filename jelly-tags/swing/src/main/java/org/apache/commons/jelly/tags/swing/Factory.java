@@ -23,6 +23,9 @@ public interface Factory {
 
     /**
      * Create a new component instance
+     *
+     * @return the new object.
+     * @throws InstantiationException if the requested object cannot be instantiated.
      */
     Object newInstance() throws InstantiationException;
 }

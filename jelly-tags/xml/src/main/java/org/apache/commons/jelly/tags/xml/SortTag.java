@@ -33,6 +33,13 @@ import org.jaxen.XPath;
 
 public class SortTag extends XPathTagSupport {
 
+    /**
+     * Constructs a new {@code SortTag} instance.
+     */
+    public SortTag() {
+    }
+
+
     /** The list to sort */
     private List list = null;
 
@@ -53,6 +60,8 @@ public class SortTag extends XPathTagSupport {
 
     /**
      * Sets whether to sort ascending or descending.
+     *
+     * @param descending whether to sort ascending or descending.
      */
     public void setDescending(final boolean descending) {
         if (xpCmp == null) {
@@ -61,12 +70,20 @@ public class SortTag extends XPathTagSupport {
         xpCmp.setDescending(descending);
     }
 
-    /** Sets the list to sort. */
+    /**
+     * Sets the list to sort.
+     *
+     * @param list the list to sort.
+     */
     public void setList(final List list) {
         this.list = list;
     }
 
-    /** Sets the xpath expression to use to sort selected nodes.
+    /**
+     * Sets the xpath expression to use to sort selected nodes.
+     *
+     * @param sortXPath the xpath expression to use to sort selected nodes.
+     * @throws JaxenException if the XPath expression cannot be evaluated.
      */
     public void setSort(final XPath sortXPath) throws JaxenException {
         if (xpCmp == null) {

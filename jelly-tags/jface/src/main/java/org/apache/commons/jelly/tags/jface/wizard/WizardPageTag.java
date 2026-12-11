@@ -40,6 +40,11 @@ public class WizardPageTag extends UseBeanTag {
     public class WizardPageImpl extends WizardPage {
         private Composite parentComposite;
 
+        /**
+         * Constructs a new {@code WizardPageImpl} instance.
+         *
+         * @param title the title.
+         */
         public WizardPageImpl(final String title) {
             super(title);
         }
@@ -62,9 +67,19 @@ public class WizardPageTag extends UseBeanTag {
             }
         }
 
+        /**
+         * Gets the parent control.
+         *
+         * @return the parent control.
+         */
         public Control getParentControl() {
             return parentComposite;
         }
+        /**
+         * Sets the parent composite.
+         *
+         * @param parentComposite the parent composite.
+         */
         public void setParentComposite(final Composite parentComposite) {
             this.parentComposite = parentComposite;
         }
@@ -78,7 +93,9 @@ public class WizardPageTag extends UseBeanTag {
     private XMLOutput output;
 
     /**
-     * @param theClass
+     * Constructs a new {@code WizardPageTag} instance.
+     *
+     * @param theClass the implementation class to register.
      */
     public WizardPageTag(final Class theClass) {
         super(theClass);

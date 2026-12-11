@@ -43,6 +43,9 @@ public class OperationTag extends TagSupport implements CollectionTag {
     private List argList = null;
     private String[] parameters;
 
+    /**
+     * Constructs a new {@code OperationTag} instance.
+     */
     public OperationTag() {
     }
 
@@ -93,6 +96,8 @@ public class OperationTag extends TagSupport implements CollectionTag {
      * Converts the argument property into an Object[] or converts the list of
      * added argument objects (added via child tags) to an Object[] or
      * return an empty argument array.
+     *
+     * @return the argument array.
      */
     protected Object[] getArgumentArray() {
         final Object arg = getArguments();
@@ -109,6 +114,8 @@ public class OperationTag extends TagSupport implements CollectionTag {
     }
 
     /**
+     * Gets the arguments.
+     *
      * @return Object
      */
     public Object getArguments() {
@@ -116,6 +123,8 @@ public class OperationTag extends TagSupport implements CollectionTag {
     }
 
     /**
+     * Gets the name.
+     *
      * @return String
      */
     public String getName() {
@@ -123,6 +132,8 @@ public class OperationTag extends TagSupport implements CollectionTag {
     }
 
     /**
+     * Gets the parameters.
+     *
      * @return String[]
      */
     public String[] getParameters() {

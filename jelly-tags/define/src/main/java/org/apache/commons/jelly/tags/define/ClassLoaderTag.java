@@ -34,6 +34,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class ClassLoaderTag extends BeanTag {
 
+    /**
+     * Constructs a new {@code ClassLoaderTag} instance.
+     */
+    public ClassLoaderTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(ClassLoaderTag.class);
 
@@ -75,6 +82,8 @@ public class ClassLoaderTag extends BeanTag {
     }
 
     /**
+     * Gets the URL of the Jelly script.
+     *
      * @return The url to load the classes from
      */
     public String getUrl() {
@@ -82,6 +91,8 @@ public class ClassLoaderTag extends BeanTag {
     }
 
     /**
+     * Gets the variable to store the class loader in.
+     *
      * @return The variable to store the class loader in
      */
     public String getVar() {
@@ -89,6 +100,8 @@ public class ClassLoaderTag extends BeanTag {
     }
 
     /**
+     * Sets the URL.
+     *
      * @param url The url to load the classes from
      */
     public void setUrl(final String url) {
@@ -99,6 +112,8 @@ public class ClassLoaderTag extends BeanTag {
     //-------------------------------------------------------------------------
 
     /**
+     * Sets the var.
+     *
      * @param var The variable to store the class loader in
      */
     public void setVar(final String var) {

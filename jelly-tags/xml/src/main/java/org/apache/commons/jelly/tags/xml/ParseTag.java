@@ -44,6 +44,9 @@ public class ParseTag extends ParseTagSupport {
     /** Whether XML validation is enabled or disabled */
     private boolean validate;
 
+    /**
+     * Constructs a new {@code ParseTag} instance.
+     */
     public ParseTag() {
     }
 
@@ -76,16 +79,31 @@ public class ParseTag extends ParseTagSupport {
         context.setVariable(getVar(), document);
     }
 
-    /** @return whether XML validation is enabled or disabled */
+    /**
+     * Gets the validate.
+     *
+     * @return whether XML validation is enabled or disabled
+     */
     public boolean getValidate() {
         return validate;
     }
 
-    /** Gets the source of the XML which is either a String URI, Reader or InputStream */
+    /**
+     * Gets the source of the XML which is either a String URI, Reader or InputStream
+     *
+     * @return the source of the XML which is either a String URI, Reader or InputStream.
+     */
     public Object getXml() {
         return this.xml;
     }
 
+    /**
+     * Gets the XML document.
+     *
+     * @param output the XML output destination.
+     * @return the XML document.
+     * @throws JellyTagException if the requested document cannot be obtained.
+     */
     protected Document getXmlDocument(final XMLOutput output) throws JellyTagException {
         Document document = null;
         final Object xmlObj = this.getXml();
@@ -106,12 +124,20 @@ public class ParseTag extends ParseTagSupport {
         return document;
     }
 
-    /** Sets whether XML validation is enabled or disabled */
+    /**
+     * Sets whether XML validation is enabled or disabled
+     *
+     * @param validate whether XML validation is enabled or disabled.
+     */
     public void setValidate(final boolean validate) {
         this.validate = validate;
     }
 
-    /** Sets the source of the XML which is either a String URI, a File, Reader or InputStream */
+    /**
+     * Sets the source of the XML which is either a String URI, a File, Reader or InputStream
+     *
+     * @param xml the source of the XML which is either a String URI, a File, Reader or InputStream.
+     */
     public void setXml(final Object xml) {
         this.xml = xml;
     }

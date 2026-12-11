@@ -44,6 +44,9 @@ import org.eclipse.swt.SWT;
  */
 public class JFaceTagLibrary extends SwtTagLibrary {
 
+    /**
+     * Constructs a new {@code JFaceTagLibrary} instance.
+     */
     public JFaceTagLibrary() {
 
         // Viewer tags
@@ -89,21 +92,29 @@ public class JFaceTagLibrary extends SwtTagLibrary {
 
     /**
      * Register an action tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
      */
     protected void registerActionTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new ActionTag(theClass));
     }
 
     /**
-       * Register a contribution item tag for the given name
-       */
+     * Register a contribution item tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
+     */
     protected void registerContributionItemTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new ContributionItemTag(theClass));
     }
 
     /**
-     * @param name
-     * @param theClass
+     * Registers a tag that creates the specified field editor class.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
      */
     protected void registerFieldEditorTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new FieldEditorTag(theClass));
@@ -127,8 +138,10 @@ public class JFaceTagLibrary extends SwtTagLibrary {
     }
 
     /**
-     * @param name
-     * @param theClass
+     * Registers a tag that creates the specified preference dialog class.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
      */
     protected void registerPreferenceDialogTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new PreferenceDialogTag(theClass));
@@ -137,8 +150,8 @@ public class JFaceTagLibrary extends SwtTagLibrary {
     /**
      * Register a widget tag for the given name
      *
-     * @param name
-     * @param widgetClass
+     * @param name the name used to identify the tag or resource.
+     * @param widgetClass the widget class.
      */
     protected void registerViewerTag(final String name, final Class widgetClass) {
         registerViewerTag(name, widgetClass, SWT.NULL);
@@ -147,9 +160,9 @@ public class JFaceTagLibrary extends SwtTagLibrary {
     /**
      * Register a widget tag for the given name
      *
-     * @param name
-     * @param theClass
-     * @param style
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
+     * @param style the style.
      */
     protected void registerViewerTag(final String name, final Class theClass, final int style) {
         registerTagFactory(name, (name1, attributes) -> new ViewerTag(theClass, style));
@@ -174,21 +187,29 @@ public class JFaceTagLibrary extends SwtTagLibrary {
     /**
      * Register a widget tag for the given name
      *
-     * @param name
-     * @param theClass
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
      */
     protected void registerWindowTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new ApplicationWindowTag(theClass));
     }
 
     /**
-     * @param name
-     * @param theClass
+     * Registers a tag that creates the specified wizard dialog class.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
      */
     protected void registerWizardDialogTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new WizardDialogTag(theClass));
     }
 
+    /**
+     * Registers a tag that creates the specified wizard page class.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param theClass the implementation class to register.
+     */
     protected void registerWizardPageTag(final String name, final Class theClass) {
         registerTagFactory(name, (name1, attributes) -> new WizardPageTag(theClass));
     }

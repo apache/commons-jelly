@@ -75,10 +75,11 @@ public class DynamicBeanTag extends DynaBeanTagSupport implements BeanSource {
     private final Map attributes;
 
     /**
+     * Constructs a new {@code DynamicBeanTag} instance.
      *
      * @param beanClass Class of the bean that will receive the setter events
-     * @param attributes
-     * @param variableNameAttribute
+     * @param attributes the tag attributes.
+     * @param variableNameAttribute the variable name attribute.
      * @param method method of the Bean to invoke after the attributes have been set.  Can be null.
      */
     public DynamicBeanTag(final Class beanClass, final Map attributes, final String variableNameAttribute, final Method method) {

@@ -36,6 +36,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class DataSourceUtil {
 
+    /**
+     * Constructs a new {@code DataSourceUtil} instance.
+     */
+    public DataSourceUtil() {
+    }
+
+
     private static final String ESCAPE = "\\";
     private static final String TOKEN = ",";
 

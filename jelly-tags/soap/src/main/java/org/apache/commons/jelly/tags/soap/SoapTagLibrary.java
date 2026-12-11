@@ -21,6 +21,9 @@ import org.apache.commons.jelly.TagLibrary;
 /** Implements general utility tags.
  */
 public class SoapTagLibrary extends TagLibrary {
+    /**
+     * Constructs a new {@code SoapTagLibrary} instance.
+     */
     public SoapTagLibrary() {
         registerTag("invoke", InvokeTag.class);
         registerTag("invokeraw", InvokeRawTag.class);

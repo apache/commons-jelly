@@ -161,6 +161,12 @@ public class SecurityHandlerTag extends TagSupport {
      * @param node The parsed XML starting node of the login configuration
      * @param httpContext The tag to add the authenticator and realm to
     */
+    /**
+     * Configures authentication for the HTTP context from a login configuration element.
+     *
+     * @param node the XML configuration element.
+     * @param httpContext the HTTP context to configure.
+     */
     protected void initLoginConfig(final XmlParser.Node node,
                                    final HttpContextTag httpContext)
     {
@@ -233,6 +239,12 @@ public class SecurityHandlerTag extends TagSupport {
      * @param node The parsed XML starting node of the constraints
      * @param httpContext The tag to add the security constraint to
     */
+    /**
+     * Adds security constraints from an XML element to the HTTP context.
+     *
+     * @param node the XML configuration element.
+     * @param httpContext the HTTP context to configure.
+     */
     protected void initSecurityConstraint(final XmlParser.Node node,
                                           final HttpContextTag httpContext)
     {

@@ -48,16 +48,29 @@ public class Jelly {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(Jelly.class);
 
+    /**
+     * Gets the build date of this Jelly distribution.
+     *
+     * @return the build date of this Jelly distribution.
+     */
     public static String getJellyBuildDate() {
         return readBuildTimestampResource("jelly-build-date.txt");
     }
 
+    /**
+     * Gets the version of this Jelly distribution.
+     *
+     * @return the version of this Jelly distribution.
+     */
     public static String getJellyVersion() {
         return readBuildTimestampResource("jelly-version.txt");
     }
 
     /**
      * Usage: jelly [scriptFile] [-script scriptFile -o outputFile -Dsysprop=syspropval]
+     *
+     * @param args the command-line arguments.
+     * @throws Exception if the operation fails.
      */
     public static void main(final String[] args) throws Exception {
 
@@ -126,6 +139,9 @@ public class Jelly {
      */
     private boolean validateXML = false;
 
+    /**
+     * Constructs a new {@code Jelly} instance.
+     */
     public Jelly() {
     }
 
@@ -133,6 +149,9 @@ public class Jelly {
 
     /**
      * Compiles the script
+     *
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be processed.
      */
     public Script compileScript() throws JellyException {
         if (!loadedProperties) {
@@ -169,6 +188,9 @@ public class Jelly {
 
     /**
      * The context to use
+     *
+     * @return the jelly context.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public JellyContext getJellyContext() throws MalformedURLException {
         if (context == null) {
@@ -183,6 +205,9 @@ public class Jelly {
 
     /**
      * Gets the root context
+     *
+     * @return the root context.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public URL getRootContext() throws MalformedURLException {
         if (rootContext == null) {
@@ -191,6 +216,11 @@ public class Jelly {
         return rootContext;
     }
 
+    /**
+     * Gets the URL of the Jelly script.
+     *
+     * @return the URL of the Jelly script.
+     */
     public URL getUrl() {
         return url;
     }
@@ -244,6 +274,9 @@ public class Jelly {
 
     /**
      * Loads the properties from the given input stream
+     *
+     * @param is the is.
+     * @throws IOException if an I/O error occurs.
      */
     protected void loadProperties(final InputStream is) throws IOException {
         final JellyContext theContext = getJellyContext();
@@ -260,7 +293,11 @@ public class Jelly {
     }
 
     /**
+     * Resolves a script name to a URL.
+     *
+     * @param name the script or resource name to resolve.
      * @return The URL for the relative file name or absolute URL
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     protected URL resolveURL(final String name) throws MalformedURLException {
 
@@ -289,7 +326,8 @@ public class Jelly {
     /**
      * Allows the Jelly context to be explicitly set; note that it is the caller's
      * responsibility to make sure that the URLs etc are properly configured
-     * @param context
+     *
+     * @param context the Jelly execution context.
      */
     public void setJellyContext(final JellyContext context) {
     	this.context = context;
@@ -297,6 +335,8 @@ public class Jelly {
 
     /**
      * Sets the root context
+     *
+     * @param rootContext the root context.
      */
     public void setRootContext(final URL rootContext) {
         this.rootContext = rootContext;
@@ -304,6 +344,9 @@ public class Jelly {
 
     /**
      * Sets the script URL to use as an absolute URL or a relative file name
+     *
+     * @param script the script URL to use as an absolute URL or a relative file name.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public void setScript(final String script) throws MalformedURLException {
         setUrl(resolveURL(script));
@@ -311,6 +354,8 @@ public class Jelly {
 
     /**
      * Sets the script URL to use
+     *
+     * @param url the script URL to use.
      */
     public void setUrl(final URL url) {
         this.url = url;

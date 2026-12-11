@@ -26,6 +26,13 @@ import org.apache.commons.beanutils2.Converter;
  */
 public class PointConverter implements Converter {
 
+    /**
+     * Constructs a new {@code PointConverter} instance.
+     */
+    public PointConverter() {
+    }
+
+
     @Override
     public Object convert(final Class type, final Object value) {
         if ( value != null ) {
@@ -46,6 +53,12 @@ public class PointConverter implements Converter {
         return null;
     }
 
+    /**
+     * Parses a numeric component from text.
+     *
+     * @param text the text to process.
+     * @return the parsed integer.
+     */
     protected int parseNumber(String text) {
         text = text.trim();
         return Integer.parseInt(text);

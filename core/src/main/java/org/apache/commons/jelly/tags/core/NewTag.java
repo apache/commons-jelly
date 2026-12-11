@@ -38,6 +38,9 @@ public class NewTag extends BaseClassLoaderTag implements ArgTagParent {
     private final List paramTypes = new ArrayList();
     private final List paramValues = new ArrayList();
 
+    /**
+     * Constructs a new {@code NewTag} instance.
+     */
     public NewTag() {
     }
 
@@ -86,12 +89,20 @@ public class NewTag extends BaseClassLoaderTag implements ArgTagParent {
         }
     }
 
-    /** Sets the class name of the object to instantiate */
+    /**
+     * Sets the class name of the object to instantiate
+     *
+     * @param className the class name of the object to instantiate.
+     */
     public void setClassName(final String className) {
         this.className = className;
     }
 
-    /** Sets the name of the variable exported by this tag */
+    /**
+     * Sets the name of the variable exported by this tag
+     *
+     * @param var the name of the variable exported by this tag.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

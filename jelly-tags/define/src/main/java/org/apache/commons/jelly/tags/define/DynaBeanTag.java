@@ -36,6 +36,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class DynaBeanTag extends DefineTagSupport {
 
+    /**
+     * Constructs a new {@code DynaBeanTag} instance.
+     */
+    public DynaBeanTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(DynaBeanTag.class);
 
@@ -56,6 +63,8 @@ public class DynaBeanTag extends DefineTagSupport {
 
     /**
      * Adds a new attribute definition to this dynamic tag
+     *
+     * @param attribute the attribute.
      */
     public void addAttribute(final Attribute attribute) {
         if ( attributes == null ) {
@@ -100,6 +109,8 @@ public class DynaBeanTag extends DefineTagSupport {
 
     /**
      * Sets the {@link DynaClass} which will be bound to this dynamic tag.
+     *
+     * @param dynaClass the {@link DynaClass} which will be bound to this dynamic tag.
      */
     public void setDynaClass(final DynaClass dynaClass) {
         this.dynaClass = dynaClass;
@@ -107,6 +118,8 @@ public class DynaBeanTag extends DefineTagSupport {
 
     /**
      * Sets the name of the tag to create
+     *
+     * @param name the name of the tag to create.
      */
     public void setName(final String name) {
         this.name = name;
@@ -116,6 +129,8 @@ public class DynaBeanTag extends DefineTagSupport {
      * Sets the name of the attribute used to define the bean variable that this dynamic
      * tag will output its results as. This defaults to 'var' though this property
      * can be used to change this if it conflicts with a bean property called 'var'.
+     *
+     * @param varAttribute the name of the attribute used to define the bean variable that this dynamic tag will output its results as.
      */
     public void setVarAttribute(final String varAttribute) {
         this.varAttribute = varAttribute;

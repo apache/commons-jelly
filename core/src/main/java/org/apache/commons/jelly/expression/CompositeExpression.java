@@ -187,16 +187,26 @@ public class CompositeExpression extends ExpressionSupport {
     /** The expressions */
     private List expressions;
 
+    /**
+     * Constructs a new {@code CompositeExpression} instance.
+     */
     public CompositeExpression() {
         this.expressions = new ArrayList();
     }
 
+    /**
+     * Constructs a new {@code CompositeExpression} instance.
+     *
+     * @param expressions the expressions to combine.
+     */
     public CompositeExpression(final List expressions) {
         this.expressions = expressions;
     }
 
     /**
      * Adds a new expression to the end of the expression list
+     *
+     * @param expression the expression to evaluate.
      */
     public void addExpression(final Expression expression) {
         expressions.add(expression);
@@ -207,6 +217,8 @@ public class CompositeExpression extends ExpressionSupport {
 
     /**
      * A helper method to add a new constant text expression
+     *
+     * @param text the text to process.
      */
     public void addTextExpression(final String text) {
         addExpression(new ConstantExpression(text));
@@ -247,6 +259,8 @@ public class CompositeExpression extends ExpressionSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the Expression objects that make up this composite expression.
+     *
      * @return The Expression objects that make up this
      * composite expression
      */
@@ -267,6 +281,8 @@ public class CompositeExpression extends ExpressionSupport {
     /**
      * Sets the Expression objects that make up this
      * composite expression
+     *
+     * @param expressions the Expression objects that make up this composite expression.
      */
     public void setExpressions(final List expressions) {
         this.expressions = expressions;

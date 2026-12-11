@@ -44,9 +44,19 @@ public class XPathExpression extends ExpressionSupport implements VariableContex
     private JellyContext context;
     private Map uris;
 
+    /**
+     * Constructs a new {@code XPathExpression} instance.
+     */
     public XPathExpression() {
     }
 
+    /**
+     * Constructs a new {@code XPathExpression} instance.
+     *
+     * @param text the text to process.
+     * @param xpathExpr the XPath expr.
+     * @param tagScript the tag script being processed.
+     */
     public XPathExpression(final String text,
                            final Expression xpathExpr,
                            final TagScript tagScript) {
@@ -61,6 +71,9 @@ public class XPathExpression extends ExpressionSupport implements VariableContex
     /**
      * Factory method to create a synchronized Map of non-null and non-blank
      * namespace prefixes to namespace URIs
+     *
+     * @param namespaceContext the namespace context.
+     * @return the new map.
      */
     protected Map createUriMap(final Map namespaceContext) {
         // now lets clone the Map but ignoring default or null prefixes

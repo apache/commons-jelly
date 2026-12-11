@@ -30,15 +30,22 @@ public class SafeContentHandler implements ContentHandler {
     private boolean documentStarted;
     private boolean documentEnded;
 
+    /**
+     * Constructs a new {@code SafeContentHandler} instance.
+     *
+     * @param handler the content handler receiving forwarded SAX events.
+     */
     public SafeContentHandler(final ContentHandler handler) {
         this.handler = handler;
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the character buffer.
+     * @param arg1 the index of the first character.
+     * @param arg2 the number of characters.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void characters(final char[] arg0, final int arg1, final int arg2)
@@ -47,7 +54,9 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void endDocument() throws SAXException {
@@ -58,10 +67,12 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the namespace URI.
+     * @param arg1 the local element name.
+     * @param arg2 the qualified element name.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void endElement(final String arg0, final String arg1, final String arg2)
@@ -70,8 +81,10 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the namespace prefix.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void endPrefixMapping(final String arg0) throws SAXException {
@@ -79,10 +92,12 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the character buffer.
+     * @param arg1 the index of the first character.
+     * @param arg2 the number of characters.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void ignorableWhitespace(final char[] arg0, final int arg1, final int arg2)
@@ -91,9 +106,11 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the processing instruction target.
+     * @param arg1 the processing instruction data.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void processingInstruction(final String arg0, final String arg1)
@@ -102,7 +119,9 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
+     * {@inheritDoc}
+     *
+     * @param arg0 the document locator.
      */
     @Override
     public void setDocumentLocator(final Locator arg0) {
@@ -110,8 +129,10 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the entity name.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void skippedEntity(final String arg0) throws SAXException {
@@ -119,7 +140,9 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void startDocument() throws SAXException {
@@ -130,11 +153,13 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the namespace URI.
+     * @param arg1 the local element name.
+     * @param arg2 the qualified element name.
+     * @param arg3 the element attributes.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void startElement(
@@ -147,9 +172,11 @@ public class SafeContentHandler implements ContentHandler {
     }
 
     /**
-     * @param arg0
-     * @param arg1
-     * @throws org.xml.sax.SAXException
+     * {@inheritDoc}
+     *
+     * @param arg0 the namespace prefix.
+     * @param arg1 the namespace URI.
+     * @throws org.xml.sax.SAXException if XML processing fails.
      */
     @Override
     public void startPrefixMapping(final String arg0, final String arg1)

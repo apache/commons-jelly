@@ -33,6 +33,13 @@ public class SelectionChangedListenerTag
     extends TagSupport
     implements ISelectionChangedListener {
 
+    /**
+     * Constructs a new {@code SelectionChangedListenerTag} instance.
+     */
+    public SelectionChangedListenerTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log =
         LogFactory.getLog(SelectionChangedListenerTag.class);
@@ -59,6 +66,11 @@ public class SelectionChangedListenerTag
         this.output = output;
     }
 
+    /**
+     * Gets the parent viewer.
+     *
+     * @return the parent viewer.
+     */
     public Viewer getParentViewer() {
         final ViewerTag tag = (ViewerTag) findAncestorWithClass(ViewerTag.class);
         if (tag != null) {
@@ -68,6 +80,8 @@ public class SelectionChangedListenerTag
     }
 
     /**
+     * Gets the var.
+     *
      * @return String
      */
     public String getVar() {

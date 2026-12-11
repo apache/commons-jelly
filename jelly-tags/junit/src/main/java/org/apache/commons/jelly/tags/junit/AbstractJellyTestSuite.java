@@ -30,6 +30,13 @@ import junit.framework.TestSuite;
  */
 public abstract class AbstractJellyTestSuite {
 
+    /**
+     * Constructs a new {@code AbstractJellyTestSuite} instance.
+     */
+    public AbstractJellyTestSuite() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(AbstractJellyTestSuite.class);
 
@@ -46,6 +53,7 @@ public abstract class AbstractJellyTestSuite {
      * @param testClass is the test class used to load the script via the classpath
      * @param script is the name of the script, which is typically just a name, no directory.
      * @return A newly created TestSuite
+     * @throws Exception if the operation fails.
      */
     public static TestSuite createTestSuite(final Class testClass, final String script) throws Exception {
         final URL url = testClass.getResource(script);
@@ -63,6 +71,7 @@ public abstract class AbstractJellyTestSuite {
      *
      * @param script is the URL to the script which should create a TestSuite
      * @return A newly created TestSuite
+     * @throws Exception if the operation fails.
      */
     public static TestSuite createTestSuite(final URL script) throws Exception {
         JellyContext context = new JellyContext(script);

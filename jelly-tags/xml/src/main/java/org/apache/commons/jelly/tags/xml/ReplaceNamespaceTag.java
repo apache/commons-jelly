@@ -33,6 +33,9 @@ public class ReplaceNamespaceTag extends TagSupport {
     private String fromNamespace;
     private String toNamespace;
 
+    /**
+     * Constructs a new {@code ReplaceNamespaceTag} instance.
+     */
     public ReplaceNamespaceTag() {
     }
 
@@ -102,6 +105,8 @@ public class ReplaceNamespaceTag extends TagSupport {
     }
 
     /**
+     * Gets the source namespace URI to replace.
+     *
      * @return The source namespace URI to replace
      */
     public String getFromURI() {
@@ -109,6 +114,8 @@ public class ReplaceNamespaceTag extends TagSupport {
     }
 
     /**
+     * Gets the destination namespace URI to replace.
+     *
      * @return The destination namespace URI to replace
      */
     public String getToURI() {
@@ -117,6 +124,8 @@ public class ReplaceNamespaceTag extends TagSupport {
 
     /**
      * Sets the source namespace URI to replace.
+     *
+     * @param namespace the source namespace URI to replace.
      */
     public void setFromURI(final String namespace) {
         this.fromNamespace = namespace;
@@ -124,6 +133,8 @@ public class ReplaceNamespaceTag extends TagSupport {
 
     /**
      * Sets the destination namespace URI to replace.
+     *
+     * @param namespace the destination namespace URI to replace.
      */
     public void setToURI(final String namespace) {
         this.toNamespace = namespace;

@@ -27,6 +27,13 @@ import org.mortbay.http.HttpResponse;
  */
 public class ResponseHeaderTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ResponseHeaderTag} instance.
+     */
+    public ResponseHeaderTag() {
+    }
+
+
     /** Parameter name */
     private String _name;
 

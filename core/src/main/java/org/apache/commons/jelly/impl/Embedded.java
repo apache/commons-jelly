@@ -34,8 +34,7 @@ import org.apache.commons.jelly.parser.XMLParser;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
-/*
- *
+/**
  * <p>{@code Embedded} provides easy means to embed JellyEngine
  * and use Jelly scripts within an application</p>
  * A typical usage:
@@ -114,6 +113,8 @@ public class Embedded {
 
     /**
      * Execute the jelly script and capture the errors (ifany) within.
+     *
+     * @return {@code true} if execution succeeds; {@code false} otherwise.
      */
     public boolean execute() {
         if (log.isDebugEnabled()) {
@@ -172,6 +173,9 @@ public class Embedded {
      * Registers the given tag library class name against the given namespace URI.
      * The class will be loaded via the given ClassLoader
      * This should be called before the parser is used.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param className the fully qualified class name.
      */
     public void registerTagLibrary(final String namespaceURI, final String className) {
         if (context != null) {
@@ -182,6 +186,9 @@ public class Embedded {
     /**
      * Registers the given tag library against the given namespace URI.
      * This should be called before the parser is used.
+     *
+     * @param namespaceURI the namespace URI.
+     * @param taglib the taglib.
      */
     public void registerTagLibrary(final String namespaceURI, final TagLibrary taglib) {
         if (context != null) {
@@ -202,7 +209,8 @@ public class Embedded {
 
     /**
      * Method setContext.
-     * @param context
+     *
+     * @param context the Jelly execution context.
      */
     public void setContext(final JellyContext context) {
         this.context = context;
@@ -218,7 +226,8 @@ public class Embedded {
 
     /**
      * Method setOutputStream.
-     * @param outputStream
+     *
+     * @param outputStream the output stream.
      */
     public void setOutputStream(final OutputStream outputStream) {
         this.outputStream = outputStream;
@@ -227,7 +236,8 @@ public class Embedded {
 
     /**
      * Sets the input stream
-     * @param scriptAsInputStream
+     *
+     * @param scriptAsInputStream the input stream.
      */
     public void setScript(final InputStream scriptAsInputStream) {
         inputStream = scriptAsInputStream;
@@ -236,7 +246,8 @@ public class Embedded {
 
     /**
      * Sets the input script
-     * @param scriptAsString
+     *
+     * @param scriptAsString the input script.
      */
     public void setScript(final String scriptAsString) {
 
@@ -259,8 +270,9 @@ public class Embedded {
 
     /**
      * Sets a new variable within the context for the script to use.
-     * @param name
-     * @param value
+     *
+     * @param name the name to use.
+     * @param value the value to use.
      */
     public void setVariable(final String name, final Object value) {
         context.setVariable(name, value);

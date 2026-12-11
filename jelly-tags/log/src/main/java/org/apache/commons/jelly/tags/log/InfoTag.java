@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class InfoTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code InfoTag} instance.
+     */
     public InfoTag() {
     }
 

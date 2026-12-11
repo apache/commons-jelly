@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class TraceTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code TraceTag} instance.
+     */
     public TraceTag() {
     }
 

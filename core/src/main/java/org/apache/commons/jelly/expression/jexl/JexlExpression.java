@@ -131,6 +131,11 @@ public class JexlExpression extends ExpressionSupport {
     /** The Jexl expression object */
     private final Expression expression;
 
+    /**
+     * Constructs a new {@code JexlExpression} instance.
+     *
+     * @param expression the expression to evaluate.
+     */
     public JexlExpression(final Expression expression) {
         this.expression = expression;
     }

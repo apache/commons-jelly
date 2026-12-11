@@ -37,6 +37,9 @@ public class JellyThread extends Thread {
     /** Tracks the status of this thread */
     RunnableStatus status = new RunnableStatus();
 
+    /**
+     * Constructs a new {@code JellyThread} instance.
+     */
     public JellyThread() {
         // acquire my still running lock immediately
         while (true) {
@@ -48,7 +51,11 @@ public class JellyThread extends Thread {
         }
     }
 
-    /** Gets the status of this thread */
+    /**
+     * Gets the status of this thread
+     *
+     * @return the status of this thread.
+     */
     public RunnableStatus getStatus() {
         return status;
     }
@@ -91,6 +98,8 @@ public class JellyThread extends Thread {
 
     /**
      * Sets the Runnable target that will be run
+     *
+     * @param target the Runnable target that will be run.
      */
     public void setTarget(final Runnable target) {
         this.target = target;
@@ -99,6 +108,8 @@ public class JellyThread extends Thread {
     /**
      * Call this method from a different thread to wait until this thread is done. This
      * is used by the {@link WaitForTag} class.
+     *
+     * @param howLong the how long.
      */
     public void waitUntilDone(final long howLong) throws TimeoutException {
         if (Thread.currentThread() == this) {

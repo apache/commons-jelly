@@ -44,6 +44,9 @@ public class CatchTag extends TagSupport {
 
     private String var;
 
+    /**
+     * Constructs a new {@code CatchTag} instance.
+     */
     public CatchTag() {
     }
 
@@ -119,8 +122,10 @@ public class CatchTag extends TagSupport {
     }
 
     /**
-	 * @return The exceptions.
-	 */
+     * Gets the exceptions.
+     *
+     * @return The exceptions.
+     */
 	public String getExceptions() {
 		return exceptions;
 	}
@@ -128,7 +133,8 @@ public class CatchTag extends TagSupport {
 
 	/**
      * Dissect Exception stack to get the real exception throughout the JellyTagException wrapping
-     * @param t
+     *
+     * @param t the throwable to inspect.
      * @return The first exception in stack that's not a JellyTagException
      */
     protected Throwable getRealException(final Throwable t) {
@@ -151,8 +157,9 @@ public class CatchTag extends TagSupport {
     }
 
 	/**
+     * Tests whether the throwable matches a configured exception type.
      *
-     * @param t
+     * @param t the throwable to inspect.
      * @return true if t is expected
      */
     public boolean isExpected(final Throwable t) {
@@ -170,6 +177,8 @@ public class CatchTag extends TagSupport {
     }
 
 	/**
+     * Sets the cause.
+     *
      * @param cause The cause to set.
      */
     public void setCause(final String cause) {
@@ -177,8 +186,10 @@ public class CatchTag extends TagSupport {
     }
 
     /**
-	 * @param exceptionList The exceptions to set. Must be separated by ";"
-	 */
+     * Sets the exceptions.
+     *
+     * @param exceptionList The exceptions to set. Must be separated by ";"
+     */
 	public void setExceptions(final String exceptionList) {
 		this.exceptions = exceptionList;
 	}
@@ -187,6 +198,9 @@ public class CatchTag extends TagSupport {
      * Sets the name of the variable which is exposed with the Exception that gets
      * thrown by evaluating the body of this tag or which is set to null if there is
      * no exception thrown.
+     *
+     * @param var the name of the variable which is exposed with the Exception that gets thrown by evaluating the body of this tag or which is set to null if
+     * there is no exception thrown.
      */
     public void setVar(final String var) {
         this.var = var;

@@ -41,6 +41,9 @@ public class CaseTag extends TagSupport {
 
     private boolean fallThru = false;
 
+    /**
+     * Constructs a new {@code CaseTag} instance.
+     */
     public CaseTag() {
     }
 
@@ -66,11 +69,21 @@ public class CaseTag extends TagSupport {
         }
     }
 
+    /**
+     * Sets the fall thru.
+     *
+     * @param fallThru the fall thru.
+     */
     public void setFallThru(final boolean fallThru) {
         this.fallThru = fallThru;
     }
     // Tag interface
     //-------------------------------------------------------------------------
+    /**
+     * Sets the value.
+     *
+     * @param value the value.
+     */
     public void setValue(final Expression value) {
         this.valueExpression = value;
     }

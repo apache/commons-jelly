@@ -32,14 +32,24 @@ package org.apache.commons.jelly;
 public interface DynaTag extends Tag {
 
     /**
+     * Gets the type of the given attribute. By default just return Object.class if this is not known. If this method returns Expression.class then the
+     * expression will not be evaluated and just passed in as the attribute value.
+     *
+     * @param name the attribute name.
      * @return The type of the given attribute. By default just return
      * Object.class if this is not known.
      * If this method returns Expression.class then the expression will not
      * be evaluated and just passed in as the attribute value.
+     * @throws JellyTagException if the requested class cannot be obtained.
      */
     Class getAttributeType(String name) throws JellyTagException;
 
-    /** Sets an attribute value of this tag before the tag is invoked
+    /**
+     * Sets an attribute value of this tag before the tag is invoked
+     *
+     * @param name the attribute name.
+     * @param value the value to use.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     void setAttribute(String name, Object value) throws JellyTagException;
 }

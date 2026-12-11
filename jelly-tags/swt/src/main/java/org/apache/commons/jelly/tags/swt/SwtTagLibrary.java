@@ -84,6 +84,9 @@ public class SwtTagLibrary extends TagLibrary {
         ConvertUtils.register( new ColorConverter(), Color.class );
     }
 
+    /**
+     * Constructs a new {@code SwtTagLibrary} instance.
+     */
     public SwtTagLibrary() {
         // widgets
         registerWidgetTag( "button", Button.class, SWT.BORDER | SWT.PUSH | SWT.CENTER );
@@ -155,14 +158,21 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a registerDialogTag tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param widgetClass the widget class.
      */
     protected void registerDialogTag(final String name, final Class widgetClass) {
         registerDialogTag(name, widgetClass, SWT.NULL);
     }
 
     /**
-       * Register a dialog tag for the given name
-       */
+     * Register a dialog tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param widgetClass the widget class.
+     * @param style the style.
+     */
     protected void registerDialogTag(final String name, final Class widgetClass, final int style) {
           registerTagFactory(
               name,
@@ -172,6 +182,9 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a layout data tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param layoutDataClass the layout data class.
      */
     protected void registerLayoutDataTag(final String name, final Class layoutDataClass) {
         registerTagFactory(
@@ -182,6 +195,9 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a layout tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param layoutClass the layout class.
      */
     protected void registerLayoutTag(final String name, final Class layoutClass) {
         registerTagFactory(
@@ -192,6 +208,9 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a menu tag for the given name and style
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param style the style.
      */
     protected void registerMenuTag(final String name, final int style) {
         registerTagFactory(
@@ -202,6 +221,9 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a widget tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param widgetClass the widget class.
      */
     protected void registerWidgetTag(final String name, final Class widgetClass) {
         registerWidgetTag(name, widgetClass, SWT.NULL);
@@ -209,6 +231,10 @@ public class SwtTagLibrary extends TagLibrary {
 
     /**
      * Register a widget tag for the given name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param widgetClass the widget class.
+     * @param style the style.
      */
     protected void registerWidgetTag(final String name, final Class widgetClass, final int style) {
         registerTagFactory(

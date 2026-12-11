@@ -35,27 +35,62 @@ public class GridBagConstraintBean extends GridBagConstraints {
 
     /** Error message */
     private static final String ILLEGAL_ANCHOR_MSG = "Anchor must be one of  the GridBagLayout constants for the current Java version.";
+    /**
+     * Whether the gridx constraint was explicitly set.
+     */
     private boolean gridxSet = false;
+    /**
+     * Whether the gridy constraint was explicitly set.
+     */
     private boolean gridySet = false;
+    /**
+     * Whether the gridwidth constraint was explicitly set.
+     */
     private boolean gridwidthSet = false;
+    /**
+     * Whether the gridheight constraint was explicitly set.
+     */
     private boolean gridheightSet = false;
+    /**
+     * Whether the weightx constraint was explicitly set.
+     */
     private boolean weightxSet = false;
+    /**
+     * Whether the weighty constraint was explicitly set.
+     */
     private boolean weightySet = false;
+    /**
+     * Whether the ipadx constraint was explicitly set.
+     */
     private boolean ipadxSet = false;
+    /**
+     * Whether the ipady constraint was explicitly set.
+     */
     private boolean ipadySet = false;
 
+    /**
+     * Whether the anchor constraint was explicitly set.
+     */
     private boolean anchorSet = false;
 
+    /**
+     * Whether the fill constraint was explicitly set.
+     */
     private boolean fillSet = false;
 
+    /**
+     * Constructs a new {@code GridBagConstraintBean} instance.
+     */
     public GridBagConstraintBean() {
     }
 
-    /** Returns the lower-case variant of the constant-name
-        *    corresponding to the stored {@link #anchor} attribute.
-        *
-        * @see    #anchor
-        */
+    /**
+     * Gets the lower-case variant of the constant-name
+     * corresponding to the stored {@link #anchor} attribute.
+     *
+     * @return the lower-case variant of the constant-name corresponding to the stored {@link #anchor} attribute.
+     * @see #anchor
+     */
     public String getAnchor() {
         switch (this.anchor) {
         case CENTER:
@@ -115,11 +150,13 @@ public class GridBagConstraintBean extends GridBagConstraints {
         }
     }
 
-    /** Returns the lower-case variant of the constant-name
-        *    corresponding to the stored {@link #fill} attribute.
-        *
-        * @see    #fill
-        */
+    /**
+     * Gets the lower-case variant of the constant-name
+     * corresponding to the stored {@link #fill} attribute.
+     *
+     * @return the lower-case variant of the constant-name corresponding to the stored {@link #fill} attribute.
+     * @see #fill
+     */
     public String getFill() {
         switch (fill) {
             case NONE :
@@ -134,45 +171,92 @@ public class GridBagConstraintBean extends GridBagConstraints {
                 throw new IllegalArgumentException("Fill must be the name of one of  the GridBagLayoutConstants: NONE, HORIZONTAL, VERTICAL, BOTH.");
         }
     }
+    /**
+     * Gets the gridheight.
+     *
+     * @return the gridheight.
+     */
     public int getGridheight() {
         return gridheight;
     }
 
+    /**
+     * Gets the gridwidth.
+     *
+     * @return the gridwidth.
+     */
     public int getGridwidth() {
         return gridwidth;
     }
+    /**
+     * Gets the gridx.
+     *
+     * @return the gridx.
+     */
     public int getGridx() {
         return gridx;
     }
 
+    /**
+     * Gets the gridy.
+     *
+     * @return the gridy.
+     */
     public int getGridy() {
         return gridy;
     }
     // TODO: provide better. insetstop, insetsbottom ??
+    /**
+     * Gets the insets.
+     *
+     * @return the insets.
+     */
     public Insets getInsets() {
         return insets;
     }
 
+    /**
+     * Gets the ipadx.
+     *
+     * @return the ipadx.
+     */
     public int getIpadx() {
         return ipadx;
     }
+    /**
+     * Gets the ipady.
+     *
+     * @return the ipady.
+     */
     public int getIpady() {
         return ipady;
     }
 
+    /**
+     * Gets the weightx.
+     *
+     * @return the weightx.
+     */
     public double getWeightx() {
         return weightx;
     }
+    /**
+     * Gets the weighty.
+     *
+     * @return the weighty.
+     */
     public double getWeighty() {
         return weighty;
     }
 
-    /** Accepts one of the strings with the same name as the constants
-        * and sets the {@link #anchor} value accordingly.
-        *    The accepted strings are case-insensitive.
-        *
-        * @see #anchor
-        */
+    /**
+     * Accepts one of the strings with the same name as the constants
+     * and sets the {@link #anchor} value accordingly.
+     * The accepted strings are case-insensitive.
+     *
+     * @param anchorString the anchor string.
+     * @see #anchor
+     */
     public void setAnchor(final String anchorString) {
         final String lcAnchorString = anchorString.toLowerCase();
         if (lcAnchorString == null) {
@@ -236,9 +320,12 @@ public class GridBagConstraintBean extends GridBagConstraints {
         this.anchorSet = true;
     }
 
-    /** Reads the values in the given grid-bag-constraint-bean that are set and sets
-        * them in this object if they have not been set yet.
-        */
+    /**
+     * Reads the values in the given grid-bag-constraint-bean that are set and sets
+     * them in this object if they have not been set yet.
+     *
+     * @param from the tag at which to start the search.
+     */
     public void setBasedOn(final GridBagConstraintBean from) {
         if (!gridxSet && from.gridxSet) {
             gridx = from.gridx;
@@ -282,12 +369,14 @@ public class GridBagConstraintBean extends GridBagConstraints {
         }
     }
 
-    /** Accepts one of the strings with the same name as the constants
-        * and sets the {@link #fill} value accordingly.
-        *    The accepted strings are case-insensitive.
-        *
-        * @see #fill
-        */
+    /**
+     * Accepts one of the strings with the same name as the constants
+     * and sets the {@link #fill} value accordingly.
+     * The accepted strings are case-insensitive.
+     *
+     * @param fillString the fill string.
+     * @see #fill
+     */
     public void setFill(final String fillString) {
         final String lcFillString = fillString.toLowerCase();
         if (lcFillString == null) {
@@ -311,43 +400,88 @@ public class GridBagConstraintBean extends GridBagConstraints {
         }
         this.fillSet = true;
     }
+    /**
+     * Sets the gridheight.
+     *
+     * @param gridheight the gridheight.
+     */
     public void setGridheight(final int gridheight) {
         this.gridheight = gridheight;
         this.gridheightSet = true;
     }
 
+    /**
+     * Sets the gridwidth.
+     *
+     * @param gridwidth the gridwidth.
+     */
     public void setGridwidth(final int gridwidth) {
         this.gridwidth = gridwidth;
         this.gridwidthSet = true;
     }
+    /**
+     * Sets the gridx.
+     *
+     * @param gridx the gridx.
+     */
     public void setGridx(final int gridx) {
         this.gridx = gridx;
         this.gridxSet = true;
     }
 
+    /**
+     * Sets the gridy.
+     *
+     * @param gridy the gridy.
+     */
     public void setGridy(final int gridy) {
         this.gridy = gridy;
         this.gridySet = true;
     }
 
+    /**
+     * Sets the insets.
+     *
+     * @param insets the insets.
+     */
     public void setInsets(final Insets insets) {
         this.insets = insets;
     }
 
+    /**
+     * Sets the ipadx.
+     *
+     * @param ipadx the ipadx.
+     */
     public void setIpadx(final int ipadx) {
         this.ipadx = ipadx;
         this.ipadxSet = true;
     }
+    /**
+     * Sets the ipady.
+     *
+     * @param ipady the ipady.
+     */
     public void setIpady(final int ipady) {
         this.ipady = ipady;
         this.ipadySet = true;
     }
 
+    /**
+     * Sets the weightx.
+     *
+     * @param weightx the weightx.
+     */
     public void setWeightx(final double weightx) {
         this.weightx = weightx;
         this.weightxSet = true;
     }
 
+    /**
+     * Sets the weighty.
+     *
+     * @param weighty the weighty.
+     */
     public void setWeighty(final double weighty) {
         this.weighty = weighty;
         this.weightySet = true;

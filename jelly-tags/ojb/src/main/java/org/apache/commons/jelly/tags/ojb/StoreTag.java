@@ -33,6 +33,9 @@ public class StoreTag extends TagSupport {
     /** The persistence broker instance */
     private PersistenceBroker broker;
 
+    /**
+     * Constructs a new {@code StoreTag} instance.
+     */
     public StoreTag() {
     }
 
@@ -49,7 +52,11 @@ public class StoreTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** @return The persistence broker instance */
+    /**
+     * Gets the persistence broker instance.
+     *
+     * @return The persistence broker instance
+     */
     public PersistenceBroker getBroker() {
         if (broker == null) {
             final BrokerTag brokerTag = (BrokerTag) findAncestorWithClass( BrokerTag.class );
@@ -65,12 +72,20 @@ public class StoreTag extends TagSupport {
         return broker;
     }
 
-    /** Sets the persistence broker instance */
+    /**
+     * Sets the persistence broker instance
+     *
+     * @param broker the persistence broker instance.
+     */
     public void setBroker(final PersistenceBroker broker) {
         this.broker = broker;
     }
 
-    /** Sets the value to be persisted */
+    /**
+     * Sets the value to be persisted
+     *
+     * @param value the value to be persisted.
+     */
     public void setValue(final Object value) {
         this.value = value;
     }

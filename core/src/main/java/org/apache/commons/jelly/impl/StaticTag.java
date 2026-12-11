@@ -41,9 +41,19 @@ public class StaticTag extends DynaTagSupport {
     /** The XML Attributes */
     private final AttributesImpl attributes = new AttributesImpl();
 
+    /**
+     * Constructs a new {@code StaticTag} instance.
+     */
     public StaticTag() {
     }
 
+    /**
+     * Constructs a new {@code StaticTag} instance.
+     *
+     * @param uri the namespace URI.
+     * @param localName the local element name.
+     * @param qualifiedName the qualified element name.
+     */
     public StaticTag(final String uri, final String localName, final String qualifiedName) {
         this.uri = uri;
         this.localName = localName;
@@ -65,16 +75,31 @@ public class StaticTag extends DynaTagSupport {
         }
     }
 
+    /**
+     * Gets the local name.
+     *
+     * @return the local name.
+     */
     public String getLocalName() {
         return localName;
     }
 
+    /**
+     * Gets the qualified XML element name.
+     *
+     * @return the qualified XML element name.
+     */
     public String getQName() {
         return qualifiedName;
     }
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the namespace URI.
+     *
+     * @return the namespace URI.
+     */
     public String getUri() {
         return uri;
     }
@@ -96,6 +121,14 @@ public class StaticTag extends DynaTagSupport {
         }
     }
 
+    /**
+     * Sets the attribute.
+     *
+     * @param name the attribute name.
+     * @param prefix the namespace prefix.
+     * @param nsURI the namespace URI.
+     * @param value the value to use.
+     */
     public void setAttribute(final String name, final String prefix, final String nsURI, final Object value) {
         if (value == null) {
             return;
@@ -107,6 +140,11 @@ public class StaticTag extends DynaTagSupport {
         }
     }
 
+    /**
+     * Sets the local name.
+     *
+     * @param localName the local name.
+     */
     public void setLocalName(String localName) {
         this.localName = localName;
         // FIXME This just doesn't seem right or work...
@@ -115,6 +153,11 @@ public class StaticTag extends DynaTagSupport {
         }
     }
 
+    /**
+     * Sets the qualified XML element name.
+     *
+     * @param qualifiedName the qualified XML element name.
+     */
     public void setQName(final String qualifiedName) {
         this.qualifiedName = qualifiedName;
         final int idx = qualifiedName.indexOf(':');
@@ -126,6 +169,11 @@ public class StaticTag extends DynaTagSupport {
         }
     }
 
+    /**
+     * Sets the namespace URI.
+     *
+     * @param uri the namespace URI.
+     */
     public void setUri(final String uri) {
         this.uri = uri;
     }

@@ -30,15 +30,19 @@ import org.eclipse.swt.widgets.Widget;
 public class DialogTag extends WidgetTag {
 
     /**
-     * @param widgetClass
+     * Constructs a new {@code DialogTag} instance.
+     *
+     * @param widgetClass the widget class.
      */
     public DialogTag(final Class widgetClass) {
         super(widgetClass);
     }
 
     /**
-     * @param widgetClass
-     * @param style
+     * Constructs a new {@code DialogTag} instance.
+     *
+     * @param widgetClass the widget class.
+     * @param style the style.
      */
     public DialogTag(final Class widgetClass, final int style) {
         super(widgetClass, style);

@@ -37,6 +37,9 @@ public class FontTag extends MapTagSupport {
     /** The current font instance */
     private Font font;
 
+    /**
+     * Constructs a new {@code FontTag} instance.
+     */
     public FontTag() {
     }
 
@@ -57,6 +60,9 @@ public class FontTag extends MapTagSupport {
 
     /**
      * Factory method to create a new Font based on the given properties
+     *
+     * @param map the map.
+     * @return the new font.
      */
     protected Font createFont(final Map map) {
         log.info( "Creating font from properties: " + map );
@@ -93,6 +99,8 @@ public class FontTag extends MapTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the Font object for this tag.
+     *
      * @return The Font object for this tag
      */
     public Font getFont() {

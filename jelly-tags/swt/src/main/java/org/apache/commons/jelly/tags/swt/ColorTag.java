@@ -28,6 +28,13 @@ import org.eclipse.swt.widgets.Widget;
  */
 public class ColorTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ColorTag} instance.
+     */
+    public ColorTag() {
+    }
+
+
     /** RGB value */
     private String rgb;
 
@@ -71,6 +78,8 @@ public class ColorTag extends TagSupport {
     }
 
     /**
+     * Gets the parent widget which this widget will be added to.
+     *
      * @return The parent widget which this widget will be added to.
      */
     public Widget getParentWidget() {

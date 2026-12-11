@@ -60,6 +60,9 @@ public class InvokeStaticTag extends TagSupport implements ArgTagParent {
     private final List paramTypes = new ArrayList();
     private final List paramValues = new ArrayList();
 
+    /**
+     * Constructs a new {@code InvokeStaticTag} instance.
+     */
     public InvokeStaticTag() {
     }
 
@@ -130,6 +133,9 @@ public class InvokeStaticTag extends TagSupport implements ArgTagParent {
     /**
      * Loads the class using either the class loader which loaded me or the
      * current threads context class loader
+     *
+     * @return the loaded class.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     protected Class loadClass() throws ClassNotFoundException {
         return ClassLoaderUtils.loadClass(className, getClass());
@@ -144,8 +150,11 @@ public class InvokeStaticTag extends TagSupport implements ArgTagParent {
         this.className = className;
     }
 
-    /** Sets the name of a variable that exports the exception thrown by
+    /**
+     * Sets the name of a variable that exports the exception thrown by
      * the method's invocation (if any)
+     *
+     * @param var the name of a variable that exports the exception thrown by the method's invocation (if any).
      */
     public void setExceptionVar(final String var) {
         this.exceptionVar = var;

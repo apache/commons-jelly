@@ -27,7 +27,17 @@ import org.apache.commons.jelly.MissingAttributeException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
 
+/**
+ * Sorts a copy of a list, optionally using a bean property, and exports the result.
+ */
 public class SortTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code SortTag} instance.
+     */
+    public SortTag() {
+    }
+
 
     /** Things to sort */
     private List items;
@@ -69,6 +79,11 @@ public class SortTag extends TagSupport {
         items = newItems;
     }
 
+    /**
+     * Sets the property.
+     *
+     * @param newProperty the property.
+     */
     public void setProperty(final String newProperty)
     {
         property = newProperty;

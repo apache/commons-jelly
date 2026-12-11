@@ -45,6 +45,9 @@ public class LoadTextTag extends TagSupport {
     private String uri;
     private String encoding;
 
+    /**
+     * Constructs a new {@code LoadTextTag} instance.
+     */
     public LoadTextTag() {
     }
 
@@ -137,6 +140,10 @@ public class LoadTextTag extends TagSupport {
 
     /**
      * Loads all the text from the given Reader
+     *
+     * @param reader the XML reader.
+     * @return the text read from the source.
+     * @throws IOException if an I/O error occurs.
      */
     protected String loadText(final Reader reader) throws IOException {
         final StringBuilder buffer = new StringBuilder();
@@ -166,6 +173,8 @@ public class LoadTextTag extends TagSupport {
 
     /**
      * Sets the encoding to use to read the file
+     *
+     * @param encoding the encoding to use to read the file.
      */
     public void setEncoding(final String encoding) {
         this.encoding = encoding;
@@ -173,6 +182,8 @@ public class LoadTextTag extends TagSupport {
 
     /**
      * Sets the file to be parsed as text
+     *
+     * @param file the file to be parsed as text.
      */
     public void setFile(final File file) {
         this.file = file;
@@ -182,6 +193,8 @@ public class LoadTextTag extends TagSupport {
      * Sets the uri to be parsed as text.
      * This can be an absolute URL or a relative or absolute URI
      * from this Jelly script or the root context.
+     *
+     * @param uri the uri to be parsed as text.
      */
     public void setUri(final String uri) {
         this.uri = uri;
@@ -193,6 +206,8 @@ public class LoadTextTag extends TagSupport {
     /**
      * Sets the name of the variable which will be exported with the text value of the
      * given file.
+     *
+     * @param var the name of the variable which will be exported with the text value of the given file.
      */
     public void setVar(final String var) {
         this.var = var;

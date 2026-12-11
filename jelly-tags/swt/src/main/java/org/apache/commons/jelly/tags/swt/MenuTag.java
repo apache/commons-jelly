@@ -34,10 +34,18 @@ public class MenuTag extends WidgetTag {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(MenuTag.class);
 
+    /**
+     * Constructs a new {@code MenuTag} instance.
+     */
     public MenuTag() {
         super(Menu.class);
     }
 
+    /**
+     * Constructs a new {@code MenuTag} instance.
+     *
+     * @param style the style.
+     */
     public MenuTag(final int style) {
         super(Menu.class, style);
     }

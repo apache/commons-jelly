@@ -32,6 +32,9 @@ public class ExtendTag extends DefineTagSupport {
 
     private Script superScript;
 
+    /**
+     * Constructs a new {@code ExtendTag} instance.
+     */
     public ExtendTag() {
     }
 
@@ -65,6 +68,8 @@ public class ExtendTag extends DefineTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the name of the tag to create.
+     *
      * @return The name of the tag to create
      */
     public String getName() {
@@ -72,7 +77,9 @@ public class ExtendTag extends DefineTagSupport {
     }
 
     /**
-     * Returns the parent implementation of this tag
+     * Gets the parent implementation of this tag
+     *
+     * @return the parent implementation of this tag.
      */
     public Script getSuperScript() {
         return superScript;
@@ -80,6 +87,8 @@ public class ExtendTag extends DefineTagSupport {
 
     /**
      * Sets the name of the tag to create
+     *
+     * @param name the name of the tag to create.
      */
     public void setName(final String name) {
         this.name = name;

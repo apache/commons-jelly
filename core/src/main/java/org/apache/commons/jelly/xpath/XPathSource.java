@@ -22,6 +22,11 @@ package org.apache.commons.jelly.xpath;
  */
 public interface XPathSource {
 
+    /**
+     * Gets the object used as the source of XPath evaluations.
+     *
+     * @return the object used as the source of XPath evaluations.
+     */
     Object getXPathSource();
 
 }

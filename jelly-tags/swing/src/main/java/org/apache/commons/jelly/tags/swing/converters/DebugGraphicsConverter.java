@@ -29,9 +29,19 @@ import org.apache.commons.beanutils2.Converter;
  */
 public class DebugGraphicsConverter implements Converter {
 
+    /**
+     * Constructs a new {@code DebugGraphicsConverter} instance.
+     */
+    public DebugGraphicsConverter() {
+    }
+
+
     private static String usageText =
         "DebugGraphics options are set as a \"|\" separated list of words using one of the constants of DebugGraphics: log, flash, or buffered.";
 
+    /**
+     * Registers the debug graphics converter with BeanUtils.
+     */
     public static void register() {
         ConvertUtils.register(
             new DebugGraphicsConverter(),
@@ -46,10 +56,12 @@ public class DebugGraphicsConverter implements Converter {
         return convert(value);
     }
 
-    /** This is not part of the converter interface, it's for use by
+    /**
+     * This is not part of the converter interface, it's for use by
      * classes that don't use DebugGraphicsConverter through BeanUtils.
-     * @param value
-     * @return
+     *
+     * @param value the value to use.
+     * @return the converted value.
      */
     public Object convert(final Object value) {
         if (value != null) {
@@ -65,6 +77,12 @@ public class DebugGraphicsConverter implements Converter {
         return null;
     }
 
+    /**
+     * Resolves a debug graphics option name to its numeric constant.
+     *
+     * @param value the value to use.
+     * @return the numeric constant for the supplied name.
+     */
     protected int recognizeOption(String value) {
         value = value.toString().toLowerCase();
 

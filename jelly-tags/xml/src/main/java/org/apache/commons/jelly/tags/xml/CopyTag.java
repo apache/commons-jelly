@@ -38,6 +38,9 @@ public class CopyTag extends XPathTagSupport {
      */
     private boolean lexical;
 
+    /**
+     * Constructs a new {@code CopyTag} instance.
+     */
     public CopyTag() {
     }
 
@@ -76,11 +79,20 @@ public class CopyTag extends XPathTagSupport {
         }
     }
 
+    /**
+     * Sets the lexical.
+     *
+     * @param lexical the lexical.
+     */
     public void setLexical(final boolean lexical) {
         this.lexical = lexical;
     }
 
-    /** Sets the XPath expression to evaluate. */
+    /**
+     * Sets the XPath expression to evaluate.
+     *
+     * @param select the XPath expression to evaluate.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }

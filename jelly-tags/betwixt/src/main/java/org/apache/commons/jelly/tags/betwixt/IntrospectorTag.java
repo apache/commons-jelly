@@ -69,6 +69,9 @@ public class IntrospectorTag extends TagSupport {
      * Static helper method which will convert the given string into
      * standard named strategies such as 'lowercase', 'uppercase' or 'hyphenated'
      * or use the name as a class name and create a new instance.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @return the new name mapper.
      */
     protected static NameMapper createNameMapper(final String name) {
         if (name.equalsIgnoreCase( "lowercase" )) {
@@ -113,6 +116,9 @@ public class IntrospectorTag extends TagSupport {
 
     private String var;
 
+    /**
+     * Constructs a new {@code IntrospectorTag} instance.
+     */
     public IntrospectorTag() {
     }
 
@@ -121,6 +127,8 @@ public class IntrospectorTag extends TagSupport {
 
     /**
      * Factory method to create a new XMLIntrospector
+     *
+     * @return the new XML introspector.
      */
     protected XMLIntrospector createIntrospector() {
         return new XMLIntrospector();
@@ -145,6 +153,8 @@ public class IntrospectorTag extends TagSupport {
     }
 
     /**
+     * Gets the current XMLIntrospector, lazily creating one if required.
+     *
      * @return The current XMLIntrospector, lazily creating one if required
      */
     public XMLIntrospector getIntrospector() {
@@ -158,6 +168,8 @@ public class IntrospectorTag extends TagSupport {
      * Sets the name mapper used for attribute names.
      * You can also use the Strings 'lowercase', 'uppercase' or 'hyphenated'
      * as aliases to the common name mapping strategies or specify a class name String.
+     *
+     * @param nameMapper the name mapper used for attribute names.
      */
     public void setAttributeNameMapper(final NameMapper nameMapper) {
         getIntrospector().setAttributeNameMapper(nameMapper);
@@ -166,6 +178,8 @@ public class IntrospectorTag extends TagSupport {
     /**
      * Sets whether attributes or elements should be used for primitive types.
      * The default is false.
+     *
+     * @param attributesForPrimitives whether attributes or elements should be used for primitive types.
      */
     public void setAttributesForPrimitives(final boolean attributesForPrimitives) {
         getIntrospector().setAttributesForPrimitives(attributesForPrimitives);
@@ -178,6 +192,8 @@ public class IntrospectorTag extends TagSupport {
      * Sets the name mapper used for element names.
      * You can also use the Strings 'lowercase', 'uppercase' or 'hyphenated'
      * as aliases to the common name mapping strategies or specify a class name String.
+     *
+     * @param nameMapper the name mapper used for element names.
      */
     public void setElementNameMapper(final NameMapper nameMapper) {
         getIntrospector().setElementNameMapper(nameMapper);
@@ -187,6 +203,8 @@ public class IntrospectorTag extends TagSupport {
      * Sets the variable name to output the new XMLIntrospector to.
      * If this attribute is not specified then this tag must be nested
      * inside an &lt;parse&gt; or &lt;output&gt; tag
+     *
+     * @param var the variable name to output the new XMLIntrospector to.
      */
     public void setVar(final String var) {
         this.var = var;

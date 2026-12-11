@@ -28,6 +28,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class DefineTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code DefineTagLibrary} instance.
+     */
     public DefineTagLibrary() {
         registerTag( "taglib", TaglibTag.class );
         registerTag( "tag", TagTag.class );

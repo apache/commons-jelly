@@ -36,6 +36,13 @@ import org.eclipse.swt.widgets.Widget;
  */
 public class ImageTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ImageTag} instance.
+     */
+    public ImageTag() {
+    }
+
+
     /** Path to file */
     private String src;
 
@@ -78,6 +85,8 @@ public class ImageTag extends TagSupport {
     }
 
     /**
+     * Gets the parent widget which this widget will be added to.
+     *
      * @return The parent widget which this widget will be added to.
      */
     public Widget getParentWidget() {
@@ -149,6 +158,8 @@ public class ImageTag extends TagSupport {
 
     /**
      * Sets the variable name
+     *
+     * @param var the variable name.
      */
     public void setVar(final String var) {
         this.var = var;
@@ -156,9 +167,10 @@ public class ImageTag extends TagSupport {
 
     /**
      * Add image to a widget
-     * @param parent
-     * @param image
-     * @throws JellyTagException
+     *
+     * @param parent the parent widget.
+     * @param image the image.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void setWidgetImage(final Widget parent, final Image image) throws JellyTagException {
         if (parent instanceof Label) {

@@ -30,6 +30,9 @@ public class GridBagLayoutTag extends LayoutTagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(LayoutTagSupport.class);
 
+    /**
+     * Constructs a new {@code GridBagLayoutTag} instance.
+     */
     public GridBagLayoutTag() {
     }
 

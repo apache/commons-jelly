@@ -40,6 +40,13 @@ import java.util.ResourceBundle;
  */
 public class Resources {
 
+    /**
+     * Constructs a new {@code Resources} instance.
+     */
+    public Resources() {
+    }
+
+
     /** The location of our resources. */
     private static final String RESOURCE_LOCATION
     = "org.apache.commons.jelly.tags.Resources";
@@ -48,25 +55,51 @@ public class Resources {
     private static ResourceBundle rb =
     ResourceBundle.getBundle(RESOURCE_LOCATION);
 
-    /** Gets a message with no arguments. */
+    /**
+     * Gets a message with no arguments.
+     *
+     * @param name the name to use.
+     * @return a message with no arguments.
+     */
     public static String getMessage(final String name)
         throws MissingResourceException {
     return rb.getString(name);
     }
 
-    /** Gets a message with one argument. */
+    /**
+     * Gets a message with one argument.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @return a message with one argument.
+     */
     public static String getMessage(final String name, final Object a1)
         throws MissingResourceException {
     return getMessage(name, new Object[] { a1 });
     }
 
-    /** Gets a message with two arguments. */
+    /**
+     * Gets a message with two arguments.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @param a2 the a2.
+     * @return a message with two arguments.
+     */
     public static String getMessage(final String name, final Object a1, final Object a2)
         throws MissingResourceException {
     return getMessage(name, new Object[] { a1, a2 });
     }
 
-    /** Gets a message with three arguments. */
+    /**
+     * Gets a message with three arguments.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @param a2 the a2.
+     * @param a3 the a3.
+     * @return a message with three arguments.
+     */
     public static String getMessage(final String name,
                     final Object a1,
                     final Object a2,
@@ -75,7 +108,16 @@ public class Resources {
     return getMessage(name, new Object[] { a1, a2, a3 });
     }
 
-    /** Gets a message with four arguments. */
+    /**
+     * Gets a message with four arguments.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @param a2 the a2.
+     * @param a3 the a3.
+     * @param a4 the a4.
+     * @return a message with four arguments.
+     */
     public static String getMessage(final String name,
                     final Object a1,
                     final Object a2,
@@ -85,7 +127,17 @@ public class Resources {
     return getMessage(name, new Object[] { a1, a2, a3, a4 });
     }
 
-    /** Gets a message with five arguments. */
+    /**
+     * Gets a message with five arguments.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @param a2 the a2.
+     * @param a3 the a3.
+     * @param a4 the a4.
+     * @param a5 the a5.
+     * @return a message with five arguments.
+     */
     public static String getMessage(final String name,
                     final Object a1,
                     final Object a2,
@@ -96,7 +148,18 @@ public class Resources {
     return getMessage(name, new Object[] { a1, a2, a3, a4, a5 });
     }
 
-    /** Gets a message with six arguments. */
+    /**
+     * Gets a message with six arguments.
+     *
+     * @param name the name to use.
+     * @param a1 the a1.
+     * @param a2 the a2.
+     * @param a3 the a3.
+     * @param a4 the a4.
+     * @param a5 the a5.
+     * @param a6 the a6.
+     * @return a message with six arguments.
+     */
     public static String getMessage(final String name,
                     final Object a1,
                     final Object a2,
@@ -108,7 +171,13 @@ public class Resources {
     return getMessage(name, new Object[] { a1, a2, a3, a4, a5, a6 });
     }
 
-    /** Gets a message with arbitrarily many arguments. */
+    /**
+     * Gets a message with arbitrarily many arguments.
+     *
+     * @param name the name to use.
+     * @param a the arguments substituted into the message pattern.
+     * @return a message with arbitrarily many arguments.
+     */
     public static String getMessage(final String name, final Object[] a)
         throws MissingResourceException {
     final String res = rb.getString(name);

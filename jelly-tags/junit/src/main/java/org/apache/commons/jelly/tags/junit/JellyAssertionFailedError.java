@@ -47,18 +47,37 @@ public class JellyAssertionFailedError extends AssertionFailedError implements L
     /** The column number in the script of the error */
     private int columnNumber = -1;
 
+    /**
+     * Constructs a new {@code JellyAssertionFailedError} instance.
+     */
     public JellyAssertionFailedError() {
     }
 
+    /**
+     * Constructs a new {@code JellyAssertionFailedError} instance.
+     *
+     * @param message the diagnostic message.
+     */
     public JellyAssertionFailedError(final String message) {
         super(message);
     }
 
+    /**
+     * Constructs a new {@code JellyAssertionFailedError} instance.
+     *
+     * @param message the diagnostic message.
+     * @param cause the underlying cause.
+     */
     public JellyAssertionFailedError(final String message, final Throwable cause) {
         super(message);
         this.cause = cause;
     }
 
+    /**
+     * Constructs a new {@code JellyAssertionFailedError} instance.
+     *
+     * @param cause the underlying cause.
+     */
     public JellyAssertionFailedError(final Throwable cause) {
         super(cause.getLocalizedMessage());
         this.cause = cause;
@@ -106,6 +125,11 @@ public class JellyAssertionFailedError extends AssertionFailedError implements L
         return fileName + ":" + lineNumber + ":" + columnNumber + ": <" + elementName + "> " + super.getMessage();
     }
 
+    /**
+     * Gets the reason.
+     *
+     * @return the reason.
+     */
     public String getReason() {
         return super.getMessage();
     }

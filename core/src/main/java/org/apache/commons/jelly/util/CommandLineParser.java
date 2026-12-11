@@ -44,8 +44,23 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class CommandLineParser {
 
+    /**
+     * Constructs a new {@code CommandLineParser} instance.
+     */
+    public CommandLineParser() {
+    }
+
+
+    /**
+     * The shared command-line parser instance.
+     */
     protected static CommandLineParser _instance = new CommandLineParser();
 
+    /**
+     * Gets the shared command-line parser instance.
+     *
+     * @return the shared command-line parser instance.
+     */
     public static CommandLineParser getInstance() {
         return _instance;
     }
@@ -150,6 +165,10 @@ public class CommandLineParser {
     /**
      * Parse the command line using CLI. -o and -script are reserved for Jelly.
      * -Dsysprop=sysval is support on the command line as well.
+     *
+     * @param args the command-line arguments.
+     * @return the parsed command line.
+     * @throws ParseException if the command-line arguments cannot be parsed.
      */
     public CommandLine parseCommandLineOptions(final String[] args) throws ParseException {
         // create the expected options

@@ -74,14 +74,29 @@ public class SetTimeZoneTag extends TagSupport {
         }
     }
 
+    /**
+     * Sets the scope.
+     *
+     * @param scope the scope.
+     */
     public void setScope(final String scope) {
         this.scope = scope;
     }
 
+    /**
+     * Sets the value.
+     *
+     * @param value the value.
+     */
     public void setValue(final Expression value) {
         this.value = value;
     }
 
+    /**
+     * Sets the var.
+     *
+     * @param var the var.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

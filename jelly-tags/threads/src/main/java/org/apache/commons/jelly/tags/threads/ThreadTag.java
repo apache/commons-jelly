@@ -64,9 +64,17 @@ public class ThreadTag extends TagSupport {
     /** Keep a reference to the thread */
     private final JellyThread thread = new JellyThread();
 
+    /**
+     * Constructs a new {@code ThreadTag} instance.
+     */
     public ThreadTag() {
     }
 
+    /**
+     * Constructs a new {@code ThreadTag} instance.
+     *
+     * @param shouldTrim whether whitespace in the tag body should be trimmed.
+     */
     public ThreadTag(final boolean shouldTrim) {
         super(shouldTrim);
     }
@@ -167,6 +175,8 @@ public class ThreadTag extends TagSupport {
 
     /**
      * Sets the thread to be a daemon thread if true
+     *
+     * @param daemon the thread to be a daemon thread if true.
      */
     public void setDaemon(final boolean daemon) {
         this.daemon = daemon;
@@ -174,7 +184,9 @@ public class ThreadTag extends TagSupport {
 
     /**
      * Sets the file which is generated from the output
+     *
      * @param name The output file name
+     * @throws IOException if an I/O error occurs.
      */
     public void setFile(final String name) throws IOException {
         this.closeOutput = true;
@@ -191,6 +203,8 @@ public class ThreadTag extends TagSupport {
 
     /**
      * Should a new context be created for this thread?
+     *
+     * @param newContext the new context.
      */
     public void setNewContext(final boolean newContext) {
         this.newContext = newContext;
@@ -198,6 +212,8 @@ public class ThreadTag extends TagSupport {
 
     /**
      * Sets the threads priority. Defaults to Thread.NORM_PRIORITY
+     *
+     * @param priority the threads priority.
      */
     public void setPriority(final int priority) {
         this.priority = priority;
@@ -216,6 +232,8 @@ public class ThreadTag extends TagSupport {
 
     /**
      * Sets the destination of output
+     *
+     * @param xmlOutput the destination of output.
      */
     public void setXmlOutput(final XMLOutput xmlOutput) {
         this.closeOutput = false;

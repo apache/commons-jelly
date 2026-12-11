@@ -28,6 +28,13 @@ import org.apache.commons.messenger.Messenger;
   */
 public class DestinationTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code DestinationTag} instance.
+     */
+    public DestinationTag() {
+    }
+
+
     /** The variable name to create */
     private String var;
 
@@ -71,14 +78,20 @@ public class DestinationTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Sets the name of the Destination
-      */
+    /**
+     * Sets the name of the Destination
+     *
+     * @param name the name of the Destination.
+     */
     public void setName(final String name) {
         this.name = name;
     }
 
-    /** Sets the variable name to use for the Destination
-      */
+    /**
+     * Sets the variable name to use for the Destination
+     *
+     * @param var the variable name to use for the Destination.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

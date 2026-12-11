@@ -32,11 +32,17 @@ import org.apache.commons.jelly.XMLOutput;
 
 import antlr.Tool;
 
+/**
+ * Generates parsers from the grammars declared by its nested tags.
+ */
 public class AntlrTag extends TagSupport
 {
     private final List grammars;
     private File outputDir;
 
+    /**
+     * Constructs a new {@code AntlrTag} instance.
+     */
     public AntlrTag()
     {
         this.grammars = new ArrayList( 1 );
@@ -118,6 +124,13 @@ public class AntlrTag extends TagSupport
         }
     }
 
+    /**
+     * Gets the generated file.
+     *
+     * @param grammar the grammar file name.
+     * @return the generated file.
+     * @throws JellyTagException if the requested file cannot be obtained.
+     */
     protected File getGeneratedFile(final String grammar) throws JellyTagException
     {
         final File grammarFile = new File( grammar );
@@ -174,11 +187,21 @@ public class AntlrTag extends TagSupport
         return genFile;
     }
 
+    /**
+     * Gets the output dir.
+     *
+     * @return the output dir.
+     */
     public File getOutputDir()
     {
         return this.outputDir;
     }
 
+    /**
+     * Sets the output dir.
+     *
+     * @param outputDir the output dir.
+     */
     public void setOutputDir(final File outputDir)
     {
         this.outputDir = outputDir;

@@ -27,6 +27,9 @@ public class FailTag extends AssertTagSupport {
 
     private String message;
 
+    /**
+     * Constructs a new {@code FailTag} instance.
+     */
     public FailTag() {
     }
 
@@ -45,6 +48,8 @@ public class FailTag extends AssertTagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the failure message.
+     *
      * @return The failure message
      */
     public String getMessage() {
@@ -54,6 +59,8 @@ public class FailTag extends AssertTagSupport {
     /**
      * Sets the failure message. If this attribute is not specified then the
      * body of this tag will be used instead.
+     *
+     * @param message the failure message.
      */
     public void setMessage(final String message) {
         this.message = message;

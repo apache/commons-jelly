@@ -27,6 +27,9 @@ public class EmailTagLibrary extends TagLibrary {
     /** The Log to which logging calls will be made. */
     private final Log log = LogFactory.getLog(EmailTagLibrary.class);
 
+    /**
+     * Constructs a new {@code EmailTagLibrary} instance.
+     */
     public EmailTagLibrary() {
         registerTag("email", EmailTag.class);
     }

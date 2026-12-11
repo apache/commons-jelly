@@ -38,6 +38,9 @@ public class SetPropertyTag extends TagSupport {
     private Object value;
     private Object defaultValue;
 
+    /**
+     * Constructs a new {@code SetPropertyTag} instance.
+     */
     public SetPropertyTag() {
     }
 
@@ -90,6 +93,8 @@ public class SetPropertyTag extends TagSupport {
 
     /**
      * Sets the default value to be used if the specified value is empty.
+     *
+     * @param defaultValue the default value to be used if the specified value is empty.
      */
     public void setDefault(final Object defaultValue) {
         this.defaultValue = defaultValue;

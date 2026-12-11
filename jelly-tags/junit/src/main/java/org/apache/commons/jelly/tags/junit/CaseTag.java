@@ -30,6 +30,13 @@ import junit.framework.TestSuite;
  */
 public class CaseTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code CaseTag} instance.
+     */
+    public CaseTag() {
+    }
+
+
     private String name;
 
     // Tag interface
@@ -71,6 +78,8 @@ public class CaseTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the name of this test case.
+     *
      * @return The name of this test case
      */
     public String getName() {
@@ -79,6 +88,8 @@ public class CaseTag extends TagSupport {
 
     /**
      * Strategy method to find the current TestSuite to add a new Test case to
+     *
+     * @return the suite.
      */
     protected TestSuite getSuite() {
         final SuiteTag tag = (SuiteTag) findAncestorWithClass( SuiteTag.class );
@@ -93,6 +104,8 @@ public class CaseTag extends TagSupport {
 
     /**
      * Sets the name of this test case
+     *
+     * @param name the name of this test case.
      */
     public void setName(final String name) {
         this.name = name;

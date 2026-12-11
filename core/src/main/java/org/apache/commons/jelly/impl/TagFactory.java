@@ -30,6 +30,11 @@ public interface TagFactory {
 
     /**
      * Creates a Tag for the given local name and the SAX attributes
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
+     * @return the new tag.
+     * @throws JellyException if the script cannot be processed.
      */
     Tag createTag(String name, Attributes attributes) throws JellyException;
 }

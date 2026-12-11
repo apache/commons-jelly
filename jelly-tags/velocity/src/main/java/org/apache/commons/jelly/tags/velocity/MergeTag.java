@@ -33,6 +33,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class MergeTag extends VelocityTagSupport
 {
+
+    /**
+     * Constructs a new {@code MergeTag} instance.
+     */
+    public MergeTag() {
+    }
+
     private static final String ENCODING = "ISO-8859-1";
 
     private String var;

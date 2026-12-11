@@ -27,6 +27,9 @@ import junit.framework.TestCase;
 
 /*
  */
+/**
+ * Provides script setup, execution context, and captured output for Jelly tests.
+ */
 public abstract class BaseJellyTest extends TestCase {
 
     private Jelly jelly = null;
@@ -37,24 +40,54 @@ public abstract class BaseJellyTest extends TestCase {
 
     private StringWriter strOutput;
 
+    /**
+     * Constructs a new {@code BaseJellyTest} instance.
+     *
+     * @param name the name to use.
+     */
     public BaseJellyTest(final String name) {
         super(name);
     }
 
+    /**
+     * Registers custom tag libraries in the test context.
+     *
+     * @param context the Jelly execution context.
+     */
     protected void addCustomTagLib(final JellyContext context) {
     }
 
+    /**
+     * Gets the jelly.
+     *
+     * @return the jelly.
+     */
     protected Jelly getJelly() {
         return jelly;
     }
 
+    /**
+     * Gets the jelly context.
+     *
+     * @return the jelly context.
+     */
     protected JellyContext getJellyContext() {
         return context;
     }
 
+    /**
+     * Gets the writer that captures the script output.
+     *
+     * @return the writer that captures the script output.
+     */
     protected StringWriter getStringOutput() {
     	return strOutput;
     }
+    /**
+     * Gets the XML output.
+     *
+     * @return the XML output.
+     */
     protected XMLOutput getXMLOutput() {
         return xmlOutput;
     }
@@ -68,6 +101,12 @@ public abstract class BaseJellyTest extends TestCase {
         strOutput = new StringWriter();
         xmlOutput = XMLOutput.createXMLOutput(strOutput);
     }
+    /**
+     * Loads and compiles the named Jelly test script.
+     *
+     * @param scriptname the script resource name.
+     * @throws Exception if the operation fails.
+     */
     protected void setUpScript(final String scriptname) throws Exception {
         final URL url = this.getClass().getResource(scriptname);
         if (url == null) {

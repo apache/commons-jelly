@@ -29,6 +29,13 @@ import org.apache.tools.ant.types.FileSet;
  */
 public class FileScanner {
 
+    /**
+     * Constructs a new {@code FileScanner} instance.
+     */
+    public FileScanner() {
+    }
+
+
     /** FileSets */
     private final List filesets = new ArrayList();
 
@@ -37,6 +44,8 @@ public class FileScanner {
 
     /**
      * Adds a set of files (nested fileset attribute).
+     *
+     * @param set the set.
      */
     public void addFileset(final FileSet set) {
         filesets.add(set);
@@ -49,14 +58,29 @@ public class FileScanner {
         filesets.clear();
     }
 
+    /**
+     * Creates an iterator over the directories selected by the file sets.
+     *
+     * @return an iterator over the selected directories.
+     */
     public Iterator directories() {
         return new FileIterator(project, filesets.iterator(), true);
     }
 
+    /**
+     * Tests whether any file sets have been added to the scanner.
+     *
+     * @return {@code true} if any file sets have been added to the scanner; {@code false} otherwise.
+     */
     public boolean hasFiles() {
         return filesets.size() > 0;
     }
 
+    /**
+     * Creates an iterator over the files selected by the file sets.
+     *
+     * @return an iterator over the selected files.
+     */
     public Iterator iterator() {
         return new FileIterator(project, filesets.iterator());
     }
@@ -64,6 +88,11 @@ public class FileScanner {
     // Properties
     //-------------------------------------------------------------------------
 
+    /**
+     * Sets the project.
+     *
+     * @param project the project.
+     */
     public void setProject(final Project project)
     {
         this.project = project;

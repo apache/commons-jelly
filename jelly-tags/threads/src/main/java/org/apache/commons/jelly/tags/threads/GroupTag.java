@@ -33,13 +33,24 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class GroupTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code GroupTag} instance.
+     */
+    public GroupTag() {
+    }
+
+
     /** Variable to place the thread group into */
     private String var = null;
 
     /** The thread list */
     private final List threads = new ArrayList();
 
-    /** Add a thread to the thread group list */
+    /**
+     * Add a thread to the thread group list
+     *
+     * @param thread the thread.
+     */
     public void addThread(final Thread thread) {
         threads.add(thread);
     }
@@ -61,12 +72,20 @@ public class GroupTag extends TagSupport {
         }
     }
 
-    /** Gets the list of threads in this thread group */
+    /**
+     * Gets the list of threads in this thread group
+     *
+     * @return the list of threads in this thread group.
+     */
     public List getThreads() {
         return threads;
     }
 
-    /** Sets the variable name to store the thread group in */
+    /**
+     * Sets the variable name to store the thread group in
+     *
+     * @param var the variable name to store the thread group in.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

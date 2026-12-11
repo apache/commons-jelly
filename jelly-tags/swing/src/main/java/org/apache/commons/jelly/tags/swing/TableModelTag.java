@@ -27,11 +27,23 @@ import org.apache.commons.jelly.tags.swing.model.ExpressionTableModel;
  */
 public class TableModelTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code TableModelTag} instance.
+     */
+    public TableModelTag() {
+    }
+
+
     @Override
     protected Class getDefaultClass() {
         return ExpressionTableModel.class;
     }
 
+    /**
+     * Gets the table model.
+     *
+     * @return the table model.
+     */
     public ExpressionTableModel getTableModel() {
         return (ExpressionTableModel) getBean();
     }

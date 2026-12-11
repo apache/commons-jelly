@@ -26,12 +26,22 @@ package org.apache.commons.jelly;
  */
 public interface Script {
 
-    /** Called by the parser to allow a more efficient
+    /**
+     * Called by the parser to allow a more efficient
      * representation of the script to be used.
+     *
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be compiled.
      */
     Script compile() throws JellyException;
 
-    /** Evaluates the body of a tag */
+    /**
+     * Evaluates the body of a tag
+     *
+     * @param context the Jelly execution context.
+     * @param output the XML output destination.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     void run(JellyContext context, XMLOutput output) throws JellyTagException;
 
 }

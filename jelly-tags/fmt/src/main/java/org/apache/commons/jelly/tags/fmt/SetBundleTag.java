@@ -61,14 +61,29 @@ public class SetBundleTag extends TagSupport {
         }
     }
 
+    /**
+     * Sets the basename.
+     *
+     * @param basename the basename.
+     */
     public void setBasename(final Expression basename) {
         this.basename = basename;
     }
 
+    /**
+     * Sets the scope.
+     *
+     * @param scope the scope.
+     */
     public void setScope(final String scope) {
         this.scope = scope;
     }
 
+    /**
+     * Sets the var.
+     *
+     * @param var the var.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

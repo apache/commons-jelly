@@ -42,12 +42,21 @@ public class ActionTag extends UseBeanTag {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(ActionTag.class);
 
+    /**
+     * Constructs a new {@code ActionTag} instance.
+     */
     public ActionTag() {
     }
 
     // Properties
     //-------------------------------------------------------------------------
 
+    /**
+     * Converts the first character of the text to uppercase.
+     *
+     * @param text the text to process.
+     * @return the text with its first character capitalized.
+     */
     protected String capitalize(final String text) {
         final char ch = text.charAt(0);
         if ( Character.isUpperCase( ch ) ) {
@@ -75,6 +84,8 @@ public class ActionTag extends UseBeanTag {
     }
 
     /**
+     * Gets the Action object for this tag.
+     *
      * @return The Action object for this tag
      */
     public Action getAction() {

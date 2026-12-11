@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class RowTag extends MapTagSupport {
 
+    /**
+     * Constructs a new {@code RowTag} instance.
+     */
+    public RowTag() {
+    }
+
+
     // Tag interface
     //-------------------------------------------------------------------------
     @Override

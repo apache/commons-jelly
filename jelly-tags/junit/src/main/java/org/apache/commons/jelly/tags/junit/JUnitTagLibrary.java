@@ -32,6 +32,9 @@ public class JUnitTagLibrary extends TagLibrary {
     /** The Log to which logging calls will be made. */
     private final Log log = LogFactory.getLog(JUnitTagLibrary.class);
 
+    /**
+     * Constructs a new {@code JUnitTagLibrary} instance.
+     */
     public JUnitTagLibrary() {
         registerTag("assert", AssertTag.class);
         registerTag("assertEquals", AssertEqualsTag.class);

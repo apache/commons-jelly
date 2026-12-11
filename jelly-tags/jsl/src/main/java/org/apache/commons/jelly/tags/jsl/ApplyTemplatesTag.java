@@ -39,6 +39,9 @@ public class ApplyTemplatesTag extends TagSupport {
     /** Holds the XPath object */
     private XPath select;
 
+    /**
+     * Constructs a new {@code ApplyTemplatesTag} instance.
+     */
     public ApplyTemplatesTag() {
     }
 
@@ -83,6 +86,11 @@ public class ApplyTemplatesTag extends TagSupport {
         this.mode = mode;
     }
 
+    /**
+     * Sets the select.
+     *
+     * @param select the select.
+     */
     public void setSelect( final XPath select ) {
         this.select = select;
     }

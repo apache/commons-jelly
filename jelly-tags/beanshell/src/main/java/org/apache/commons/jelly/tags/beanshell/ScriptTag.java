@@ -27,6 +27,9 @@ import bsh.EvalError;
  */
 public class ScriptTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ScriptTag} instance.
+     */
     public ScriptTag() {
     }
 

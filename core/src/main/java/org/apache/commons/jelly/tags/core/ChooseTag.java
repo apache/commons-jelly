@@ -26,6 +26,9 @@ public class ChooseTag extends TagSupport {
 
     private boolean blockEvaluated;
 
+    /**
+     * Constructs a new {@code ChooseTag} instance.
+     */
     public ChooseTag() {
     }
 
@@ -37,10 +40,20 @@ public class ChooseTag extends TagSupport {
         invokeBody(output);
     }
 
+    /**
+     * Tests whether a branch of this choice has already been evaluated.
+     *
+     * @return {@code true} if a branch of this choice has already been evaluated; {@code false} otherwise.
+     */
     protected boolean isBlockEvaluated() {
         return blockEvaluated;
     }
 
+    /**
+     * Sets the block evaluated.
+     *
+     * @param blockEvaluated the block evaluated.
+     */
     protected void setBlockEvaluated(final boolean blockEvaluated) {
         this.blockEvaluated = blockEvaluated;
     }

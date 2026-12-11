@@ -44,6 +44,13 @@ import org.xml.sax.SAXException;
 
 public class JellyTask extends Task {
 
+    /**
+     * Constructs a new {@code JellyTask} instance.
+     */
+    public JellyTask() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(Jelly.class);
 
@@ -67,6 +74,9 @@ public class JellyTask extends Task {
 
     /**
      * Compiles the script
+     *
+     * @return the compiled script.
+     * @throws JellyException if the script cannot be processed.
      */
     protected Script compileScript() throws JellyException {
         final XMLParser parser = new XMLParser();
@@ -114,6 +124,9 @@ public class JellyTask extends Task {
 
     /**
      * The context to use
+     *
+     * @return the jelly context.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public JellyContext getJellyContext() throws MalformedURLException {
         if (context == null) {
@@ -132,6 +145,9 @@ public class JellyTask extends Task {
 
     /**
      * Gets the root context
+     *
+     * @return the root context.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public URL getRootContext() throws MalformedURLException {
         if (rootContext == null) {
@@ -140,10 +156,21 @@ public class JellyTask extends Task {
         return rootContext;
     }
 
+    /**
+     * Gets the URL of the Jelly script.
+     *
+     * @return the URL of the Jelly script.
+     */
     public URL getUrl() {
         return url;
     }
 
+    /**
+     * Gets the XML output.
+     *
+     * @return the XML output.
+     * @throws IOException if an I/O error occurs.
+     */
     public XMLOutput getXMLOutput() throws IOException {
         if (xmlOutput == null) {
             xmlOutput = XMLOutput.createXMLOutput( System.out );
@@ -152,7 +179,11 @@ public class JellyTask extends Task {
     }
 
     /**
+     * Resolves a script name to a URL.
+     *
+     * @param name the script or resource name to resolve.
      * @return The URL for the relative file name or absolute URL
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     protected URL resolveURL(final String name) throws MalformedURLException {
         final File file = getProject().resolveFile(name);
@@ -164,6 +195,9 @@ public class JellyTask extends Task {
 
     /**
      * Sets the script file to use
+     *
+     * @param file the script file to use.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public void setFile(final File file) throws MalformedURLException {
         setUrl( file.toURL() );
@@ -171,6 +205,9 @@ public class JellyTask extends Task {
 
     /**
      * Sets the output to generate
+     *
+     * @param output the output to generate.
+     * @throws IOException if an I/O error occurs.
      */
     public void setOutput(final File output) throws IOException {
         this.output = output;
@@ -179,6 +216,8 @@ public class JellyTask extends Task {
 
     /**
      * Sets the root context
+     *
+     * @param rootContext the root context.
      */
     public void setRootContext(final URL rootContext) {
         this.rootContext = rootContext;
@@ -186,6 +225,9 @@ public class JellyTask extends Task {
 
     /**
      * Sets the script URL to use as an absolute URL or a relative file name
+     *
+     * @param script the script URL to use as an absolute URL or a relative file name.
+     * @throws MalformedURLException if the resource name cannot be resolved to a valid URL.
      */
     public void setScript(final String script) throws MalformedURLException {
         setUrl(resolveURL(script));
@@ -196,6 +238,8 @@ public class JellyTask extends Task {
 
     /**
      * Sets the script URL to use
+     *
+     * @param url the script URL to use.
      */
     public void setUrl(final URL url) {
         this.url = url;
@@ -203,6 +247,8 @@ public class JellyTask extends Task {
 
     /**
      * Sets the XMLOutput used
+     *
+     * @param xmlOutput the XMLOutput used.
      */
     public void setXMLOutput(final XMLOutput xmlOutput) {
         this.xmlOutput = xmlOutput;

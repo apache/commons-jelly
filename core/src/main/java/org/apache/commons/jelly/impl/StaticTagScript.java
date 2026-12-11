@@ -38,9 +38,17 @@ import org.xml.sax.SAXException;
  */
 public class StaticTagScript extends TagScript {
 
+    /**
+     * Constructs a new {@code StaticTagScript} instance.
+     */
     public StaticTagScript() {
     }
 
+    /**
+     * Constructs a new {@code StaticTagScript} instance.
+     *
+     * @param tagFactory the tag factory.
+     */
     public StaticTagScript(final TagFactory tagFactory) {
         super(tagFactory);
     }
@@ -48,6 +56,11 @@ public class StaticTagScript extends TagScript {
     /**
      * Attempts to find a dynamically created tag that has been created since this
      * script was compiled
+     *
+     * @param context the Jelly execution context.
+     * @param tag the tag.
+     * @return the resolved tag.
+     * @throws JellyException if the script cannot be processed.
      */
     protected Tag findDynamicTag(final JellyContext context, final StaticTag tag) throws JellyException {
         // lets see if there's a tag library for this URI...

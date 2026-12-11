@@ -25,8 +25,10 @@ import org.apache.commons.jelly.impl.TextScript;
  */
 public class TagUtils {
 
-    /** Trims the whitespace from a script and its children.
+    /**
+     * Trims the whitespace from a script and its children.
      *
+     * @param body the script forming the tag body.
      */
     public static void trimScript(final Script body) {
         synchronized(body) {

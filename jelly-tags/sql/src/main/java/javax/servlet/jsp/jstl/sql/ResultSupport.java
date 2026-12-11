@@ -28,6 +28,13 @@ import java.sql.SQLException;
 public class ResultSupport {
 
     /**
+     * Constructs a new {@code ResultSupport} instance.
+     */
+    public ResultSupport() {
+    }
+
+
+    /**
      * Returns an array of Row objects.
      *
      * @param resultSet The ResultSet object

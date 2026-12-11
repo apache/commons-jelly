@@ -29,6 +29,9 @@ public class BSFTagLibrary extends CoreTagLibrary {
 
     private final BSFExpressionFactory expressionFactory = new BSFExpressionFactory();
 
+    /**
+     * Constructs a new {@code BSFTagLibrary} instance.
+     */
     public BSFTagLibrary() {
         registerTagFactory(
             "script",
@@ -36,6 +39,11 @@ public class BSFTagLibrary extends CoreTagLibrary {
             );
     }
 
+    /**
+     * Constructs a new {@code BSFTagLibrary} instance.
+     *
+     * @param language the language.
+     */
     public BSFTagLibrary(final String language) {
         this();
         setLanguage(language);
@@ -47,6 +55,7 @@ public class BSFTagLibrary extends CoreTagLibrary {
      * @param name is the name of the tag (typically 'script')
      * @param attributes The attributes of the tag
      * @return Tag
+     * @throws JellyException if the script cannot be processed.
      */
     protected Tag createScriptTag(final String name, final Attributes attributes) throws JellyException {
         try {
@@ -58,10 +67,21 @@ public class BSFTagLibrary extends CoreTagLibrary {
         }
     }
 
+    /**
+     * Gets the bsf engine.
+     *
+     * @return the bsf engine.
+     * @throws BSFException if bsf fails.
+     */
     protected BSFEngine getBSFEngine() throws BSFException {
         return expressionFactory.getBSFEngine();
     }
 
+    /**
+     * Sets the language.
+     *
+     * @param language the language.
+     */
     public void setLanguage(final String language) {
         expressionFactory.setLanguage(language);
     }

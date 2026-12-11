@@ -27,9 +27,21 @@ import org.apache.commons.beanutils2.Converter;
  */
 public class ObjectNameConverter implements Converter {
 
+    /**
+     * Constructs a new {@code ObjectNameConverter} instance.
+     */
+    public ObjectNameConverter() {
+    }
+
+
     private static final ObjectNameConverter instance =
         new ObjectNameConverter();
 
+    /**
+     * Gets the shared command-line parser instance.
+     *
+     * @return the shared command-line parser instance.
+     */
     public static ObjectNameConverter getInstance() {
         return instance;
     }

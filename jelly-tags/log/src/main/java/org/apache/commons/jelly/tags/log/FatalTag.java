@@ -26,6 +26,9 @@ import org.apache.commons.logging.Log;
  */
 public class FatalTag extends LogTagSupport {
 
+    /**
+     * Constructs a new {@code FatalTag} instance.
+     */
     public FatalTag() {
     }
 

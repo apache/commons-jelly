@@ -29,6 +29,9 @@ public class IfTag extends TagSupport {
     /** The expression to evaluate. */
     private Expression test;
 
+    /**
+     * Constructs a new {@code IfTag} instance.
+     */
     public IfTag() {
     }
 

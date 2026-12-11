@@ -26,6 +26,13 @@ package org.apache.commons.jelly;
 public abstract class DynaTagSupport extends TagSupport implements DynaTag {
 
     /**
+     * Constructs a new {@code DynaTagSupport} instance.
+     */
+    public DynaTagSupport() {
+    }
+
+
+    /**
      * @return The type of the given attribute. By default just return
      * Object.class if this is not known.
      */

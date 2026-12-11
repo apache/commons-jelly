@@ -91,6 +91,7 @@ public class BundleTag extends TagSupport {
      * Gets the default I18N localization context.
      *
      * @param jc Page in which to look up the default I18N localization context
+     * @return the default I18N localization context.
      */
     public static LocalizationContext getLocalizationContext(final JellyContext jc) {
         LocalizationContext locCtxt = null;
@@ -210,6 +211,9 @@ public class BundleTag extends TagSupport {
 
     private LocalizationContext locCtxt;
 
+    /**
+     * Constructs a new {@code BundleTag} instance.
+     */
     public BundleTag() {
     }
 
@@ -239,10 +243,20 @@ public class BundleTag extends TagSupport {
         invokeBody(output);
     }
 
+    /**
+     * Gets the localization context.
+     *
+     * @return the localization context.
+     */
     public LocalizationContext getLocalizationContext() {
         return locCtxt;
     }
 
+    /**
+     * Gets the prefix as string.
+     *
+     * @return the prefix as string.
+     */
     public String getPrefixAsString() {
         return eprefix;
     }

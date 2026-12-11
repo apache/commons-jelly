@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class JoinTag extends UseThreadTag {
 
+    /**
+     * Constructs a new {@code JoinTag} instance.
+     */
+    public JoinTag() {
+    }
+
+
     /** How long to wait */
     private long timeout = -1;
 

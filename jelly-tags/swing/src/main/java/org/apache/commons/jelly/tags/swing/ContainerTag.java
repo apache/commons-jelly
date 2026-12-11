@@ -30,6 +30,10 @@ public interface ContainerTag {
     /**
      * Adds a child component to this container with optional constraints.
      * If the constraints are null they are ignored
+     *
+     * @param component the component.
+     * @param constraints the constraints.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     void addChild(Component component, Object constraints) throws JellyTagException;
 }

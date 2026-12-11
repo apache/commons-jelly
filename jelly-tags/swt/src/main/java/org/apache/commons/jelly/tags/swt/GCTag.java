@@ -27,6 +27,13 @@ import org.eclipse.swt.graphics.GC;
  */
 public class GCTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code GCTag} instance.
+     */
+    public GCTag() {
+    }
+
+
     /** Drawable name */
     private Drawable drawable;
 

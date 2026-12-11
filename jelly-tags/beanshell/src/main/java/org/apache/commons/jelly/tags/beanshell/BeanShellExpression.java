@@ -31,6 +31,11 @@ public class BeanShellExpression extends ExpressionSupport {
     /** The expression */
     private final String text;
 
+    /**
+     * Constructs a new {@code BeanShellExpression} instance.
+     *
+     * @param text the text to process.
+     */
     public BeanShellExpression(final String text) {
         this.text = text;
     }

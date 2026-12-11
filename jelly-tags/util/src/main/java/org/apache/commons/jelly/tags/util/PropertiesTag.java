@@ -38,6 +38,9 @@ public class PropertiesTag extends TagSupport {
     private String uri;
     private String var;
 
+    /**
+     * Constructs a new {@code PropertiesTag} instance.
+     */
     public PropertiesTag() {
     }
 
@@ -105,6 +108,8 @@ public class PropertiesTag extends TagSupport {
 
     /**
      * Sets the file name to be used to load the properties file.
+     *
+     * @param file the file name to be used to load the properties file.
      */
     public void setFile(final String file) {
         this.file = file;
@@ -113,6 +118,8 @@ public class PropertiesTag extends TagSupport {
     /**
      * Sets the URI of the properties file to use. This can be a full URL or a relative URI
      * or an absolute URI to the root context of this JellyContext.
+     *
+     * @param uri the URI of the properties file to use.
      */
     public void setUri(final String uri) {
         this.uri = uri;

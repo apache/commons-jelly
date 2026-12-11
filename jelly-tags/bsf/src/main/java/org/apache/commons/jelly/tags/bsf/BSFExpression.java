@@ -44,6 +44,14 @@ public class BSFExpression extends ExpressionSupport {
     /** The adapter to BSF's ObjectRegistry that uses the JellyContext */
     private final JellyContextRegistry registry;
 
+    /**
+     * Constructs a new {@code BSFExpression} instance.
+     *
+     * @param text the text to process.
+     * @param engine the engine.
+     * @param manager the manager.
+     * @param registry the registry.
+     */
     public BSFExpression(final String text, final BSFEngine engine, final BSFManager manager, final JellyContextRegistry registry) {
         this.text = text;
         this.engine = engine;

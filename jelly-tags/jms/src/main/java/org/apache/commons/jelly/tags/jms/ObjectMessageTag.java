@@ -29,6 +29,9 @@ public class ObjectMessageTag extends MessageTag {
 
     private Serializable object;
 
+    /**
+     * Constructs a new {@code ObjectMessageTag} instance.
+     */
     public ObjectMessageTag() {
     }
 
@@ -52,6 +55,8 @@ public class ObjectMessageTag extends MessageTag {
      * Sets the body of the message, a serializable java object.
      * If this value is not set or the value is null then the content
      * of the tag will be used instead.
+     *
+     * @param object the body of the message, a serializable java object.
      */
     public void setObject(final Serializable object) {
         this.object = object;

@@ -44,6 +44,12 @@ public class ScriptTag extends TagSupport implements LocationAware {
     private int columnNumber;
     private int lineNumber;
 
+    /**
+     * Constructs a new {@code ScriptTag} instance.
+     *
+     * @param engine the engine.
+     * @param manager the manager.
+     */
     public ScriptTag(final BSFEngine engine, final BSFManager manager) {
         this.engine = engine;
         this.manager = manager;
@@ -94,6 +100,8 @@ public class ScriptTag extends TagSupport implements LocationAware {
     }
 
     /**
+     * Gets the engine.
+     *
      * @return BSFEngine
      */
     public BSFEngine getEngine() {

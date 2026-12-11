@@ -34,6 +34,13 @@ import org.apache.commons.jelly.expression.ExpressionSupport;
 
 public class JexlExpressionFactory implements ExpressionFactory {
 
+    /**
+     * Constructs a new {@code JexlExpressionFactory} instance.
+     */
+    public JexlExpressionFactory() {
+    }
+
+
     private final class ExpressionSupportLocal extends ExpressionSupport {
 
         protected Expression jexlExpression = null;
@@ -105,6 +112,8 @@ public class JexlExpressionFactory implements ExpressionFactory {
     }
 
     /**
+     * Tests whether dotted Ant-style variable names are supported.
+     *
      * @return whether we should allow Ant-style expressions, using dots as
      * part of variable name
      */
@@ -116,6 +125,9 @@ public class JexlExpressionFactory implements ExpressionFactory {
     //-------------------------------------------------------------------------
 
     /**
+     * Tests whether the text is a valid Ant-style variable name.
+     *
+     * @param text the text to process.
      * @return true if the given string is a valid Ant variable name,
      * typically thats alphanumeric text with '.' etc.
      */
@@ -133,6 +145,8 @@ public class JexlExpressionFactory implements ExpressionFactory {
     /**
      * Sets whether we should allow Ant-style expressions, using dots as
      * part of variable name
+     *
+     * @param supportAntVariables whether we should allow Ant-style expressions, using dots as part of variable name.
      */
     public void setSupportAntVariables(final boolean supportAntVariables) {
         this.supportAntVariables = supportAntVariables;

@@ -75,7 +75,16 @@ public abstract class TagLibrary {
 		this.allowUnknownTags = allowUnknownTags;
 	}
 
-	/** Allows taglibs to use their own expression evaluation mechanism */
+	/**
+     * Allows taglibs to use their own expression evaluation mechanism
+     *
+     * @param factory the factory to use.
+     * @param tagScript the tag script being processed.
+     * @param attributeName the attribute name.
+     * @param attributeValue the attribute value.
+     * @return the new expression.
+     * @throws JellyException if the script cannot be processed.
+     */
     public Expression createExpression(
         final ExpressionFactory factory,
         final TagScript tagScript,
@@ -95,7 +104,14 @@ public abstract class TagLibrary {
         return new ConstantExpression(attributeValue);
     }
 
-    /** Creates a new Tag for the given tag name and attributes */
+    /**
+     * Creates a new Tag for the given tag name and attributes
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
+     * @return the new tag.
+     * @throws JellyException if the script cannot be processed.
+     */
     public Tag createTag(final String name, final Attributes attributes)
         throws JellyException {
 
@@ -115,7 +131,14 @@ public abstract class TagLibrary {
     	return null;
     }
 
-    /** Creates a new script to execute the given tag name and attributes */
+    /**
+     * Creates a new script to execute the given tag name and attributes
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
+     * @return the new tag script.
+     * @throws JellyException if the script cannot be processed.
+     */
     public TagScript createTagScript(final String name, final Attributes attributes)
         throws JellyException {
 
@@ -133,24 +156,38 @@ public abstract class TagLibrary {
     // Implementation methods
     //-------------------------------------------------------------------------
 
-    /** Allows derived tag libraries to use their own factory */
+    /**
+     * Allows derived tag libraries to use their own factory
+     *
+     * @return the expression factory.
+     */
     public ExpressionFactory getExpressionFactory() {
         return null;
     }
 
+    /**
+     * Gets the tag classes.
+     *
+     * @return the tag classes.
+     */
     protected Map getTagClasses() {
         return tags;
     }
 
     /**
-	 * @return The allowUnknownTags
-	 */
+     * Tests whether unrecognized tags are allowed.
+     *
+     * @return The allowUnknownTags
+     */
 	public boolean isAllowUnknownTags() {
 		return allowUnknownTags;
 	}
 
     /**
      * Registers a tag implementation Class for a given tag name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param type the value type.
      */
     protected void registerTag(final String name, final Class type) {
         tags.put(name, type);
@@ -158,14 +195,19 @@ public abstract class TagLibrary {
 
 	/**
      * Registers a tag factory for a given tag name
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param tagFactory the tag factory.
      */
     protected void registerTagFactory(final String name, final TagFactory tagFactory) {
         tags.put(name, tagFactory);
     }
 
 	/**
-	 * @param allowUnknownTags The allowUnknownTags to set
-	 */
+     * Sets the allow unknown tags.
+     *
+     * @param allowUnknownTags The allowUnknownTags to set
+     */
 	public void setAllowUnknownTags(final boolean allowUnknownTags) {
 		this.allowUnknownTags = allowUnknownTags;
 	}

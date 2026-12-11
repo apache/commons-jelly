@@ -27,6 +27,13 @@ import org.mortbay.http.HttpResponse;
  */
 public class ResponseCodeTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ResponseCodeTag} instance.
+     */
+    public ResponseCodeTag() {
+    }
+
+
     /** Parameter value */
     private int _value;
 

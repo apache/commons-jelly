@@ -38,11 +38,16 @@ public class SuiteTag extends TagSupport {
     /** The name of the test suite to create */
     private String name;
 
+    /**
+     * Constructs a new {@code SuiteTag} instance.
+     */
     public SuiteTag() {
     }
 
     /**
      * Adds a new Test to this suite
+     *
+     * @param test the test.
      */
     public void addTest(final Test test) {
         getSuite().addTest(test);
@@ -50,6 +55,8 @@ public class SuiteTag extends TagSupport {
 
     /**
      * Factory method to create a new TestSuite
+     *
+     * @return the new test suite.
      */
     protected TestSuite createSuite() {
         if ( name == null ) {
@@ -80,6 +87,8 @@ public class SuiteTag extends TagSupport {
     }
 
     /**
+     * Gets the name of this test suite.
+     *
      * @return The name of this test suite
      */
     public String getName() {
@@ -88,12 +97,19 @@ public class SuiteTag extends TagSupport {
 
     // Properties
     //-------------------------------------------------------------------------
+    /**
+     * Gets the suite.
+     *
+     * @return the suite.
+     */
     public TestSuite getSuite() {
         return suite;
     }
 
     /**
      * Sets the name of this test suite
+     *
+     * @param name the name of this test suite.
      */
     public void setName(final String name) {
         this.name = name;
@@ -104,6 +120,8 @@ public class SuiteTag extends TagSupport {
 
     /**
      * Sets the name of the test suite whichi is exported
+     *
+     * @param var the name of the test suite whichi is exported.
      */
     public void setVar(final String var) {
         this.var = var;

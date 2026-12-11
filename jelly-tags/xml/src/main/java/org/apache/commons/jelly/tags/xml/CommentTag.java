@@ -29,6 +29,9 @@ public class CommentTag extends XPathTagSupport {
 
     private String text;
 
+    /**
+     * Constructs a new {@code CommentTag} instance.
+     */
     public CommentTag() {
     }
 

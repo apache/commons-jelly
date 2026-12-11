@@ -35,15 +35,19 @@ public class ViewerTag extends WidgetTag {
     private int style = SWT.NULL;
 
     /**
-     * @param tagClass
+     * Constructs a new {@code ViewerTag} instance.
+     *
+     * @param tagClass the tag implementation class.
      */
     public ViewerTag(final Class tagClass) {
         super(tagClass);
     }
 
     /**
-     * @param tagClass
-     * @param style
+     * Constructs a new {@code ViewerTag} instance.
+     *
+     * @param tagClass the tag implementation class.
+     * @param style the style.
      */
     public ViewerTag(final Class tagClass, final int style) {
         super(tagClass);
@@ -51,6 +55,8 @@ public class ViewerTag extends WidgetTag {
     }
 
     /**
+     * Gets the visible viewer, if there is one.
+     *
      * @return The visible viewer, if there is one.
      */
     public Viewer getViewer() {

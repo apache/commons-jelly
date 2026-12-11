@@ -40,6 +40,9 @@ public class ElementTag extends TagSupport {
     /** Flag set if attributes are output. */
     private boolean outputAttributes;
 
+    /**
+     * Constructs a new {@code ElementTag} instance.
+     */
     public ElementTag() {
     }
 
@@ -131,6 +134,8 @@ public class ElementTag extends TagSupport {
     }
 
     /**
+     * Gets the qualified name of the element.
+     *
      * @return The qualified name of the element
      */
     public String getName() {
@@ -141,6 +146,8 @@ public class ElementTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the namespace URI of the element.
+     *
      * @return The namespace URI of the element
      */
     public String getURI() {
@@ -189,6 +196,8 @@ public class ElementTag extends TagSupport {
 
     /**
      * Sets the qualified name of the element
+     *
+     * @param name the qualified name of the element.
      */
     public void setName(final String name) {
         this.name = name;
@@ -196,6 +205,8 @@ public class ElementTag extends TagSupport {
 
     /**
      * Sets the namespace URI of the element
+     *
+     * @param namespace the namespace URI of the element.
      */
     public void setURI(final String namespace) {
         this.namespace = namespace;

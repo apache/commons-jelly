@@ -26,11 +26,17 @@ import org.apache.commons.jelly.MissingAttributeException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
 
+/**
+ * Splits its body text into tokens and exports the resulting list.
+ */
 public class TokenizeTag extends TagSupport
 {
     private String var;
     private String delim;
 
+    /**
+     * Constructs a new {@code TokenizeTag} instance.
+     */
     public TokenizeTag()
     {
     }
@@ -64,13 +70,21 @@ public class TokenizeTag extends TagSupport
                                   tokens );
     }
 
-    /** The delimiter that separates the tokens */
+    /**
+     * The delimiter that separates the tokens
+     *
+     * @param delim the delim.
+     */
     public void setDelim(final String delim)
     {
         this.delim = delim;
     }
 
-    /** The variable name to hold the list of tokens */
+    /**
+     * The variable name to hold the list of tokens
+     *
+     * @param var the variable name used to store the result.
+     */
     public void setVar(final String var)
     {
         this.var = var;

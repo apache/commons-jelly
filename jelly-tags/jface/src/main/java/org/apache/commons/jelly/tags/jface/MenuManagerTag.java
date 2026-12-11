@@ -32,6 +32,13 @@ import org.eclipse.jface.window.Window;
  */
 public class MenuManagerTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code MenuManagerTag} instance.
+     */
+    public MenuManagerTag() {
+    }
+
+
     private String text;
     private MenuManager mm;
 
@@ -61,6 +68,8 @@ public class MenuManagerTag extends UseBeanTag {
     }
 
     /**
+     * Gets the menu manager.
+     *
      * @return MenuManager
      */
     public MenuManager getMenuManager() {
@@ -68,6 +77,8 @@ public class MenuManagerTag extends UseBeanTag {
     }
 
     /**
+     * Gets the parent window which this widget will be added to.
+     *
      * @return The parent window which this widget will be added to.
      */
     public Window getParentWindow() {

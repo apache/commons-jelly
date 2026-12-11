@@ -38,6 +38,9 @@ public class BeanTagLibrary extends TagLibrary {
     /** Synchronized map of tag names to invoke methods */
     private final Map invokeMethods = new Hashtable();
 
+    /**
+     * Constructs a new {@code BeanTagLibrary} instance.
+     */
     public BeanTagLibrary() {
         registerTagFactory(
             "beandef",
@@ -45,6 +48,14 @@ public class BeanTagLibrary extends TagLibrary {
         );
     }
 
+    /**
+     * Creates a tag for a registered JavaBean.
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
+     * @return the new tag.
+     * @throws JellyException if the script cannot be processed.
+     */
     protected Tag createBeanTag(final String name, final Attributes attributes) throws JellyException {
         // is the name bound to a specific class
         final Class beanType = getBeanType(name, attributes);
@@ -59,6 +70,11 @@ public class BeanTagLibrary extends TagLibrary {
 
     /**
      * Factory method to create a TagFactory for a given tag attribute and attributes
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param attributes the tag attributes.
+     * @return the new tag factory.
+     * @throws JellyException if the script cannot be processed.
      */
     protected TagFactory createTagFactory(final String name, final Attributes attributes) throws JellyException {
 
@@ -82,6 +98,13 @@ public class BeanTagLibrary extends TagLibrary {
         return new TagScript( createTagFactory(name, attributes) );
     }
 
+    /**
+     * Gets the bean type.
+     *
+     * @param name the name to use.
+     * @param attributes the tag attributes.
+     * @return the bean type.
+     */
     protected Class getBeanType(final String name, final Attributes attributes) {
         return (Class) beanTypes.get(name);
     }
@@ -91,6 +114,9 @@ public class BeanTagLibrary extends TagLibrary {
 
     /**
      * Allows tags to register new bean types
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param type the value type.
      */
     public void registerBean(final String name, final Class type) {
         beanTypes.put(name, type);
@@ -98,6 +124,10 @@ public class BeanTagLibrary extends TagLibrary {
 
     /**
      * Allows tags to register new bean types with an associated method
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param type the value type.
+     * @param method the method to invoke.
      */
     public void registerBean(final String name, final Class type, final Method method) {
         registerBean(name, type);
@@ -111,6 +141,10 @@ public class BeanTagLibrary extends TagLibrary {
 
     /**
      * Allows tags to register new bean types with an associated method
+     *
+     * @param name the name used to identify the tag or resource.
+     * @param type the value type.
+     * @param methodName the method name.
      */
     public void registerBean(final String name, final Class type, final String methodName) {
         final Method method = MethodUtils.getAccessibleMethod(

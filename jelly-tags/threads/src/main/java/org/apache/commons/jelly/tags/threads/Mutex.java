@@ -125,9 +125,21 @@ package org.apache.commons.jelly.tags.threads;
 
 public class Mutex {
 
+    /**
+     * Constructs a new {@code Mutex} instance.
+     */
+    public Mutex() {
+    }
+
+
     /** The lock status **/
     protected boolean inuse_ = false;
 
+    /**
+     * Acquires the mutex, waiting until it becomes available.
+     *
+     * @throws InterruptedException if the current thread is interrupted while waiting.
+     */
     public void acquire() throws InterruptedException {
         if (Thread.interrupted()) {
             throw new InterruptedException();
@@ -145,6 +157,13 @@ public class Mutex {
         }
     }
 
+    /**
+     * Attempts to acquire the mutex within the given timeout.
+     *
+     * @param msecs the maximum time to wait, in milliseconds.
+     * @return {@code true} if the mutex was acquired; {@code false} if the timeout expired.
+     * @throws InterruptedException if the current thread is interrupted while waiting.
+     */
     public boolean attempt(final long msecs) throws InterruptedException {
         if (Thread.interrupted()) {
             throw new InterruptedException();
@@ -178,6 +197,9 @@ public class Mutex {
         }
     }
 
+    /**
+     * Releases the mutex and wakes a waiting thread.
+     */
     public synchronized void release() {
         inuse_ = false;
         notify();

@@ -26,6 +26,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class JaxMeTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code JaxMeTagLibrary} instance.
+     */
     public JaxMeTagLibrary() {
         registerTag( "generator", GeneratorTag.class );
         registerTag( "marshall", MarshallTag.class );

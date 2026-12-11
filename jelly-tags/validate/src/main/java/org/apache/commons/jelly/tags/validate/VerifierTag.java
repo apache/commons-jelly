@@ -40,6 +40,13 @@ import org.xml.sax.SAXException;
  */
 public class VerifierTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code VerifierTag} instance.
+     */
+    public VerifierTag() {
+    }
+
+
     /** The variable name to export the Verifier as */
     private String var;
 
@@ -109,6 +116,12 @@ public class VerifierTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
+    /**
+     * Gets the factory.
+     *
+     * @return the factory.
+     * @throws JellyTagException if the requested verifier factory cannot be obtained.
+     */
     public VerifierFactory getFactory() throws JellyTagException {
         if ( factory == null ) {
             try {
@@ -128,6 +141,8 @@ public class VerifierTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param factory the factory used to create new schema verifier objects.
      */
     public void setFactory(final VerifierFactory factory) {
         this.factory = factory;
@@ -139,6 +154,8 @@ public class VerifierTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param aFile the {@link File} of the schema to parse.
      */
     public void setFile(final File aFile) {
         file = aFile;
@@ -149,6 +166,8 @@ public class VerifierTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param systemId the system ID used when parsing the schema.
      */
     public void setSystemId(final String systemId) {
         this.systemId = systemId;
@@ -160,6 +179,8 @@ public class VerifierTag extends TagSupport {
      * <p>
      * jelly:optional
      * </p>
+     *
+     * @param uri the URI of the schema file to parse.
      */
     public void setUri(final String uri) {
         this.uri = uri;
@@ -170,6 +191,8 @@ public class VerifierTag extends TagSupport {
      * <p>
      * jelly:required
      * </p>
+     *
+     * @param var the name of the variable that will be set to the new Verifier.
      */
     public void setVar(final String var) {
         this.var = var;

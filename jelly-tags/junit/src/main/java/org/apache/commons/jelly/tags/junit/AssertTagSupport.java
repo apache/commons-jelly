@@ -27,10 +27,17 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     /** The default message to display if none is given */
     private static String DEFAULT_MESSAGE = "assertion failed";
 
+    /**
+     * Constructs a new {@code AssertTagSupport} instance.
+     */
     public AssertTagSupport() {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final boolean expected, final boolean actual)
@@ -40,6 +47,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final byte expected, final byte actual)
@@ -49,6 +60,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final char expected, final char actual)
@@ -58,6 +73,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final double expected, final double actual)
@@ -67,6 +86,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final float expected, final float actual)
@@ -76,6 +99,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final int expected, final int actual)
@@ -85,6 +112,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final long expected, final long actual)
@@ -94,6 +125,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final Object expected, final Object actual)
@@ -103,6 +138,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(Object, Object)
      */
     protected void assertEquals(final short expected, final short actual)
@@ -112,6 +151,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final boolean expected, final boolean actual)
@@ -121,6 +165,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final byte expected, final byte actual)
@@ -130,6 +179,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final char expected, final char actual)
@@ -139,6 +193,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final double expected, final double actual)
@@ -148,6 +207,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final float expected, final float actual)
@@ -157,6 +221,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final int expected, final int actual)
@@ -166,6 +235,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final long expected, final long actual)
@@ -195,6 +269,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values are equal.
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertEquals(String, Object, Object)
      */
     protected void assertEquals(final String message, final short expected, final short actual)
@@ -227,6 +306,9 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual value is not null.
+     *
+     * @param actual the actual value.
      * @see #assertNotNull(String, Object)
      */
     protected void assertNotNull(final Object actual)
@@ -246,6 +328,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values refer to different objects.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertNotSame(String, Object, Object)
      */
     protected void assertNotSame(final Object expected, final Object actual)
@@ -269,6 +355,9 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual value is null.
+     *
+     * @param actual the actual value.
      * @see #assertNull(String, Object)
      */
     protected void assertNull(final Object actual)
@@ -288,6 +377,10 @@ public abstract class AssertTagSupport extends XPathTagSupport {
     }
 
     /**
+     * Asserts that the actual and expected values refer to the same object.
+     *
+     * @param expected the expected value.
+     * @param actual the actual value.
      * @see #assertSame(String, Object, Object)
      */
     protected void assertSame(final Object expected, final Object actual)
@@ -343,6 +436,8 @@ public abstract class AssertTagSupport extends XPathTagSupport {
 
     /**
      * Produces a failure assertion with the given message
+     *
+     * @param message the diagnostic message.
      * @throws JellyAssertionFailedError to signify failure
      */
     protected void fail(final String message) throws JellyAssertionFailedError {
@@ -351,6 +446,9 @@ public abstract class AssertTagSupport extends XPathTagSupport {
 
     /**
      * Produces a failure assertion with the given message and added detail.
+     *
+     * @param message the diagnostic message.
+     * @param detail the detail.
      * @throws JellyAssertionFailedError to signify failure
      */
     protected void fail(final String message, final String detail) throws JellyAssertionFailedError {
@@ -364,6 +462,11 @@ public abstract class AssertTagSupport extends XPathTagSupport {
 
     /**
      * Produces a failure if the actual value was not equal to the expected value
+     *
+     * @param message the diagnostic message.
+     * @param expected the expected value.
+     * @param actual the actual value.
+     * @param expressions the expressions to combine.
      * @throws JellyAssertionFailedError if expected != actual.
      */
     protected void failNotEquals(final String message, final Object expected, final Object actual, final String expressions) throws JellyAssertionFailedError {

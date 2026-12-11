@@ -20,6 +20,9 @@ package org.apache.commons.jelly.tags.bsf;
   */
 public class JythonTagLibrary extends BSFTagLibrary {
 
+    /**
+     * Constructs a new {@code JythonTagLibrary} instance.
+     */
     public JythonTagLibrary() {
         setLanguage( "jython" );
     }

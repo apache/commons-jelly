@@ -27,6 +27,9 @@ public class HTMLTagLibrary extends TagLibrary {
     /** The Log to which logging calls will be made. */
     private final Log log = LogFactory.getLog(HTMLTagLibrary.class);
 
+    /**
+     * Constructs a new {@code HTMLTagLibrary} instance.
+     */
     public HTMLTagLibrary() {
         registerTag("parse", ParseTag.class);
     }

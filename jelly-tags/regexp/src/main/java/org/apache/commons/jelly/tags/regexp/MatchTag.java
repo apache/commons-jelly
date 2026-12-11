@@ -20,6 +20,13 @@ package org.apache.commons.jelly.tags.regexp;
  * This tag checks whether a regexp matches a string.
  */
 public class MatchTag extends RegexpTag {
+
+    /**
+     * Constructs a new {@code MatchTag} instance.
+     */
+    public MatchTag() {
+    }
+
     @Override
     protected boolean getResult() {
         return getPatternMatcher().matches(getText(), getPattern());

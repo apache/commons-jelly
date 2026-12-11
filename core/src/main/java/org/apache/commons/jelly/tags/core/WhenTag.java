@@ -28,6 +28,9 @@ public class WhenTag extends TagSupport {
     /** The expression to evaluate. */
     private Expression test;
 
+    /**
+     * Constructs a new {@code WhenTag} instance.
+     */
     public WhenTag() {
     }
 
@@ -48,7 +51,11 @@ public class WhenTag extends TagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** Sets the expression to evaluate. */
+    /**
+     * Sets the expression to evaluate.
+     *
+     * @param test the expression to evaluate.
+     */
     public void setTest(final Expression test) {
         this.test = test;
     }

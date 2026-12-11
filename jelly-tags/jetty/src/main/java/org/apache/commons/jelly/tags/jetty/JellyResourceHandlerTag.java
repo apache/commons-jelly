@@ -62,6 +62,11 @@ public class JellyResourceHandlerTag extends TagSupport {
     // Property accessors/mutators
     //--------------------------------------------------------------------------
 
+    /**
+     * Gets the jelly resource http handler.
+     *
+     * @return the jelly resource http handler.
+     */
     protected JellyResourceHttpHandler getJellyResourceHttpHandler() {
         return _jellyResourceHttpHandler;
     }

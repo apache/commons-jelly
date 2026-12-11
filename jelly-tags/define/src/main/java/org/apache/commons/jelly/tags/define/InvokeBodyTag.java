@@ -35,6 +35,9 @@ public class InvokeBodyTag extends TagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(InvokeBodyTag.class);
 
+    /**
+     * Constructs a new {@code InvokeBodyTag} instance.
+     */
     public InvokeBodyTag() {
     }
 

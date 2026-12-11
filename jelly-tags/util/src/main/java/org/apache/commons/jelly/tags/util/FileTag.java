@@ -29,6 +29,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class FileTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code FileTag} instance.
+     */
+    public FileTag() {
+    }
+
+
     /** The file to place into the context */
     private String name;
 

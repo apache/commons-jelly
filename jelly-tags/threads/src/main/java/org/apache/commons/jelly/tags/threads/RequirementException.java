@@ -22,6 +22,11 @@ package org.apache.commons.jelly.tags.threads;
  */
 
 public class RequirementException extends RuntimeException {
+    /**
+     * Constructs a new {@code RequirementException} instance.
+     *
+     * @param message the diagnostic message.
+     */
     public RequirementException(final String message) {
         super(message);
     }

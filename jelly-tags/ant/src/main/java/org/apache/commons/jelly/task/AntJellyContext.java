@@ -37,6 +37,12 @@ public class AntJellyContext extends JellyContext {
     /** The Log to which logging calls will be made. */
     private final Log log = LogFactory.getLog(AntJellyContext.class);
 
+    /**
+     * Constructs a new {@code AntJellyContext} instance.
+     *
+     * @param project the project.
+     * @param parentJellyContext the parent jelly context.
+     */
     public AntJellyContext(final Project project, final JellyContext parentJellyContext) {
         super( parentJellyContext );
         this.project = project;

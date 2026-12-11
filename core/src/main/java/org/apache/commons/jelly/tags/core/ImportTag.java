@@ -85,6 +85,8 @@ public class ImportTag extends TagSupport {
     }
 
     /**
+     * Tests whether variables are inherited from the parent context.
+     *
      * @return whether property inheritance is enabled
      */
     public boolean isInherit() {
@@ -101,6 +103,8 @@ public class ImportTag extends TagSupport {
 
     /**
      * Sets whether property inheritance is enabled or disabled
+     *
+     * @param inherit whether property inheritance is enabled or disabled.
      */
     public void setInherit(final boolean inherit) {
         this.inherit = inherit;
@@ -108,6 +112,8 @@ public class ImportTag extends TagSupport {
 
     /**
      * Sets the URI (relative URI or absolute URL) for the script to evaluate.
+     *
+     * @param uri the URI (relative URI or absolute URL) for the script to evaluate.
      */
     public void setUri(final String uri) {
         this.uri = uri;

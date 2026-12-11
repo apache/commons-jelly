@@ -26,6 +26,13 @@ import java.awt.LayoutManager;
  *
  */
 public class CardLayoutTag extends LayoutTagSupport {
+
+    /**
+     * Constructs a new {@code CardLayoutTag} instance.
+     */
+    public CardLayoutTag() {
+    }
+
     private int hgap;
     private boolean hgapSet = false;
     private int vgap;
@@ -47,6 +54,8 @@ public class CardLayoutTag extends LayoutTagSupport {
     }
 
     /**
+     * Gets the hgap.
+     *
      * @return The hgap.
      */
     public int getHgap() {
@@ -54,6 +63,8 @@ public class CardLayoutTag extends LayoutTagSupport {
     }
 
     /**
+     * Gets the vgap.
+     *
      * @return The vgap.
      */
     public int getVgap() {
@@ -61,6 +72,8 @@ public class CardLayoutTag extends LayoutTagSupport {
     }
 
     /**
+     * Sets the hgap.
+     *
      * @param hgap The hgap to set.
      */
     public void setHgap(final int hgap) {
@@ -69,6 +82,8 @@ public class CardLayoutTag extends LayoutTagSupport {
     }
 
     /**
+     * Sets the vgap.
+     *
      * @param vgap The vgap to set.
      */
     public void setVgap(final int vgap) {

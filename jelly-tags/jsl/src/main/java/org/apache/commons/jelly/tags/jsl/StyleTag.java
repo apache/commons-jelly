@@ -41,6 +41,9 @@ public class StyleTag extends XPathTagSupport {
     /** The XPath expression to evaluate. */
     private XPath select;
 
+    /**
+     * Constructs a new {@code StyleTag} instance.
+     */
     public StyleTag() {
     }
 
@@ -74,7 +77,11 @@ public class StyleTag extends XPathTagSupport {
     // Properties
     //-------------------------------------------------------------------------
 
-    /** @return The source on which the stylesheet should run
+    /**
+     * Gets the source on which the stylesheet should run.
+     *
+     * @return The source on which the stylesheet should run
+     * @throws JaxenException if the XPath expression cannot be evaluated.
      */
     protected Object getSource() throws JaxenException {
         final Object source = getXPathContext();
@@ -84,11 +91,20 @@ public class StyleTag extends XPathTagSupport {
         return source;
     }
 
+    /**
+     * Gets the stylesheet.
+     *
+     * @return the stylesheet.
+     */
     public Stylesheet getStylesheet() {
         return stylesheet;
     }
 
-    /** Sets the XPath expression to evaluate. */
+    /**
+     * Sets the XPath expression to evaluate.
+     *
+     * @param select the XPath expression to evaluate.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }
@@ -98,6 +114,8 @@ public class StyleTag extends XPathTagSupport {
 
     /**
      * Sets the stylesheet to use to style this tags body
+     *
+     * @param stylesheet the stylesheet to use to style this tags body.
      */
     public void setStylesheet(final Stylesheet stylesheet) {
         this.stylesheet = stylesheet;

@@ -39,7 +39,11 @@ public class ScriptBlock implements Script {
     public ScriptBlock() {
     }
 
-    /** Add a new script to the end of this block */
+    /**
+     * Add a new script to the end of this block
+     *
+     * @param script the script to execute.
+     */
     public void addScript(final Script script) {
         list.add(script);
     }
@@ -64,12 +68,18 @@ public class ScriptBlock implements Script {
     /**
      * Gets the child scripts that make up this block. This list is live
      * so that it can be modified if required
+     *
+     * @return the child scripts that make up this block. This list is live so that it can be modified if required.
      */
     public List getScriptList() {
         return list;
     }
 
-    /** Removes a script from this block */
+    /**
+     * Removes a script from this block
+     *
+     * @param script the script to execute.
+     */
     public void removeScript(final Script script) {
         list.remove(script);
     }

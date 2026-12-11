@@ -25,6 +25,13 @@ import org.apache.commons.jelly.XMLOutput;
   */
 public class MapEntryTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code MapEntryTag} instance.
+     */
+    public MapEntryTag() {
+    }
+
+
     /** Stores the name of the map entry */
     private String name;
 
@@ -49,15 +56,21 @@ public class MapEntryTag extends TagSupport {
         }
     }
 
-    /** Sets the name of the entry in the map message
-      */
+    /**
+     * Sets the name of the entry in the map message
+     *
+     * @param name the name of the entry in the map message.
+     */
     public void setName(final String name) {
         this.name = name;
     }
 
-    /** Sets the value of the entry in the map message.
-      * If no value is set then the body of the tag is used
-      */
+    /**
+     * Sets the value of the entry in the map message.
+     * If no value is set then the body of the tag is used
+     *
+     * @param value the value of the entry in the map message.
+     */
     public void setValue(final Object value) {
         this.value = value;
     }

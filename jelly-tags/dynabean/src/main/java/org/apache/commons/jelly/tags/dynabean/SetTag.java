@@ -49,6 +49,9 @@ public class SetTag extends TagSupport {
     /** The name of the property to set on the target object. */
     private String property;
 
+    /**
+     * Constructs a new {@code SetTag} instance.
+     */
     public SetTag() {
     }
 
@@ -103,11 +106,22 @@ public class SetTag extends TagSupport {
         }
     }
 
-    /** Sets the name of the property to set on the target object. */
+    /**
+     * Sets the name of the property to set on the target object.
+     *
+     * @param property the name of the property to set on the target object.
+     */
     public void setProperty(final String property) {
         this.property = property;
     }
 
+    /**
+     * Sets a bean property on the target object.
+     *
+     * @param target the target object.
+     * @param property the bean property name.
+     * @param value the value to use.
+     */
     protected void setPropertyValue( final Object target, final String property, final Object value ) {
         try {
             if ( target instanceof Map ) {
@@ -129,22 +143,35 @@ public class SetTag extends TagSupport {
      * then other scopes will be available such as 'request', 'session' or 'application'.
      *
      * Other applications may implement their own custom scopes.
+     *
+     * @param scope the variable scope for this variable.
      */
     public void setScope(final String scope) {
         this.scope = scope;
     }
 
-    /** Sets the target object on which to set a property. */
+    /**
+     * Sets the target object on which to set a property.
+     *
+     * @param target the target object on which to set a property.
+     */
     public void setTarget(final Object target) {
         this.target = target;
     }
 
-    /** Sets the expression to evaluate. */
+    /**
+     * Sets the expression to evaluate.
+     *
+     * @param value the expression to evaluate.
+     */
     public void setValue(final Expression value) {
         this.value = value;
     }
 
-    /** Sets the variable name to define for this expression
+    /**
+     * Sets the variable name to define for this expression
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

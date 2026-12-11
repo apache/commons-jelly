@@ -30,7 +30,9 @@ import org.eclipse.swt.widgets.Widget;
 public class JFaceLayoutTag extends LayoutTag {
 
     /**
-     * @param layoutClass
+     * Constructs a new {@code JFaceLayoutTag} instance.
+     *
+     * @param layoutClass the layout class.
      */
     public JFaceLayoutTag(final Class layoutClass) {
         super(layoutClass);
@@ -38,6 +40,8 @@ public class JFaceLayoutTag extends LayoutTag {
     }
 
     /**
+     * Gets the parent window.
+     *
      * @return The parent window
      */
     public Window getParentWindow() {

@@ -33,6 +33,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class MarshallTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code MarshallTag} instance.
+     */
+    public MarshallTag() {
+    }
+
+
     private String packages;
     private Object object;
 
@@ -55,16 +62,28 @@ public class MarshallTag extends TagSupport {
         }
     }
 
+    /**
+     * Gets the object.
+     *
+     * @return the object.
+     */
     public Object getObject() {
         return object;
     }
 
+    /**
+     * Gets the packages.
+     *
+     * @return the packages.
+     */
     public String getPackages() {
         return packages;
     }
 
     /**
      * Defines the object to be unmarshalled into XML by specifying a jelly variable name.
+     *
+     * @param object the object.
      */
     public void setObject(final Object object) {
         this.object = object;
@@ -72,6 +91,8 @@ public class MarshallTag extends TagSupport {
 
     /**
      * Defines the generated objects which will be marshalled by specifying the package name.
+     *
+     * @param packages the packages.
      */
     public void setPackages(final String packages) {
         this.packages = packages;

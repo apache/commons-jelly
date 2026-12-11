@@ -38,6 +38,9 @@ public class ServerTag extends TagSupport {
 
     private MBeanServer server;
 
+    /**
+     * Constructs a new {@code ServerTag} instance.
+     */
     public ServerTag() {
     }
 
@@ -61,6 +64,8 @@ public class ServerTag extends TagSupport {
     }
 
     /**
+     * Gets the server.
+     *
      * @return MBeanServer
      */
     public MBeanServer getServer() {

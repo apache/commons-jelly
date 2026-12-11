@@ -45,13 +45,27 @@ public class WidgetTag extends UseBeanTag {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(WidgetTag.class);
 
+    /**
+     * The parent widget.
+     */
     protected Widget parent;
     private int style = SWT.NULL;
 
+    /**
+     * Constructs a new {@code WidgetTag} instance.
+     *
+     * @param widgetClass the widget class.
+     */
     public WidgetTag(final Class widgetClass) {
         super(widgetClass);
     }
 
+    /**
+     * Constructs a new {@code WidgetTag} instance.
+     *
+     * @param widgetClass the widget class.
+     * @param style the style.
+     */
     public WidgetTag(final Class widgetClass, final int style) {
         super(widgetClass);
         this.style = style;
@@ -63,6 +77,7 @@ public class WidgetTag extends UseBeanTag {
      *
      * @param parent is the parent widget which is never null
      * @param widget is the new child widget to be attached to the parent
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void attachWidgets(final Object parent, final Widget widget) throws JellyTagException {
         // set the content that will be scrolled if the parent is a ScrolledComposite
@@ -92,6 +107,7 @@ public class WidgetTag extends UseBeanTag {
      * @param parent is the parent widget
      * @param style The SWT style code
      * @return The new Widget
+     * @throws JellyTagException if the requested object cannot be obtained.
      */
     protected Object createWidget(final Class theClass, final Widget parent, final int style)
         throws JellyTagException {
@@ -152,8 +168,10 @@ public class WidgetTag extends UseBeanTag {
 
     /**
      * Gets a color for the control
-     * @param control
-     * @param colorValue
+     *
+     * @param control the control.
+     * @param colorValue the color value.
+     * @return a color for the control.
      */
     protected Color getColor(final Control control, final Object colorValue) {
         Color color = null;
@@ -170,6 +188,8 @@ public class WidgetTag extends UseBeanTag {
     }
 
     /**
+     * Gets the parent widget which this widget will be added to.
+     *
      * @return The parent widget which this widget will be added to.
      */
     public Widget getParentWidget() {
@@ -186,7 +206,10 @@ public class WidgetTag extends UseBeanTag {
 
     /**
      * Creates the SWT style code for the current attributes
+     *
+     * @param attributes the tag attributes.
      * @return The SWT style code
+     * @throws JellyTagException if the requested int cannot be obtained.
      */
     protected int getStyle(final Map attributes) throws JellyTagException {
         final String text = (String) attributes.remove("style");
@@ -197,6 +220,8 @@ public class WidgetTag extends UseBeanTag {
     }
 
     /**
+     * Gets the visible widget, if there is one.
+     *
      * @return The visible widget, if there is one.
      */
     public Widget getWidget() {
@@ -260,8 +285,9 @@ public class WidgetTag extends UseBeanTag {
 
     /**
      * set the size of the control
-     * @param control
-     * @param size
+     *
+     * @param control the control.
+     * @param size the size.
      */
     protected void setSize(final Control control, final Object size) {
         Point point = null;

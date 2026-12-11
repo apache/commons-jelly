@@ -37,7 +37,9 @@ public class ApplicationWindowTag extends UseBeanTag {
     private final int style = SWT.NULL;
 
     /**
-     * @param tagClass
+     * Constructs a new {@code ApplicationWindowTag} instance.
+     *
+     * @param tagClass the tag implementation class.
      */
     public ApplicationWindowTag(final Class tagClass) {
         super(tagClass);
@@ -79,6 +81,8 @@ public class ApplicationWindowTag extends UseBeanTag {
     }
 
     /**
+     * Gets the visible window, if there is one.
+     *
      * @return The visible window, if there is one.
      */
     public Window getWindow() {

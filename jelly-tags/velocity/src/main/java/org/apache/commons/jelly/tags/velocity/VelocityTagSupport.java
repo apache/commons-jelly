@@ -32,6 +32,13 @@ import org.apache.velocity.runtime.RuntimeConstants;
 public abstract class VelocityTagSupport extends TagSupport
 {
 
+    /**
+     * Constructs a new {@code VelocityTagSupport} instance.
+     */
+    public VelocityTagSupport() {
+    }
+
+
     /** The VelocityEngine variable name in the JellyContext.  */
     public static final String VELOCITY_ENGINE_VAR_NAME =
             "org.apache.maven.jelly.tags.velocity.VelocityEngine";
@@ -40,8 +47,10 @@ public abstract class VelocityTagSupport extends TagSupport
      * Gets or creates a VelocityEngine if one doesn't already exist for
      * the specified base directory.
      *
+     * @param basedir the base directory for resolving templates.
      * @return A VelocityEngine with a file resource loader configured
      * for the specified base directory.
+     * @throws JellyTagException if the requested velocity engine cannot be obtained.
      */
     public VelocityEngine getVelocityEngine( final String basedir ) throws JellyTagException
     {

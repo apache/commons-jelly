@@ -31,11 +31,20 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class ResultSetTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ResultSetTag} instance.
+     */
+    public ResultSetTag() {
+    }
+
+
     private List rows;
     private String var;
 
     /**
      * Adds the given row to the list of rows
+     *
+     * @param row the row.
      */
     public void addRow(final Map row) {
         rows.add(row);
@@ -57,6 +66,8 @@ public class ResultSetTag extends TagSupport {
 
     /**
      * Sets the variable to export the result set to.
+     *
+     * @param var the variable to export the result set to.
      */
     public void setVar(final String var) {
         this.var = var;

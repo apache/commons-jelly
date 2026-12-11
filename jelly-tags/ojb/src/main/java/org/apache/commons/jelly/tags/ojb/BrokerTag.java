@@ -34,6 +34,9 @@ public class BrokerTag extends TagSupport {
     /** The persistence broker instance */
     private PersistenceBroker broker;
 
+    /**
+     * Constructs a new {@code BrokerTag} instance.
+     */
     public BrokerTag() {
     }
 
@@ -61,17 +64,28 @@ public class BrokerTag extends TagSupport {
         }
     }
 
-    /** @return The persistence broker instance */
+    /**
+     * Gets the persistence broker instance.
+     *
+     * @return The persistence broker instance
+     */
     public PersistenceBroker getBroker() {
         return broker;
     }
 
-    /** Sets the persistence broker instance */
+    /**
+     * Sets the persistence broker instance
+     *
+     * @param broker the persistence broker instance.
+     */
     public void setBroker(final PersistenceBroker broker) {
         this.broker = broker;
     }
 
-    /** Sets the variable name to define for this expression
+    /**
+     * Sets the variable name to define for this expression
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
   */
 public class JMSTagLibrary extends TagLibrary {
 
+    /**
+     * Constructs a new {@code JMSTagLibrary} instance.
+     */
     public JMSTagLibrary() {
         registerTag("connection", ConnectionTag.class);
         registerTag("destination", DestinationTag.class);

@@ -54,11 +54,24 @@ public class FileIterator implements Iterator {
     /** Return only directories? */
     private boolean iterateDirectories = false;
 
+    /**
+     * Constructs a new {@code FileIterator} instance.
+     *
+     * @param project the project.
+     * @param fileSetIterator the file set iterator.
+     */
     public FileIterator(final Project project,
                         final Iterator fileSetIterator) {
         this( project, fileSetIterator, false);
     }
 
+    /**
+     * Constructs a new {@code FileIterator} instance.
+     *
+     * @param project the project.
+     * @param fileSetIterator the file set iterator.
+     * @param iterateDirectories the iterate directories.
+     */
     public FileIterator(final Project project,
                         final Iterator fileSetIterator,
                         final boolean iterateDirectories) {

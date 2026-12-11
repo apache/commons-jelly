@@ -29,6 +29,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public abstract class UseThreadTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code UseThreadTag} instance.
+     */
+    public UseThreadTag() {
+    }
+
+
     /** The thread to use in some way. */
     private Thread thread = null;
 
@@ -77,6 +84,8 @@ public abstract class UseThreadTag extends TagSupport {
 
     /**
      * Gets a reference to the thread to use
+     *
+     * @return a reference to the thread to use.
      */
     public Thread getThread() {
         return thread;
@@ -84,6 +93,8 @@ public abstract class UseThreadTag extends TagSupport {
 
     /**
      * Gets the thread group
+     *
+     * @return the thread group.
      */
     public List getThreadGroup() {
         return threadGroup;
@@ -92,6 +103,8 @@ public abstract class UseThreadTag extends TagSupport {
     /**
      * If true the tag will search for a parent thread tag to "use" if
      * no thread was set via <em>setThread</em>. This is <em>true</em> by default.
+     *
+     * @param searchForParent the search for parent.
      */
     public void setSearchForParentThread(final boolean searchForParent) {
         this.searchForParent = searchForParent;
@@ -99,6 +112,8 @@ public abstract class UseThreadTag extends TagSupport {
 
     /**
      * Sets the thread to use in some way.
+     *
+     * @param thread the thread to use in some way.
      */
     public void setThread(final Thread thread) {
         this.thread = thread;
@@ -112,9 +127,21 @@ public abstract class UseThreadTag extends TagSupport {
         this.threadGroup = threadGroup;
     }
 
-    /** Implement this method to do something with the thread */
+    /**
+     * Implement this method to do something with the thread
+     *
+     * @param thread the thread.
+     * @param output the XML output destination.
+     * @throws InterruptedException if the current thread is interrupted while waiting.
+     */
     protected abstract void useThread(Thread thread, XMLOutput output) throws InterruptedException ;
 
-    /** Implement this method to do something with the threadGroup */
+    /**
+     * Implement this method to do something with the threadGroup
+     *
+     * @param threadGroup the thread group.
+     * @param output the XML output destination.
+     * @throws InterruptedException if the current thread is interrupted while waiting.
+     */
     protected abstract void useThreadGroup(List threadGroup, XMLOutput output) throws InterruptedException ;
 }

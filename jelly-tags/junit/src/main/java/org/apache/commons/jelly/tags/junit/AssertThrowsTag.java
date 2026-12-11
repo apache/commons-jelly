@@ -34,6 +34,13 @@ import org.apache.commons.logging.LogFactory;
  */
 public class AssertThrowsTag extends AssertTagSupport {
 
+    /**
+     * Constructs a new {@code AssertThrowsTag} instance.
+     */
+    public AssertThrowsTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(AssertThrowsTag.class);
 
@@ -86,12 +93,17 @@ public class AssertThrowsTag extends AssertTagSupport {
         fail("No exception was thrown.");
     }
 
+    /**
+     * Gets the class loader.
+     *
+     * @return the class loader.
+     */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, getContext().getUseContextClassLoader(), getClass());
     }
 
     /**
-     * Returns the {@code Class} corresponding to the class
+     * Gets the {@code Class} corresponding to the class
      * specified by {@code expected}. If
      * {@code expected} was either not specified then <code>java. lang.
      * Throwable</code> is returned.
@@ -99,6 +111,7 @@ public class AssertThrowsTag extends AssertTagSupport {
      * found or doesn't denote an exception class then an exception is thrown.
      *
      * @return Class The class of the exception to expect
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     protected Class getThrowableClass() throws ClassNotFoundException {
         if (expected == null) {
@@ -128,6 +141,8 @@ public class AssertThrowsTag extends AssertTagSupport {
 
     /**
      * Sets the class loader to be used to load the exception type
+     *
+     * @param classLoader the class loader to be used to load the exception type.
      */
     public void setClassLoader(final ClassLoader classLoader) {
         this.classLoader = classLoader;
@@ -138,6 +153,8 @@ public class AssertThrowsTag extends AssertTagSupport {
      * class name must be fully qualified and can either be the expected
      * exception class itself or any supertype of it, but must be a subtype of
      * {@code java.lang.Throwable}.
+     *
+     * @param expected the class name of exception expected to be thrown by the body.
      */
     public void setExpected(final String expected) {
         this.expected = expected;
@@ -145,6 +162,8 @@ public class AssertThrowsTag extends AssertTagSupport {
 
     /**
      * Sets the variable name to define for this expression.
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

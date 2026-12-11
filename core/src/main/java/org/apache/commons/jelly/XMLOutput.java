@@ -171,6 +171,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
         }
     }
 
+    /**
+     * SAX property names used to register a lexical handler.
+     */
     protected static final String[] LEXICAL_HANDLER_NAMES =
      {
         "http://xml.org/sax/properties/lexical-handler",
@@ -199,6 +202,10 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Creates a text based XMLOutput which converts all XML events into
      * text and writes to the underlying OutputStream.
+     *
+     * @param out the output destination.
+     * @return the new XML output.
+     * @throws UnsupportedEncodingException if unsupported encoding fails.
      */
     public static XMLOutput createXMLOutput(final OutputStream out) throws UnsupportedEncodingException {
         return createXMLOutput(out, DEFAULT_ESCAPE_TEXT);
@@ -211,8 +218,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
      * @param out is the output stream to write
      * @param escapeText is whether or not text output will be escaped. This must be true
      * if the underlying output is XML or could be false if the underlying output is textual.
+     * @return the new XML output.
      * @throws UnsupportedEncodingException if the underlying write could not
-     *   be created.
+     * be created.
      */
     public static XMLOutput createXMLOutput(final OutputStream out, final boolean escapeText)
             throws UnsupportedEncodingException {
@@ -224,6 +232,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Creates a text based XMLOutput which converts all XML events into
      * text and writes to the underlying Writer.
+     *
+     * @param writer the output writer.
+     * @return the new XML output.
      */
     public static XMLOutput createXMLOutput(final Writer writer) {
         return createXMLOutput(writer, DEFAULT_ESCAPE_TEXT);
@@ -235,7 +246,8 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
      *
      * @param writer is the writer to output to
      * @param escapeText is whether or not text output will be escaped. This must be true
-     *   if the underlying output is XML or could be false if the underlying output is textual.
+     * if the underlying output is XML or could be false if the underlying output is textual.
+     * @return the new XML output.
      */
     public static XMLOutput createXMLOutput(final Writer writer, final boolean escapeText) {
         final XMLWriter xmlWriter = new XMLWriter(writer);
@@ -245,6 +257,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
 
     /**
      * Creates an XMLOutput from an existing SAX XMLReader.
+     *
+     * @param xmlReader the XML reader.
+     * @return the new XML output.
      */
     public static XMLOutput createXMLOutput(final XMLReader xmlReader) {
         final XMLOutput output = new XMLOutput(xmlReader.getContentHandler());
@@ -269,6 +284,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
 
     /**
      * Factory method to create a new XMLOutput from an XMLWriter
+     *
+     * @param xmlWriter the XML writer.
+     * @return the new XML output.
      */
     protected static XMLOutput createXMLOutput(final XMLWriter xmlWriter) {
         final XMLOutput answer = new XMLOutput() {
@@ -291,12 +309,17 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /** Stack of known namespaces. */
     private final NamespaceStack namespaceStack = new NamespaceStack();
 
+    /**
+     * Constructs a new {@code XMLOutput} instance.
+     */
     public XMLOutput() {
     }
 
-    /** The XML-output will relay the SAX events to the indicated
+    /**
+     * The XML-output will relay the SAX events to the indicated
      * contentHandler.
-     * @param contentHandler
+     *
+     * @param contentHandler the content handler.
      */
     public XMLOutput(final ContentHandler contentHandler) {
         this.contentHandler = contentHandler;
@@ -306,10 +329,12 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
         }
     }
 
-    /** The XML-output will relay the SAX events to the indicated
+    /**
+     * The XML-output will relay the SAX events to the indicated
      * content-handler lexical-handler.
-     * @param contentHandler
-     * @param lexicalHandler
+     *
+     * @param contentHandler the content handler.
+     * @param lexicalHandler the lexical handler.
      */
     public XMLOutput(
         final ContentHandler contentHandler,
@@ -374,7 +399,7 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
      * can use to close the
      * underlying OutputStream or Writer.
      *
-     * @throws IOException
+     * @throws IOException if an I/O error occurs.
      */
     public void close() throws IOException {
     }
@@ -451,6 +476,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Helper method for outputting an end element event
      * for an element in no namespace.
+     *
+     * @param localName the local element name.
+     * @throws SAXException if XML processing fails.
      */
     public void endElement(final String localName) throws SAXException {
         endElement("", localName, localName);
@@ -525,10 +553,11 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
         // contentHandler.endPrefixMapping(prefix);
     }
 
-    /** Flushes the underlying stream if {@link XMLWriter}
+    /**
+     * Flushes the underlying stream if {@link XMLWriter}
      * or {@link XMLOutput}.
      *
-     * @throws IOException
+     * @throws IOException if an I/O error occurs.
      */
     public void flush() throws IOException {
         if (contentHandler instanceof XMLWriter) {
@@ -539,6 +568,8 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     }
 
     /**
+     * Gets the SAX ContentHandler to use to pipe SAX events into.
+     *
      * @return The SAX ContentHandler to use to pipe SAX events into
      */
     public ContentHandler getContentHandler() {
@@ -546,6 +577,8 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     }
 
     /**
+     * Gets the SAX LexicalHandler to use to pipe SAX events into.
+     *
      * @return The SAX LexicalHandler to use to pipe SAX events into
      */
     public LexicalHandler getLexicalHandler() {
@@ -796,6 +829,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Helper method for outputting a start element event
      * for an element in no namespace.
+     *
+     * @param localName the local element name.
+     * @throws SAXException if XML processing fails.
      */
     public void startElement(final String localName) throws SAXException {
         startElement("", localName, localName, EMPTY_ATTRIBUTES);
@@ -804,6 +840,10 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Helper method for outputting a start element event
      * for an element in no namespace.
+     *
+     * @param localName the local element name.
+     * @param attributes the tag attributes.
+     * @throws SAXException if XML processing fails.
      */
     public void startElement(final String localName, final Attributes attributes) throws SAXException {
         startElement("", localName, localName, attributes);
@@ -1017,6 +1057,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
      * Outputs the given String as a piece of valid text in the
      * XML event stream.
      * Any special XML characters should come out properly escaped.
+     *
+     * @param text the text to process.
+     * @throws SAXException if XML processing fails.
      */
     public void write(final String text) throws SAXException {
         final char[] ch = text.toCharArray();
@@ -1026,6 +1069,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
     /**
      * Outputs the given String as a piece of CDATA in the
      * XML event stream.
+     *
+     * @param text the text to process.
+     * @throws SAXException if XML processing fails.
      */
     public void writeCDATA(final String text) throws SAXException {
         startCDATA();
@@ -1036,6 +1082,9 @@ public class XMLOutput implements ContentHandler, LexicalHandler {
 
     /**
      * Outputs a comment to the XML stream.
+     *
+     * @param text the text to process.
+     * @throws SAXException if XML processing fails.
      */
     public void writeComment(final String text) throws SAXException {
         final char[] ch = text.toCharArray();

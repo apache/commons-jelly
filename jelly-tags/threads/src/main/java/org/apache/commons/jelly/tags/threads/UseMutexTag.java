@@ -27,6 +27,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public abstract class UseMutexTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code UseMutexTag} instance.
+     */
+    public UseMutexTag() {
+    }
+
+
     /** The mutex to use in some way. */
     private Object mutex = null;
 
@@ -41,16 +48,30 @@ public abstract class UseMutexTag extends TagSupport {
         useMutex(mutex, output);
     }
 
-    /** Gets the mutex */
+    /**
+     * Gets the mutex
+     *
+     * @return the mutex.
+     */
     public Object getMutex() {
         return mutex;
     }
 
-    /** Sets the mutex. Any object can be used as a mutex. */
+    /**
+     * Sets the mutex. Any object can be used as a mutex.
+     *
+     * @param mutex the mutex.
+     */
     public void setMutex(final Object mutex) {
         this.mutex = mutex;
     }
 
-    /** Implement this method to do something with the mutex */
+    /**
+     * Implement this method to do something with the mutex
+     *
+     * @param mutex the mutex.
+     * @param output the XML output destination.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     protected abstract void useMutex(Object mutex, XMLOutput output) throws JellyTagException;
 }

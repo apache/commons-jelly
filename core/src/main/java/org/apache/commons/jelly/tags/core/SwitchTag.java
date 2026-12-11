@@ -47,13 +47,22 @@ public class SwitchTag extends TagSupport {
 
     private Object value = null;
 
+    /**
+     * Constructs a new {@code SwitchTag} instance.
+     */
     public SwitchTag() {
     }
 
+    /**
+     * Records that a case has matched the switch value.
+     */
     protected void caseMatched() {
         this.someCaseMatched = true;
     }
 
+    /**
+     * Records that a default branch has been encountered.
+     */
     protected void defaultEncountered() {
         this.defaultEncountered = true;
     }
@@ -71,21 +80,46 @@ public class SwitchTag extends TagSupport {
         invokeBody(output);
     }
 
+    /**
+     * Gets the value.
+     *
+     * @return the value.
+     */
     protected Object getValue() {
         return value;
     }
 
+    /**
+     * Tests whether a default branch has been encountered.
+     *
+     * @return {@code true} if a default branch has been encountered; {@code false} otherwise.
+     */
     protected boolean hasDefaultBeenEncountered() {
         return defaultEncountered;
     }
     // Protected properties
     //-------------------------------------------------------------------------
+    /**
+     * Tests whether a case has matched the switch value.
+     *
+     * @return {@code true} if a case has matched the switch value; {@code false} otherwise.
+     */
     protected boolean hasSomeCaseMatched() {
         return this.someCaseMatched;
     }
+    /**
+     * Tests whether execution is falling through to the next case.
+     *
+     * @return {@code true} if execution is falling through to the next case; {@code false} otherwise.
+     */
     protected boolean isFallingThru() {
         return this.fallingThru;
     }
+    /**
+     * Sets the falling thru.
+     *
+     * @param fallingThru the falling thru.
+     */
     protected void setFallingThru(final boolean fallingThru) {
         this.fallingThru = fallingThru;
     }

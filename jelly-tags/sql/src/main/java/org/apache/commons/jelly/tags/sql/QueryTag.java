@@ -45,8 +45,17 @@ public class QueryTag extends SqlTagSupport {
      * setter methods are implemented by the expression type
      * specific subclasses.
      */
+    /**
+     * The maximum number of result rows, or -1 for no limit.
+     */
     protected int maxRows = -1;
+    /**
+     * Whether the maximum number of rows was explicitly configured.
+     */
     protected boolean maxRowsSpecified;
+    /**
+     * The index of the first result row to include.
+     */
     protected int startRow;
 
     /*
@@ -54,6 +63,9 @@ public class QueryTag extends SqlTagSupport {
      */
     private Connection conn;
 
+    /**
+     * Constructs a new {@code QueryTag} instance.
+     */
     public QueryTag() {
     }
 
@@ -198,6 +210,8 @@ public class QueryTag extends SqlTagSupport {
     /**
      * Query result can be limited by specifying
      * the maximum number of rows returned.
+     *
+     * @param maxRows the max rows.
      */
     public void setMaxRows(final int maxRows) {
         this.maxRows = maxRows;
@@ -207,6 +221,8 @@ public class QueryTag extends SqlTagSupport {
     /**
      * The index of the first row returned can be
      * specified using startRow.
+     *
+     * @param startRow the start row.
      */
     public void setStartRow(final int startRow) {
         this.startRow = startRow;

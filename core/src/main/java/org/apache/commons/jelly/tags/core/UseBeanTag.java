@@ -64,9 +64,17 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
      */
     private boolean ignoreUnknownProperties = false;
 
+    /**
+     * Constructs a new {@code UseBeanTag} instance.
+     */
     public UseBeanTag() {
     }
 
+    /**
+     * Constructs a new {@code UseBeanTag} instance.
+     *
+     * @param defaultClass the default class.
+     */
     public UseBeanTag(final Class defaultClass) {
         this.defaultClass = defaultClass;
     }
@@ -77,7 +85,7 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
      * Adds a name to the Set of property names that will be skipped when setting bean properties. In other words, names added here won't be set into the bean
      * if they're present in the attribute Map.
      *
-     * @param name
+     * @param name the name to use.
      */
     protected void addIgnoreProperty(final String name) {
         getIgnorePropertySet().add(name);
@@ -86,6 +94,11 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
     /**
      * Attempts to convert the given object to a Class instance. If the classObject is already a Class it will be returned otherwise it will be converted to a
      * String and loaded using the default class loading mechanism.
+     *
+     * @param classObject the class object.
+     * @return the resolved Java class.
+     * @throws MissingAttributeException if a required tag attribute is missing.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     protected Class convertToClass(final Object classObject) throws MissingAttributeException, ClassNotFoundException {
         if (classObject instanceof Class) {
@@ -136,12 +149,16 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
 
     /**
      * Allows derived classes to provide a default bean implementation class
+     *
+     * @return the default class.
      */
     protected Class getDefaultClass() {
         return defaultClass;
     }
 
     /**
+     * Gets the Set of property names that should be ignored when setting the properties of the bean.
+     *
      * @return The Set of property names that should be ignored when setting the properties of the bean.
      */
     protected Set getIgnorePropertySet() {
@@ -165,6 +182,10 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
     /**
      * Loads the given class using the default class loading mechanism which is to try use the current Thread's context class loader first otherwise use the
      * class loader which loaded this class.
+     *
+     * @param className the fully qualified class name.
+     * @return the loaded class.
+     * @throws ClassNotFoundException if the requested class cannot be loaded.
      */
     protected Class loadClass(final String className) throws ClassNotFoundException {
         return ClassLoaderUtils.loadClass(className, getClass());
@@ -172,6 +193,12 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
 
     /**
      * Creates a new instance of the given class, which by default will invoke the default constructor. Derived tags could do something different here.
+     *
+     * @param theClass the implementation class to register.
+     * @param attributes the tag attributes.
+     * @param output the XML output destination.
+     * @return the new object.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected Object newInstance(final Class theClass, final Map attributes, final XMLOutput output) throws JellyTagException {
         try {
@@ -184,6 +211,10 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
     /**
      * By default this will export the bean using the given variable if it is defined. This Strategy method allows derived tags to process the beans in
      * different ways such as to register this bean with its parent tag etc.
+     *
+     * @param var the variable name used to store the result.
+     * @param bean the JavaBean instance.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void processBean(final String var, final Object bean) throws JellyTagException {
         if (var != null) {
@@ -198,6 +229,8 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
 
     /**
      * Allow derived classes to programmatically set the bean
+     *
+     * @param bean the JavaBean instance.
      */
     protected void setBean(final Object bean) {
         this.bean = bean;
@@ -208,6 +241,10 @@ public class UseBeanTag extends MapTagSupport implements BeanSource {
      * <p>
      * This method ignores all property names in the Set returned by {@link #getIgnorePropertySet()}.
      * </p>
+     *
+     * @param bean the JavaBean instance.
+     * @param attributes the tag attributes.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void setBeanProperties(final Object bean, final Map attributes) throws JellyTagException {
         final Map attrsToUse = new HashMap(attributes);

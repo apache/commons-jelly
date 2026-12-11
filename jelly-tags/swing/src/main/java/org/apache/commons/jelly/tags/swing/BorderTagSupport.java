@@ -35,11 +35,16 @@ public abstract class BorderTagSupport extends TagSupport {
 
     private String var;
 
+    /**
+     * Constructs a new {@code BorderTagSupport} instance.
+     */
     public BorderTagSupport() {
     }
 
     /**
      * Factory method to create a new Border instance.
+     *
+     * @return the new border.
      */
     protected abstract Border createBorder();
 
@@ -74,6 +79,8 @@ public abstract class BorderTagSupport extends TagSupport {
      * Sets the name of the variable to use to expose the new Border object.
      * If this attribute is not set then the parent widget tag will have its
      * border property set.
+     *
+     * @param var the name of the variable to use to expose the new Border object.
      */
     public void setVar(final String var) {
         this.var = var;

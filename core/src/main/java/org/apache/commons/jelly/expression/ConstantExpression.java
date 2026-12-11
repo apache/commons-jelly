@@ -32,7 +32,10 @@ public class ConstantExpression extends ExpressionSupport {
     public ConstantExpression() {
     }
 
-    /** Convenience constructor sets {@code value} property.
+    /**
+     * Convenience constructor sets {@code value} property.
+     *
+     * @param value the value to use.
      */
     public ConstantExpression(final Object value) {
         this.value = value;
@@ -54,12 +57,20 @@ public class ConstantExpression extends ExpressionSupport {
         return String.valueOf(value);
     }
 
-    /** Gets the constant value of this expression */
+    /**
+     * Gets the constant value of this expression
+     *
+     * @return the constant value of this expression.
+     */
     public Object getValue() {
         return value;
     }
 
-    /** Sets the constant value of this expression */
+    /**
+     * Sets the constant value of this expression
+     *
+     * @param value the constant value of this expression.
+     */
     public void setValue(final Object value) {
         this.value = value;
     }

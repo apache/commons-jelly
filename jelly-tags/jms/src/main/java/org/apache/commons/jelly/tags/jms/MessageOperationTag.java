@@ -36,11 +36,18 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
     /** The String subject used to find a destination */
     private String subject;
 
+    /**
+     * Constructs a new {@code MessageOperationTag} instance.
+     */
     public MessageOperationTag() {
     }
 
     /**
      * Strategy Method allowing derived classes to change this behavior
+     *
+     * @return the resolved messenger.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     * @throws JMSException if the JMS operation fails.
      */
     protected Messenger findConnection() throws JellyTagException, JMSException {
         final ConnectionContext messengerTag = (ConnectionContext) findAncestorWithClass( ConnectionContext.class );
@@ -52,6 +59,11 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
 
     /**
      * Strategy Method allowing derived classes to change this behavior
+     *
+     * @param subject the subject.
+     * @return the resolved destination.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     * @throws JMSException if the JMS operation fails.
      */
     protected Destination findDestination(final String subject) throws JellyTagException, JMSException {
         return getConnection().getDestination(subject);
@@ -67,6 +79,13 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
         return connection;
     }
 
+    /**
+     * Gets the destination.
+     *
+     * @return the destination.
+     * @throws JellyTagException if the requested destination cannot be obtained.
+     * @throws JMSException if the JMS operation fails.
+     */
     public Destination getDestination() throws JellyTagException, JMSException {
         // if we have a subject defined, lets use it to find the destination
         if (destination == null && subject != null) {
@@ -77,6 +96,8 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
 
     /**
      * Sets the Messenger (the JMS connection pool) that will be used to send the message
+     *
+     * @param connection the Messenger (the JMS connection pool) that will be used to send the message.
      */
     public void setConnection(final Messenger connection) {
         this.connection = connection;
@@ -87,6 +108,8 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
 
     /**
      * Sets the JMS Destination to be used by this tag
+     *
+     * @param destination the JMS Destination to be used by this tag.
      */
     public void setDestination(final Destination destination) {
         this.destination = destination;
@@ -95,6 +118,8 @@ public abstract class MessageOperationTag extends TagSupport implements Connecti
     /**
      * Sets the subject as a String which is used to create the
      * JMS Destination to be used by this tag
+     *
+     * @param subject the subject as a String which is used to create the JMS Destination to be used by this tag.
      */
     public void setSubject(final String subject) {
         this.subject = subject;

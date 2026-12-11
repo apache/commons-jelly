@@ -97,22 +97,38 @@ public abstract class TagSupport implements Tag {
 
     protected Boolean shouldTrim;
 
+    /**
+     * Whether the tag body has already been trimmed.
+     */
     protected boolean hasTrimmed;
 
+    /**
+     * The Jelly context used to evaluate scripts and expressions.
+     */
     protected JellyContext context;
 
     /** Whether XML text should be escaped */
     private boolean escapeText = true;
 
+    /**
+     * Constructs a new {@code TagSupport} instance.
+     */
     public TagSupport() {
     }
 
+    /**
+     * Constructs a new {@code TagSupport} instance.
+     *
+     * @param shouldTrim whether whitespace in the tag body should be trimmed.
+     */
     public TagSupport(final boolean shouldTrim) {
         setTrim( shouldTrim );
     }
 
     /**
      * Searches up the parent hierarchy for a Tag of the given type.
+     *
+     * @param parentClass the ancestor tag type to find.
      * @return The tag of the given type or null if it could not be found
      */
     protected Tag findAncestorWithClass(final Class parentClass) {
@@ -121,6 +137,8 @@ public abstract class TagSupport implements Tag {
 
     /**
      * Searches up the parent hierarchy for a Tag of one of the given types.
+     *
+     * @param parentClasses the ancestor tag types to find.
      * @return The tag of the given type or null if it could not be found
      * @see #findAncestorWithClass(Collection)
      */
@@ -130,6 +148,8 @@ public abstract class TagSupport implements Tag {
 
     /**
      * Searches up the parent hierarchy for a Tag of one of the given types.
+     *
+     * @param parentClasses the ancestor tag types to find.
      * @return The tag of the given type or null if it could not be found
      */
     protected Tag findAncestorWithClass(final Collection parentClasses) {
@@ -152,6 +172,7 @@ public abstract class TagSupport implements Tag {
      * Executes the body of the tag and returns the result as a String.
      *
      * @return The text evaluation of the body
+     * @throws JellyTagException if the tag body cannot be evaluated.
      */
     protected String getBodyText() throws JellyTagException {
         return getBodyText(escapeText);
@@ -162,6 +183,7 @@ public abstract class TagSupport implements Tag {
      *
      * @param shouldEscape Signal if the text should be escaped.
      * @return The text evaluation of the body
+     * @throws JellyTagException if the tag body cannot be evaluated.
      */
     protected String getBodyText(final boolean shouldEscape) throws JellyTagException {
         final StringWriter writer = new StringWriter();
@@ -199,11 +221,18 @@ public abstract class TagSupport implements Tag {
 
     /**
      * Returns whether the body of this tag will be escaped or not.
+     *
+     * @return {@code true} if text is XML-escaped; {@code false} otherwise.
      */
     public boolean isEscapeText() {
         return escapeText;
     }
 
+    /**
+     * Tests whether whitespace in the tag body should be trimmed.
+     *
+     * @return {@code true} if whitespace in the tag body should be trimmed; {@code false} otherwise.
+     */
     public boolean isTrim() {
         if ( this.shouldTrim == null ) {
             final Tag parent = getParent();
@@ -239,6 +268,8 @@ public abstract class TagSupport implements Tag {
     /**
      * Sets whether the body of the tag should be escaped as text (so that &lt; and &gt; are
      * escaped as &amp;lt; and &amp;gt;), which is the default or leave the text as XML.
+     *
+     * @param escapeText whether text should be XML-escaped.
      */
     public void setEscapeText(final boolean escapeText) {
         this.escapeText = escapeText;
@@ -264,6 +295,8 @@ public abstract class TagSupport implements Tag {
     /**
      * Sets whether whitespace inside this tag should be trimmed or not.
      * Defaults to true so whitespace is trimmed
+     *
+     * @param shouldTrim whether whitespace inside this tag should be trimmed or not.
      */
     public void setTrim(final boolean shouldTrim) {
         if ( shouldTrim ) {

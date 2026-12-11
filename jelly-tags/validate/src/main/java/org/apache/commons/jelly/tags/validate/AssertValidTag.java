@@ -29,6 +29,13 @@ import org.xml.sax.SAXParseException;
  */
 public class AssertValidTag extends ValidateTag {
 
+    /**
+     * Constructs a new {@code AssertValidTag} instance.
+     */
+    public AssertValidTag() {
+    }
+
+
     private final StringBuffer buffer = new StringBuffer();
 
 /*

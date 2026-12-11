@@ -45,9 +45,17 @@ public class DynamicTag extends DynaTagSupport {
     /** The instance attributes */
     private final Map attributes = new HashMap();
 
+    /**
+     * Constructs a new {@code DynamicTag} instance.
+     */
     public DynamicTag() {
     }
 
+    /**
+     * Constructs a new {@code DynamicTag} instance.
+     *
+     * @param template the template.
+     */
     public DynamicTag(final Script template) {
         this.template = template;
     }
@@ -75,8 +83,11 @@ public class DynamicTag extends DynaTagSupport {
         getTemplate().run(newJellyContext, output);
     }
 
-    /** The template to be executed by this tag which may well
+    /**
+     * The template to be executed by this tag which may well
      * invoke this instances body from inside the template
+     *
+     * @return the template.
      */
     public Script getTemplate() {
         return template;
@@ -88,6 +99,11 @@ public class DynamicTag extends DynaTagSupport {
         attributes.put(name + "Attr", value);
     }
 
+    /**
+     * Sets the template.
+     *
+     * @param template the template.
+     */
     public void setTemplate(final Script template) {
         this.template = template;
     }

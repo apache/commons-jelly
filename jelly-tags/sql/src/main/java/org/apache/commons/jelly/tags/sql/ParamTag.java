@@ -29,6 +29,16 @@ import org.apache.commons.jelly.tags.Resources;
  */
 
 public class ParamTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code ParamTag} instance.
+     */
+    public ParamTag() {
+    }
+
+    /**
+     * The value supplied to the SQL parameter.
+     */
     protected Object value;
 
     @Override
@@ -56,6 +66,11 @@ public class ParamTag extends TagSupport {
         parent.addSQLParameter(paramValue);
     }
 
+    /**
+     * Sets the value.
+     *
+     * @param value the value.
+     */
     public void setValue(final Object value) {
         this.value = value;
     }

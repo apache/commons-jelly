@@ -79,6 +79,9 @@ public class TimeZoneTag extends TagSupport {
 
     private Expression value;                    // 'value' attribute
 
+    /**
+     * Constructs a new {@code TimeZoneTag} instance.
+     */
     public TimeZoneTag() {
     }
 
@@ -109,6 +112,11 @@ public class TimeZoneTag extends TagSupport {
         invokeBody(output);
     }
 
+    /**
+     * Gets the time zone.
+     *
+     * @return the time zone.
+     */
     public TimeZone getTimeZone() {
         return timeZone;
     }

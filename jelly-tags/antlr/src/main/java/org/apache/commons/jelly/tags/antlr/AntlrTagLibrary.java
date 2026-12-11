@@ -22,6 +22,9 @@ import org.apache.commons.jelly.TagLibrary;
  */
 public class AntlrTagLibrary extends TagLibrary
 {
+    /**
+     * Constructs a new {@code AntlrTagLibrary} instance.
+     */
     public AntlrTagLibrary() {
         registerTag("antlr", AntlrTag.class);
         registerTag("grammar", GrammarTag.class);

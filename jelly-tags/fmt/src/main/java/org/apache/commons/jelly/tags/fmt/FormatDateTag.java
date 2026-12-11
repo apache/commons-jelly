@@ -45,14 +45,14 @@ public class FormatDateTag extends TagSupport {
     private static final String TIME = "time";
     private static final String DATETIME = "both";
 
-    /*
+    /**
      * Converts the given string description of a formatting style for
      * dates and times to the corresponding java.util.DateFormat constant.
      *
      * @param style String description of formatting style for dates and times
      * @param errCode Error code to throw if given style is invalid
      * @return java.util.DateFormat constant corresponding to given style
-     * @throws JellyException if the given style is invalid
+     * @throws JellyTagException if the given style is invalid
      */
     public static int getStyle(final String style, final String errCode)
     throws JellyTagException {

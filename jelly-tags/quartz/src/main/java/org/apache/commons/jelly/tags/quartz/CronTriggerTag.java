@@ -146,7 +146,10 @@ public class CronTriggerTag extends QuartzTagSupport
         return this.name;
     }
 
-    /** Retrieve the cron time spec.
+    /**
+     * Retrieve the cron time spec.
+     *
+     * @return the spec.
      */
     public String getSpec()
     {

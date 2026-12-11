@@ -24,6 +24,9 @@ import org.apache.commons.jelly.XMLOutput;
   */
 public class OtherwiseTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code OtherwiseTag} instance.
+     */
     public OtherwiseTag() {
     }
 

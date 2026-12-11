@@ -55,6 +55,9 @@ public class SetTag extends TagSupport {
     /** Should we XML encode the body of this tag as text? */
     private boolean encode = true;
 
+    /**
+     * Constructs a new {@code SetTag} instance.
+     */
     public SetTag() {
     }
 
@@ -102,7 +105,9 @@ public class SetTag extends TagSupport {
     }
 
     /**
-     * @param value
+     * Tests whether the value is null or an empty string.
+     *
+     * @param value the value to use.
      * @return true if the given value is null or an empty String
      */
     protected boolean isEmpty(final Object value) {
@@ -118,6 +123,8 @@ public class SetTag extends TagSupport {
 
     /**
      * Returns whether the body of this tag will be XML encoded or not.
+     *
+     * @return {@code true} if body text is XML-escaped; {@code false} otherwise.
      */
     public boolean isEncode() {
         return encode;
@@ -126,6 +133,8 @@ public class SetTag extends TagSupport {
     /**
      * Sets the default value to be used if the value expression results
      * in a null value or blank String
+     *
+     * @param defaultValue the default value to be used if the value expression results in a null value or blank String.
      */
     public void setDefaultValue(final Expression defaultValue) {
         this.defaultValue = defaultValue;
@@ -136,16 +145,30 @@ public class SetTag extends TagSupport {
      * encoded as &amp;lt; and &amp;gt;) or leave the text as XML which is the default.
      * This is only used if this tag is specified with no value so that the text body of this
      * tag is used as the body.
+     *
+     * @param encode whether the body of the tag should be XML encoded as text (so that &lt; and &gt; are encoded as &amp;lt; and &amp;gt;) or leave the text as
+     * XML which is the default.
      */
     public void setEncode(final boolean encode) {
         this.encode = encode;
     }
 
-    /** Sets the name of the property to set on the target object. */
+    /**
+     * Sets the name of the property to set on the target object.
+     *
+     * @param property the name of the property to set on the target object.
+     */
     public void setProperty(final String property) {
         this.property = property;
     }
 
+    /**
+     * Sets a bean property on the target object.
+     *
+     * @param target the target object.
+     * @param property the bean property name.
+     * @param value the value to use.
+     */
     protected void setPropertyValue( final Object target, final String property, final Object value ) {
         try {
             if ( target instanceof Map ) {
@@ -166,22 +189,35 @@ public class SetTag extends TagSupport {
      * then other scopes will be available such as 'request', 'session' or 'application'.
      *
      * Other applications may implement their own custom scopes.
+     *
+     * @param scope the variable scope for this variable.
      */
     public void setScope(final String scope) {
         this.scope = scope;
     }
 
-    /** Sets the target object on which to set a property. */
+    /**
+     * Sets the target object on which to set a property.
+     *
+     * @param target the target object on which to set a property.
+     */
     public void setTarget(final Object target) {
         this.target = target;
     }
 
-    /** Sets the expression to evaluate. */
+    /**
+     * Sets the expression to evaluate.
+     *
+     * @param value the expression to evaluate.
+     */
     public void setValue(final Expression value) {
         this.value = value;
     }
 
-    /** Sets the variable name to define for this expression
+    /**
+     * Sets the variable name to define for this expression
+     *
+     * @param var the variable name to define for this expression.
      */
     public void setVar(final String var) {
         this.var = var;

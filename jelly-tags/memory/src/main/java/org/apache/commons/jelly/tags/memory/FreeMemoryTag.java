@@ -26,6 +26,13 @@ import org.apache.commons.jelly.XMLOutput;
  */
 public class FreeMemoryTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code FreeMemoryTag} instance.
+     */
+    public FreeMemoryTag() {
+    }
+
+
     private static final int MB = 1024 * 1024;
     private static final int KB = 1024;
 
@@ -58,10 +65,20 @@ public class FreeMemoryTag extends TagSupport {
         }
     }
 
+    /**
+     * Gets the style.
+     *
+     * @return the style.
+     */
     public String getStyle() {
         return this.style;
     }
 
+    /**
+     * Sets the style.
+     *
+     * @param style the style.
+     */
     public void setStyle(String style) {
         if (style == null) {
             style = "mb";

@@ -46,11 +46,17 @@ public class FileTag extends TagSupport {
     private boolean prettyPrint;
     private String encoding;
 
+    /**
+     * Constructs a new {@code FileTag} instance.
+     */
     public FileTag(){
     }
 
     /**
      * A Factory method to create a new XMLOutput from the given Writer.
+     *
+     * @param writer the output writer.
+     * @return the new XML output.
      */
     protected XMLOutput createXMLOutput(final Writer writer) {
 
@@ -132,6 +138,8 @@ public class FileTag extends TagSupport {
     /**
      * Sets wether to append at the end of the file
      * (not really something you normally do with an XML file).
+     *
+     * @param doAppend wether to append at the end of the file (not really something you normally do with an XML file).
      */
     public void setAppend(final boolean doAppend) {
         this.doAppend = doAppend;
@@ -139,6 +147,8 @@ public class FileTag extends TagSupport {
 
     /**
      * Sets the XML encoding mode, which defaults to UTF-8
+     *
+     * @param encoding the XML encoding mode, which defaults to UTF-8.
      */
     public void setEncoding(final String encoding) {
         this.encoding = encoding;
@@ -146,6 +156,8 @@ public class FileTag extends TagSupport {
 
     /**
      * Sets the file name for the output
+     *
+     * @param name the file name for the output.
      */
     public void setName(final String name) {
         this.name = name;
@@ -153,6 +165,8 @@ public class FileTag extends TagSupport {
 
     /**
      * Sets whether the XML declaration should be output or not
+     *
+     * @param omitXmlDeclaration whether the XML declaration should be output or not.
      */
     public void setOmitXmlDeclaration(final boolean omitXmlDeclaration) {
         this.omitXmlDeclaration = omitXmlDeclaration;
@@ -161,6 +175,8 @@ public class FileTag extends TagSupport {
 
     /**
      * Sets the output mode, whether XML or HTML
+     *
+     * @param outputMode the output mode, whether XML or HTML.
      */
     public void setOutputMode(final String outputMode) {
         this.outputMode = outputMode;
@@ -168,6 +184,8 @@ public class FileTag extends TagSupport {
 
     /**
      * Sets whether pretty printing mode is turned on. The default is off so that whitespace is preserved
+     *
+     * @param prettyPrint whether pretty printing mode is turned on.
      */
     public void setPrettyPrint(final boolean prettyPrint) {
         this.prettyPrint = prettyPrint;
@@ -183,6 +201,10 @@ public class FileTag extends TagSupport {
 
     /**
      * Writes the body fo this tag to the given Writer
+     *
+     * @param writer the output writer.
+     * @throws SAXException if XML processing fails.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void writeBody(final Writer writer) throws SAXException, JellyTagException {
 

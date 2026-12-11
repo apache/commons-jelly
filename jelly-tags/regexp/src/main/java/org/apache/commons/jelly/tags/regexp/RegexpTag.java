@@ -29,6 +29,13 @@ import org.apache.oro.text.regex.Perl5Matcher;
  * Base class for tags using the Oro Regexp library.
  */
 public abstract class RegexpTag extends TagSupport {
+
+    /**
+     * Constructs a new {@code RegexpTag} instance.
+     */
+    public RegexpTag() {
+    }
+
     private final Perl5Matcher patternMatcher = new Perl5Matcher();
     private Pattern pattern;
     private String var;
@@ -63,20 +70,46 @@ public abstract class RegexpTag extends TagSupport {
         }
     }
 
+    /**
+     * Gets the pattern.
+     *
+     * @return the pattern.
+     */
     protected final Pattern getPattern() {
         return pattern;
     }
 
+    /**
+     * Gets the pattern matcher.
+     *
+     * @return the pattern matcher.
+     */
     protected final Perl5Matcher getPatternMatcher() {
         return patternMatcher;
     }
 
+    /**
+     * Gets the result.
+     *
+     * @return the result of the regular expression test.
+     */
     protected abstract boolean getResult();
 
+    /**
+     * Gets the text.
+     *
+     * @return the text.
+     */
     protected final String getText() {
         return text;
     }
 
+    /**
+     * Sets the expr.
+     *
+     * @param expr the expr.
+     * @throws MalformedPatternException if malformed pattern fails.
+     */
     public final void setExpr(final String expr) throws MalformedPatternException {
         final Perl5Compiler patternCompiler = new Perl5Compiler();
         pattern = patternCompiler.compile(expr);
@@ -88,16 +121,28 @@ public abstract class RegexpTag extends TagSupport {
      * then other scopes will be available such as 'request', 'session' or 'application'.
      *
      * Other applications may implement their own custom scopes.
+     *
+     * @param scope the variable scope for this variable.
      */
     public final void setScope(final String scope) {
         this.scope = scope;
     }
 
+    /**
+     * Sets the text.
+     *
+     * @param text the text.
+     */
     public final void setText(final String text) {
         this.text = text;
     }
 
     // Sets the variable name to define for this expression
+    /**
+     * Sets the var.
+     *
+     * @param var the var.
+     */
     public final void setVar(final String var) {
         this.var = var;
     }

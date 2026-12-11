@@ -35,6 +35,7 @@ public interface JellyService {
      * Map of parameters.
      *
      * @param params Parameters to be supplied to the script
+     * @param name the name to use.
      * @return All of the variables from the JellyContext
      * @throws Exception Thrown if the script raises some kind of exception while processing
      */
@@ -94,6 +95,7 @@ public interface JellyService {
      * @param params Parameters to be supplied to the script
      * @param output is the XMLOutput where output of the script will go
      * @return All of the variables from the JellyContext
+     * @throws Exception if the operation fails.
      */
     Map runScript( String url, Map params, XMLOutput output ) throws Exception;
 

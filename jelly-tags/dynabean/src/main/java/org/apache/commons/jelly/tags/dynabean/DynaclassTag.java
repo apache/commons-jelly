@@ -42,9 +42,17 @@ public class DynaclassTag extends TagSupport {
     private String name;
     private String var;
 
+    /**
+     * Constructs a new {@code DynaclassTag} instance.
+     */
     public DynaclassTag() {
     }
 
+    /**
+     * Adds a property definition to the dynamic class.
+     *
+     * @param prop the dynamic property definition.
+     */
     protected void addDynaProperty(final DynaProperty prop) {
         propList.add(prop);
     }
@@ -88,12 +96,19 @@ public class DynaclassTag extends TagSupport {
         context.setVariable(getVar(), dynaClass);
     }
 
+    /**
+     * Gets the var.
+     *
+     * @return the var.
+     */
     public String getVar() {
         return var;
     }
 
     /**
      * Sets the name of the new DynaClass
+     *
+     * @param name the name of the new DynaClass.
      */
     public void setName(final String name) {
         this.name = name;
@@ -101,6 +116,8 @@ public class DynaclassTag extends TagSupport {
 
     /**
      * Sets the name of the variable to export the DynaClass instance
+     *
+     * @param var the name of the variable to export the DynaClass instance.
      */
     public void setVar(final String var) {
         this.var = var;

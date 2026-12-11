@@ -77,9 +77,17 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     private XMLOutput currentOutput = null;
 
+    /**
+     * Constructs a new {@code ComponentTag} instance.
+     */
     public ComponentTag() {
     }
 
+    /**
+     * Constructs a new {@code ComponentTag} instance.
+     *
+     * @param factory the factory to use.
+     */
     public ComponentTag(final Factory factory) {
         this.factory = factory;
     }
@@ -140,6 +148,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Adds a FocusListener to this component
+     *
+     * @param listener the listener.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addFocusListener(final FocusListener listener) throws JellyTagException {
         final Component component = getComponent();
@@ -148,6 +159,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Adds a KeyListener to this component
+     *
+     * @param listener the listener.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addKeyListener(final KeyListener listener) throws JellyTagException {
         final Component component = getComponent();
@@ -157,6 +171,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
 	/**
      * Adds a WindowListener to this component
+     *
+     * @param listener the listener.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void addWindowListener(final WindowListener listener) throws JellyTagException {
         final Component component = getComponent();
@@ -198,6 +215,8 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
     }
 
     /**
+     * Gets the visible component, if there is one.
+     *
      * @return The visible component, if there is one.
      */
     public Component getComponent() {
@@ -208,6 +227,11 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
         return null;
     }
 
+    /**
+     * Gets the constraint.
+     *
+     * @return the constraint.
+     */
     protected Object getConstraint() {
         return null;
     }
@@ -265,6 +289,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Sets the Action of this component
+     *
+     * @param action the Action of this component.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setAction(final Action action) throws JellyTagException {
         final Component component = getComponent();
@@ -345,6 +372,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Sets the Border of this component
+     *
+     * @param border the Border of this component.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setBorder(final Border border) throws JellyTagException {
         final Component component = getComponent();
@@ -361,6 +391,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Sets the Font of this component
+     *
+     * @param font the Font of this component.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setFont(final Font font) throws JellyTagException {
         final Component component = getComponent();
@@ -377,6 +410,9 @@ public class ComponentTag extends UseBeanTag implements ContainerTag {
 
     /**
      * Sets the LayoutManager of this component
+     *
+     * @param layout the LayoutManager of this component.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setLayout(final LayoutManager layout) throws JellyTagException {
         Component component = getComponent();

@@ -28,6 +28,9 @@ public interface TagLibraryResolver {
      * Attempts to resolve the given URI to be associated with a TagLibrary
      * otherwise null is returned to indicate no tag library could be found
      * so that the namespace URI should be treated as just vanilla XML.
+     *
+     * @param uri the namespace URI.
+     * @return the resolved tag library.
      */
     TagLibrary resolveTagLibrary(String uri);
 }

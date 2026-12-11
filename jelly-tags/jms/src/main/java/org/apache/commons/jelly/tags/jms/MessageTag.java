@@ -38,10 +38,19 @@ public class MessageTag extends TagSupport {
     /** The Messenger used to access the JMS connection */
     private Messenger connection;
 
+    /**
+     * Constructs a new {@code MessageTag} instance.
+     */
     public MessageTag() {
     }
 
-    /** Adds a JMS property to the message */
+    /**
+     * Adds a JMS property to the message
+     *
+     * @param name the name to use.
+     * @param value the value to use.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     public void addProperty(final String name, final Object value) throws JellyTagException {
         final Message message = getMessage();
 
@@ -52,6 +61,12 @@ public class MessageTag extends TagSupport {
         }
     }
 
+    /**
+     * Creates the JMS message for this tag.
+     *
+     * @return the new message.
+     * @throws JellyTagException if the requested message cannot be obtained.
+     */
     protected Message createMessage() throws JellyTagException {
         try {
             return getConnection().createMessage();
@@ -85,6 +100,12 @@ public class MessageTag extends TagSupport {
 
     // Implementation methods
     //-------------------------------------------------------------------------
+    /**
+     * Finds the messenger connection for this tag.
+     *
+     * @return the resolved messenger.
+     * @throws JellyTagException if the tag cannot be evaluated.
+     */
     protected Messenger findConnection() throws JellyTagException {
         final ConnectionContext messengerTag = (ConnectionContext) findAncestorWithClass( ConnectionContext.class );
         if ( messengerTag == null ) {
@@ -99,6 +120,12 @@ public class MessageTag extends TagSupport {
         }
     }
 
+    /**
+     * Gets the connection.
+     *
+     * @return the connection.
+     * @throws JellyTagException if the requested messenger cannot be obtained.
+     */
     public Messenger getConnection() throws JellyTagException {
         if ( connection == null ) {
             return findConnection();
@@ -106,6 +133,12 @@ public class MessageTag extends TagSupport {
         return connection;
     }
 
+    /**
+     * Gets the message.
+     *
+     * @return the message.
+     * @throws JellyTagException if the requested message cannot be obtained.
+     */
     public Message getMessage() throws JellyTagException {
         if ( message == null ) {
             message = createMessage();
@@ -117,6 +150,8 @@ public class MessageTag extends TagSupport {
 
     /**
      * Sets the Messenger (the JMS connection pool) that will be used to send the message
+     *
+     * @param connection the Messenger (the JMS connection pool) that will be used to send the message.
      */
     public void setConnection(final Messenger connection) {
         this.connection = connection;
@@ -124,6 +159,9 @@ public class MessageTag extends TagSupport {
 
     /**
      * Sets the JMS Correlation ID to be used on the message
+     *
+     * @param correlationID the JMS Correlation ID to be used on the message.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setCorrelationID(final String correlationID) throws JellyTagException {
         try {
@@ -136,6 +174,9 @@ public class MessageTag extends TagSupport {
 
     /**
      * Sets the reply-to destination to add to the message
+     *
+     * @param destination the reply-to destination to add to the message.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setReplyTo(final Destination destination) throws JellyTagException {
         try {
@@ -148,6 +189,9 @@ public class MessageTag extends TagSupport {
 
     /**
      * Sets the type name of the message
+     *
+     * @param type the type name of the message.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     public void setType(final String type) throws JellyTagException {
         try {
@@ -158,7 +202,11 @@ public class MessageTag extends TagSupport {
         }
     }
 
-    /** Sets the name of the variable that the message will be exported to */
+    /**
+     * Sets the name of the variable that the message will be exported to
+     *
+     * @param var the name of the variable that the message will be exported to.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

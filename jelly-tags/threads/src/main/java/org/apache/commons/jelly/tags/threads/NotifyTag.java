@@ -26,11 +26,20 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class NotifyTag extends UseMutexTag {
 
+    /**
+     * Constructs a new {@code NotifyTag} instance.
+     */
+    public NotifyTag() {
+    }
+
+
     /** True means mutex.notifyAll() will be called */
     private boolean notifyAll = false;
 
     /**
      * If set to true the notify will notify all waiting threads
+     *
+     * @param notifyAll the notify all.
      */
     public void setNotifyAll(final boolean notifyAll) {
         this.notifyAll = notifyAll;

@@ -26,11 +26,23 @@ import org.eclipse.swt.graphics.RGB;
  */
 public class ColorConverter implements Converter {
 
+    /**
+     * Constructs a new {@code ColorConverter} instance.
+     */
+    public ColorConverter() {
+    }
+
+
     private static final ColorConverter instance = new ColorConverter();
 
     private static String usageText =
         "Color value should be in the form of '#xxxxxx' or 'x,y,z'";
 
+    /**
+     * Gets the shared command-line parser instance.
+     *
+     * @return the shared command-line parser instance.
+     */
     public static ColorConverter getInstance() {
         return instance;
     }
@@ -52,6 +64,9 @@ public class ColorConverter implements Converter {
 
     /**
      * Parse a String
+     *
+     * @param value the value to use.
+     * @return the parsed rgb.
      */
     public RGB parse(final String value) {
         if (value.length() <= 1) {
@@ -69,7 +84,8 @@ public class ColorConverter implements Converter {
 
     /**
      * Parsers a String in the form "#xxxxxx" into an SWT RGB class
-     * @param value
+     *
+     * @param value the value to use.
      * @return RGB
      */
     protected RGB parseHtml(final String value) {
@@ -90,6 +106,12 @@ public class ColorConverter implements Converter {
         }
     }
 
+    /**
+     * Parses a numeric component from text.
+     *
+     * @param text the text to process.
+     * @return the parsed integer.
+     */
     protected int parseNumber(String text) {
         text = text.trim();
         return Integer.parseInt(text.trim());
@@ -97,7 +119,8 @@ public class ColorConverter implements Converter {
 
     /**
      * Parsers a String in the form "x, y, z" into an SWT RGB class
-     * @param value
+     *
+     * @param value the value to use.
      * @return RGB
      */
     protected RGB parseRGB(final String value) {

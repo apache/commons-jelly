@@ -41,6 +41,9 @@ public class OnEventTag extends TagSupport implements Listener {
     private String type;
     private XMLOutput output;
 
+    /**
+     * Constructs a new {@code OnEventTag} instance.
+     */
     public OnEventTag() {
     }
 
@@ -75,12 +78,15 @@ public class OnEventTag extends TagSupport implements Listener {
      *
      * @param type is the String event type
      * @return The SWT integer event type
+     * @throws JellyTagException if the requested int cannot be obtained.
      */
     protected int getEventType(final String type) throws JellyTagException {
         return SwtHelper.parseStyle(SWT.class, type, false);
     }
 
     /**
+     * Gets the parent widget which this widget will be added to.
+     *
      * @return The parent widget which this widget will be added to.
      */
     public Widget getParentWidget() {
@@ -125,6 +131,8 @@ public class OnEventTag extends TagSupport implements Listener {
     /**
      * Sets the name of the variable to use to expose the event object when
      * it is fired. If not specified this defaults to "event"
+     *
+     * @param var the name of the variable to use to expose the event object when it is fired.
      */
     public void setVar(final String var) {
         this.var = var;

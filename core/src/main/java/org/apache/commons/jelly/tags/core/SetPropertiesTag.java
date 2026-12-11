@@ -43,6 +43,9 @@ import org.apache.commons.jelly.impl.BeanSource;
  */
 public class SetPropertiesTag extends MapTagSupport  {
 
+    /**
+     * Constructs a new {@code SetPropertiesTag} instance.
+     */
     public SetPropertiesTag(){
     }
 
@@ -75,6 +78,10 @@ public class SetPropertiesTag extends MapTagSupport  {
     /**
      * Sets the properties on the bean. Derived tags could implement some custom
      * type conversion etc.
+     *
+     * @param bean the JavaBean instance.
+     * @param attributes the tag attributes.
+     * @throws JellyTagException if the tag cannot be evaluated.
      */
     protected void setBeanProperties(final Object bean, final Map attributes) throws JellyTagException {
         try {

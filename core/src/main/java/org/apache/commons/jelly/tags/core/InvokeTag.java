@@ -47,6 +47,9 @@ public class InvokeTag extends TagSupport implements ArgTagParent {
     private final List paramTypes = new ArrayList();
     private final List paramValues = new ArrayList();
 
+    /**
+     * Constructs a new {@code InvokeTag} instance.
+     */
     public InvokeTag() {
     }
 
@@ -99,22 +102,39 @@ public class InvokeTag extends TagSupport implements ArgTagParent {
         }
     }
 
-    /** Sets the name of a variable that exports the exception thrown by
+    /**
+     * Sets the name of a variable that exports the exception thrown by
      * the method's invocation (if any)
+     *
+     * @param var the name of a variable that exports the exception thrown by the method's invocation (if any).
      */
     public void setExceptionVar(final String var) {
         this.exceptionVar = var;
     }
 
+    /**
+     * Sets the method.
+     *
+     * @param method the method.
+     */
     public void setMethod(final String method) {
         this.methodName = method;
     }
 
+    /**
+     * Sets the object on which the method will be invoked.
+     *
+     * @param instance the object on which the method will be invoked.
+     */
     public void setOn(final Object instance) {
         this.onInstance = instance;
     }
 
-    /** Sets the name of the variable exported by this tag */
+    /**
+     * Sets the name of the variable exported by this tag
+     *
+     * @param var the name of the variable exported by this tag.
+     */
     public void setVar(final String var) {
         this.var = var;
     }

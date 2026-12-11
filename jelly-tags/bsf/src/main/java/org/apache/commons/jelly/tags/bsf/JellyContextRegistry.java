@@ -32,9 +32,17 @@ public class JellyContextRegistry extends ObjectRegistry {
     /** The context */
     private JellyContext context;
 
+    /**
+     * Constructs a new {@code JellyContextRegistry} instance.
+     */
     public JellyContextRegistry() {
     }
 
+    /**
+     * Gets the jelly context.
+     *
+     * @return the jelly context.
+     */
     public JellyContext getJellyContext() {
         return context;
     }
@@ -51,6 +59,11 @@ public class JellyContextRegistry extends ObjectRegistry {
         context.setVariable(name, value);
     }
 
+    /**
+     * Sets the jelly context.
+     *
+     * @param context the jelly context.
+     */
     public void setJellyContext(final JellyContext context) {
         this.context = context;
     }

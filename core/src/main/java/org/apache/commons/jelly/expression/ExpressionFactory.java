@@ -25,6 +25,10 @@ public interface ExpressionFactory {
 
     /**
      * Creates a new expression for the given text
+     *
+     * @param text the text to process.
+     * @return the new expression.
+     * @throws JellyException if the script cannot be processed.
      */
     Expression createExpression(String text) throws JellyException;
 

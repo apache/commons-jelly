@@ -52,8 +52,16 @@ public class ConstraintTag extends DynaBeanTagSupport {
                         And... have an insets?? A child ?
     */
 
+    /**
+     * Supplies a fixed constraint bean instance.
+     */
     public static class ConstantFactory implements TagFactory, Factory {
         private final Object constant;
+        /**
+         * Constructs a new {@code ConstantFactory} instance.
+         *
+         * @param c the constraint bean returned by this factory.
+         */
         public ConstantFactory(final Object c) { this.constant = c;}
         @Override
         public Tag createTag(final String name, final Attributes attributes) throws JellyException {
@@ -62,7 +70,15 @@ public class ConstraintTag extends DynaBeanTagSupport {
         @Override
         public Object newInstance() { return constant; }
     } // class ConstantStringFactory
+    /**
+     * Creates constraint beans from a configured Java class.
+     */
     public static class HereFactory extends BeanFactory implements TagFactory {
+        /**
+         * Constructs a new {@code HereFactory} instance.
+         *
+         * @param c the class used to create constraint beans.
+         */
         public HereFactory(final Class c) { super(c); }
         @Override
         public Tag createTag(final String name, final Attributes attributes) {
@@ -70,15 +86,29 @@ public class ConstraintTag extends DynaBeanTagSupport {
             // still scratching my head about "this" usage...
         }
     } // class HereFactory
+    /**
+     * The factory used to create the constraint bean.
+     */
     protected Factory factory;
 
+        /**
+         * The context variable name used to expose the result.
+         */
         protected String var = null;
+        /**
+         * The current constraint bean.
+         */
         protected Object bean = null;
 
         // we could be able to make factories that create their tags in parametrized
         // subclasses of the tag depending on the name and attributes
         // it would useful, for example, to make a cardLayout's <card name="">
 
+    /**
+     * Constructs a new {@code ConstraintTag} instance.
+     *
+     * @param factory the factory to use.
+     */
     public ConstraintTag (final Factory factory) {
         this.factory = factory;
     }
@@ -92,6 +122,12 @@ public class ConstraintTag extends DynaBeanTagSupport {
         }
     }
 
+    /**
+     * Creates the constraint bean using the supplied factory.
+     *
+     * @param factory the factory to use.
+     * @throws InstantiationException if the requested object cannot be instantiated.
+     */
     protected void createBean ( final Factory factory ) throws InstantiationException {
         bean = factory.newInstance();
     }
@@ -106,12 +142,20 @@ public class ConstraintTag extends DynaBeanTagSupport {
         invokeBody ( output );
         // nothing else to do... the getConstraintObject method should have been called.
     }
+    /**
+     * Gets the bean.
+     *
+     * @return the bean.
+     */
     public Object getBean() {
         return bean;
     }
 
-    /** Returns the attached constraint object.
-        */
+    /**
+     * Gets the attached constraint object.
+     *
+     * @return the attached constraint object.
+     */
     public Object getConstraintObject() {
         return getBean();
     }

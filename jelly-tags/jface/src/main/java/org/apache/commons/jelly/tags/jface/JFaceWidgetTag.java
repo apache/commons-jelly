@@ -32,15 +32,19 @@ import org.eclipse.swt.widgets.Widget;
 public class JFaceWidgetTag extends WidgetTag implements Tag {
 
     /**
-     * @param widgetClass
+     * Constructs a new {@code JFaceWidgetTag} instance.
+     *
+     * @param widgetClass the widget class.
      */
     public JFaceWidgetTag(final Class widgetClass) {
         super(widgetClass);
     }
 
     /**
-     * @param widgetClass
-     * @param style
+     * Constructs a new {@code JFaceWidgetTag} instance.
+     *
+     * @param widgetClass the widget class.
+     * @param style the style.
      */
     public JFaceWidgetTag(final Class widgetClass, final int style) {
         super(widgetClass, style);

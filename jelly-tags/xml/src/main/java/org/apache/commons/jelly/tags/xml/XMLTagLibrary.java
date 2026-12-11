@@ -36,6 +36,9 @@ public class XMLTagLibrary extends TagLibrary {
 
     private final JexlExpressionFactory jexlFactory;
 
+    /**
+     * Constructs a new {@code XMLTagLibrary} instance.
+     */
     public XMLTagLibrary() {
         registerTag("out", ExprTag.class);
         registerTag("if", IfTag.class);
@@ -84,6 +87,13 @@ public class XMLTagLibrary extends TagLibrary {
         return super.createExpression(factory, tagScript, attributeName, attributeValue);
     }
 
+    /**
+     * Creates an expression that evaluates an XPath and produces text.
+     *
+     * @param exprText the expression text.
+     * @return the new expression.
+     * @throws JellyException if the script cannot be processed.
+     */
     protected Expression createXPathTextExpression(final String exprText) throws JellyException {
         return CompositeExpression.parse( exprText,
                                           this.jexlFactory );

@@ -32,6 +32,9 @@ public class ExprTag extends XPathTagSupport {
     /** The XPath expression to evaluate. */
     private XPath select;
 
+    /**
+     * Constructs a new {@code ExprTag} instance.
+     */
     public ExprTag() {
     }
 
@@ -54,7 +57,11 @@ public class ExprTag extends XPathTagSupport {
         }
     }
 
-    /** Sets the XPath expression to evaluate. */
+    /**
+     * Sets the XPath expression to evaluate.
+     *
+     * @param select the XPath expression to evaluate.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }

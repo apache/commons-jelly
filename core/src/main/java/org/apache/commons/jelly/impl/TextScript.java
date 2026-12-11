@@ -29,9 +29,17 @@ public class TextScript implements Script {
     /** The text output by this script */
     private String text;
 
+    /**
+     * Constructs a new {@code TextScript} instance.
+     */
     public TextScript() {
     }
 
+    /**
+     * Constructs a new {@code TextScript} instance.
+     *
+     * @param text the text to process.
+     */
     public TextScript(final String text) {
         this.text = text;
     }
@@ -43,7 +51,11 @@ public class TextScript implements Script {
         return this;
     }
 
-    /** @return The text output by this script */
+    /**
+     * Gets the text output by this script.
+     *
+     * @return The text output by this script
+     */
     public String getText() {
         return text;
     }
@@ -60,7 +72,11 @@ public class TextScript implements Script {
         }
     }
 
-    /** Sets the text output by this script */
+    /**
+     * Sets the text output by this script
+     *
+     * @param text the text output by this script.
+     */
     public void setText(final String text) {
         this.text = text;
     }

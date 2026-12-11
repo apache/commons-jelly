@@ -22,6 +22,13 @@ package org.apache.commons.jelly.tags.jetty;
  */
 public class DeleteRequestTag extends AbstractMethodHandlerTag {
 
+    /**
+     * Constructs a new {@code DeleteRequestTag} instance.
+     */
+    public DeleteRequestTag() {
+    }
+
+
     /** Gets the name of the http method handled by this tag */
     @Override
     public String getMethodHandled() {

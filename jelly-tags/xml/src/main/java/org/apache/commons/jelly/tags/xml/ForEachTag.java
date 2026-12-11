@@ -45,6 +45,9 @@ public class ForEachTag extends XPathTagSupport implements XPathSource {
     /** The current iteration value */
     private Object iterationValue;
 
+    /**
+     * Constructs a new {@code ForEachTag} instance.
+     */
     public ForEachTag() {
     }
 
@@ -94,6 +97,8 @@ public class ForEachTag extends XPathTagSupport implements XPathSource {
 
     /**
      * Sets whether to sort ascending or descending.
+     *
+     * @param descending whether to sort ascending or descending.
      */
     public void setDescending(final boolean descending) {
         if (xpCmp == null) {
@@ -102,13 +107,20 @@ public class ForEachTag extends XPathTagSupport implements XPathSource {
         xpCmp.setDescending(descending);
     }
 
-    /** Sets the XPath selection expression
-      */
+    /**
+     * Sets the XPath selection expression
+     *
+     * @param select the XPath selection expression.
+     */
     public void setSelect(final XPath select) {
         this.select = select;
     }
 
-    /** Sets the xpath expression to use to sort selected nodes.
+    /**
+     * Sets the xpath expression to use to sort selected nodes.
+     *
+     * @param sortXPath the xpath expression to use to sort selected nodes.
+     * @throws JaxenException if the XPath expression cannot be evaluated.
      */
     public void setSort(final XPath sortXPath) throws JaxenException {
         if (xpCmp == null) {
@@ -117,7 +129,10 @@ public class ForEachTag extends XPathTagSupport implements XPathSource {
         xpCmp.setXpath(sortXPath);
     }
 
-    /** Sets the variable name to export for the item being iterated over
+    /**
+     * Sets the variable name to export for the item being iterated over
+     *
+     * @param var the variable name to export for the item being iterated over.
      */
     public void setVar(final String var) {
         this.var = var;

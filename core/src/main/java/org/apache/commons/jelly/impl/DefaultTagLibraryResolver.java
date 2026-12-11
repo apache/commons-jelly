@@ -53,6 +53,9 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
      */
     private boolean useContextClassLoader = false;
 
+    /**
+     * Constructs a new {@code DefaultTagLibraryResolver} instance.
+     */
     public DefaultTagLibraryResolver() {
     }
 
@@ -65,9 +68,13 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
      * <ul>
      * <li>The class loader set by {@code setClassLoader()}, if any</li>
      * <li>The thread context class loader, if it exists and the
-     *     {@code useContextClassLoader} property is set to true</li>
+     * {@code useContextClassLoader} property is set to true</li>
      * <li>The class loader used to load the XMLParser class itself.</li>
      * </ul>
+     *
+     * @return the class loader to be used for instantiating application objects when required. This is determined based upon the following rules: <ul> <li>The
+     * class loader set by {@code setClassLoader()}, if any</li> <li>The thread context class loader, if it exists and the {@code useContextClassLoader}
+     * property is set to true</li> <li>The class loader used to load the XMLParser class itself.</li> </ul>.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, useContextClassLoader, getClass());
@@ -77,8 +84,10 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the class discovery service.
+     *
      * @return The DiscoverClasses instance to use to locate services.
-     *  This object is lazily created if it has not been configured.
+     * This object is lazily created if it has not been configured.
      */
     public DiscoverClasses getDiscoverClasses() {
         if ( discovery == null ) {
@@ -90,6 +99,8 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
 
     /**
      * Gets the boolean as to whether the context classloader should be used.
+     *
+     * @return {@code true} if the thread context class loader is used; {@code false} otherwise.
      */
     public boolean getUseContextClassLoader() {
         return useContextClassLoader;
@@ -98,6 +109,10 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
     /**
      * Instantiates the given class name. Otherwise an exception is logged
      * and null is returned
+     *
+     * @param uri the namespace URI.
+     * @param className the fully qualified class name.
+     * @return the instantiated tag library.
      */
     protected TagLibrary loadClass(final String uri, final String className) {
         try {
@@ -115,6 +130,10 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
     /**
      * Creates a new instance of the given TagLibrary class or
      * return null if it could not be instantiated.
+     *
+     * @param uri the namespace URI.
+     * @param theClass the implementation class to register.
+     * @return the new tag library.
      */
     protected TagLibrary newInstance(final String uri, final Class theClass) {
         try {
@@ -200,6 +219,8 @@ public class DefaultTagLibraryResolver implements TagLibraryResolver {
     /**
      * Sets the fully configured DiscoverClasses instance to be used to
      * lookup services
+     *
+     * @param discovery the fully configured DiscoverClasses instance to be used to lookup services.
      */
     public void setDiscoverClasses(final DiscoverClasses discovery) {
         this.discovery = discovery;

@@ -24,6 +24,13 @@ import org.apache.commons.jelly.util.ClassLoaderUtils;
 public abstract class BaseClassLoaderTag extends TagSupport {
 
     /**
+     * Constructs a new {@code BaseClassLoaderTag} instance.
+     */
+    public BaseClassLoaderTag() {
+    }
+
+
+    /**
      * The class loader to use for instantiating application objects.
      * If not specified, the context class loader, or the class loader
      * used to load XMLParser itself, is used, based on the value of the
@@ -43,9 +50,13 @@ public abstract class BaseClassLoaderTag extends TagSupport {
      * <ul>
      * <li>The class loader set by {@code setClassLoader()}, if any</li>
      * <li>The thread context class loader, if it exists and the
-     *     {@code useContextClassLoader} property is set to true</li>
+     * {@code useContextClassLoader} property is set to true</li>
      * <li>The class loader used to load the XMLParser class itself.</li>
      * </ul>
+     *
+     * @return the class loader to be used for instantiating application objects when required. This is determined based upon the following rules: <ul> <li>The
+     * class loader set by {@code setClassLoader()}, if any</li> <li>The thread context class loader, if it exists and the {@code useContextClassLoader}
+     * property is set to true</li> <li>The class loader used to load the XMLParser class itself.</li> </ul>.
      */
     public ClassLoader getClassLoader() {
         return ClassLoaderUtils.getClassLoader(classLoader, useContextClassLoader, getClass());
@@ -53,6 +64,8 @@ public abstract class BaseClassLoaderTag extends TagSupport {
 
     /**
      * Gets the boolean as to whether the context classloader should be used.
+     *
+     * @return {@code true} if the thread context class loader is used; {@code false} otherwise.
      */
     public boolean getUseContextClassLoader() {
         return useContextClassLoader;

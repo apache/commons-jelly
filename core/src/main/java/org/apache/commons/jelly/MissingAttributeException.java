@@ -22,15 +22,28 @@ package org.apache.commons.jelly;
  */
 public class MissingAttributeException extends JellyTagException {
 
+    /**
+     * The name of the required attribute that was not supplied.
+     */
     private final String missingAttribute;
 
     // ### we may wish to implement a localized message for this error
 
+    /**
+     * Constructs a new {@code MissingAttributeException} instance.
+     *
+     * @param missingAttribute the missing attribute.
+     */
     public MissingAttributeException(final String missingAttribute) {
         super( "You must define an attribute called '" + missingAttribute + "' for this tag." );
         this.missingAttribute = missingAttribute;
     }
 
+    /**
+     * Gets the name of the required attribute that was not supplied.
+     *
+     * @return the name of the required attribute that was not supplied.
+     */
     public String getMissingAttribute() {
         return missingAttribute;
     }

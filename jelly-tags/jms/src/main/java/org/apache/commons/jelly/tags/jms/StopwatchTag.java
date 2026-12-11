@@ -39,6 +39,9 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
     /** The message group size */
     private int groupSize = 1000;
 
+    /**
+     * Constructs a new {@code StopwatchTag} instance.
+     */
     public StopwatchTag() {
     }
 
@@ -72,6 +75,8 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the number of messages in the group before the performance statistics are logged.
+     *
      * @return The number of messages in the group before the performance statistics are logged
      */
     public int getGroupSize() {
@@ -79,6 +84,8 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
     }
 
     /**
+     * Gets the logger to which statistic messages will be sent.
+     *
      * @return The logger to which statistic messages will be sent
      */
     public Log getLog() {
@@ -86,6 +93,8 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
     }
 
     /**
+     * Gets the MessageListener which this listener delegates to.
+     *
      * @return The MessageListener which this listener delegates to
      */
     public MessageListener getMessageListener() {
@@ -94,6 +103,8 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
 
     /**
      * Sets the number of messages in the group before the performance statistics are logged
+     *
+     * @param groupSize the number of messages in the group before the performance statistics are logged.
      */
     public void setGroupSize(final int groupSize) {
         this.groupSize = groupSize;
@@ -101,6 +112,8 @@ public class StopwatchTag extends MessageOperationTag implements ConsumerTag {
 
     /**
      * Sets the logger to which statistic messages will be sent
+     *
+     * @param log the logger to which statistic messages will be sent.
      */
     public void setLog(final Log log) {
         this.log = log;

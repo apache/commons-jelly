@@ -58,6 +58,8 @@ public class MessageTag extends TagSupport {
 
     /**
      * Adds an argument (for parametric replacement) to this tag's message.
+     *
+     * @param arg the arg.
      */
     public void addParam(final Object arg) {
         params.add(arg);

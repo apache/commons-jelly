@@ -33,6 +33,13 @@ import org.xml.sax.SAXException;
  */
 public class ReplaceTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code ReplaceTag} instance.
+     */
+    public ReplaceTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(ReplaceTag.class);
 

@@ -27,6 +27,13 @@ import org.apache.commons.jelly.XMLOutput;
 
 public class MutexTag extends TagSupport {
 
+    /**
+     * Constructs a new {@code MutexTag} instance.
+     */
+    public MutexTag() {
+    }
+
+
     /** The variable name of the mutex */
     private String var = null;
 

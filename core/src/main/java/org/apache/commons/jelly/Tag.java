@@ -34,6 +34,8 @@ public interface Tag {
     void doTag(XMLOutput output) throws MissingAttributeException, JellyTagException;
 
     /**
+     * Gets the body of the tag.
+     *
      * @return The body of the tag.
      */
     Script getBody();

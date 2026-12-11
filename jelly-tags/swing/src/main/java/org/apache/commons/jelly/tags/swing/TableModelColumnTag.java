@@ -26,6 +26,13 @@ import org.apache.commons.jelly.tags.swing.model.ExpressionTableColumn;
  */
 public class TableModelColumnTag extends UseBeanTag {
 
+    /**
+     * Constructs a new {@code TableModelColumnTag} instance.
+     */
+    public TableModelColumnTag() {
+    }
+
+
     @Override
     public Class getAttributeType(final String name) throws JellyTagException {
         if (name.equals("value")) {
@@ -34,6 +41,11 @@ public class TableModelColumnTag extends UseBeanTag {
         return super.getAttributeType(name);
     }
 
+    /**
+     * Gets the column.
+     *
+     * @return the column.
+     */
     public ExpressionTableColumn getColumn() {
         return (ExpressionTableColumn) getBean();
     }

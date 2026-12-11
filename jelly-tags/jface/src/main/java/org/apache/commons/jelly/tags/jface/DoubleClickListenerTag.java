@@ -34,6 +34,13 @@ public class DoubleClickListenerTag
     extends TagSupport
     implements IDoubleClickListener {
 
+    /**
+     * Constructs a new {@code DoubleClickListenerTag} instance.
+     */
+    public DoubleClickListenerTag() {
+    }
+
+
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog(DoubleClickListenerTag.class);
 
@@ -76,6 +83,11 @@ public class DoubleClickListenerTag
         }
     }
 
+    /**
+     * Gets the parent viewer.
+     *
+     * @return the parent viewer.
+     */
     public StructuredViewer getParentViewer() {
         final ViewerTag tag = (ViewerTag) findAncestorWithClass(ViewerTag.class);
         if (tag != null) {
@@ -88,6 +100,8 @@ public class DoubleClickListenerTag
     }
 
     /**
+     * Gets the var.
+     *
      * @return String
      */
     public String getVar() {

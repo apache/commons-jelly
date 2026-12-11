@@ -43,6 +43,9 @@ public class ThreadTag extends TagSupport  {
     /** Should we close the underlying output */
     private boolean closeOutput;
 
+    /**
+     * Constructs a new {@code ThreadTag} instance.
+     */
     public ThreadTag() {
     }
 
@@ -88,7 +91,9 @@ public class ThreadTag extends TagSupport  {
 
     /**
      * Sets the file which is generated from the output
+     *
      * @param name The output file name
+     * @throws IOException if an I/O error occurs.
      */
     public void setFile(final String name) throws IOException {
         this.closeOutput = true;
@@ -105,6 +110,8 @@ public class ThreadTag extends TagSupport  {
 
     /**
      * Sets the destination of output
+     *
+     * @param xmlOutput the destination of output.
      */
     public void setXmlOutput(final XMLOutput xmlOutput) {
         this.closeOutput = false;

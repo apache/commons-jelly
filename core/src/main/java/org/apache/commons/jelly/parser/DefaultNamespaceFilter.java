@@ -28,6 +28,9 @@ import org.xml.sax.helpers.XMLFilterImpl;
  */
 public class DefaultNamespaceFilter extends XMLFilterImpl {
 
+    /**
+     * The default namespace URI.
+     */
     protected String uriDefault = null;
 
     /**
@@ -45,11 +48,10 @@ public class DefaultNamespaceFilter extends XMLFilterImpl {
     /**
      * All incoming empty URIs will be remapped to the default.
      *
-     * @param namespaceURI
-     *                  URI to check and potentially replace
-     * @param localName
-     * @param qName
-     * @throws SAXException
+     * @param namespaceURI URI to check and potentially replace
+     * @param localName the local element name.
+     * @param qName the qualified name.
+     * @throws SAXException if XML processing fails.
      */
     @Override
     public void endElement(final String namespaceURI, final String localName, final String qName)
@@ -64,11 +66,11 @@ public class DefaultNamespaceFilter extends XMLFilterImpl {
     /**
      * All incoming empty URIs will be remapped to the default.
      *
-     * @param uri       URI to check and potentially replace
-     * @param localName
-     * @param qName
-     * @param atts
-     * @throws SAXException
+     * @param uri URI to check and potentially replace
+     * @param localName the local element name.
+     * @param qName the qualified name.
+     * @param atts the atts.
+     * @throws SAXException if XML processing fails.
      */
     @Override
     public void startElement(final String uri,
@@ -89,8 +91,8 @@ public class DefaultNamespaceFilter extends XMLFilterImpl {
      * All incoming empty URIs will be remapped to the default.
      *
      * @param prefix incoming prefix
-     * @param uri    URI to check and potentially replace
-     * @throws SAXException
+     * @param uri URI to check and potentially replace
+     * @throws SAXException if XML processing fails.
      */
     @Override
     public void startPrefixMapping(final String prefix,

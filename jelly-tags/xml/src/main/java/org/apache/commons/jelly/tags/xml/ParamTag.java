@@ -30,6 +30,9 @@ public class ParamTag extends TagSupport {
     /** The value of the attribute. */
     private Object value;
 
+    /**
+     * Constructs a new {@code ParamTag} instance.
+     */
     public ParamTag() {
     }
 
@@ -53,6 +56,8 @@ public class ParamTag extends TagSupport {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the name of the attribute.
+     *
      * @return The name of the attribute.
      */
     public String getName() {
@@ -60,6 +65,8 @@ public class ParamTag extends TagSupport {
     }
 
     /**
+     * Gets the value of the attribute.
+     *
      * @return The value of the attribute.
      */
     public Object getValue() {
@@ -68,6 +75,8 @@ public class ParamTag extends TagSupport {
 
     /**
      * Sets the name of the attribute
+     *
+     * @param name the name of the attribute.
      */
     public void setName(final String name) {
         this.name = name;
@@ -75,6 +84,8 @@ public class ParamTag extends TagSupport {
 
     /**
      * Sets the value of the attribute
+     *
+     * @param value the value of the attribute.
      */
     public void setValue(final Object value) {
         this.value = value;

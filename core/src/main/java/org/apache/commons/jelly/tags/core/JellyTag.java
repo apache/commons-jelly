@@ -29,6 +29,9 @@ public class JellyTag extends TagSupport {
     /** The Log to which logging calls will be made. */
     private static final Log log = LogFactory.getLog( JellyTag.class );
 
+    /**
+     * Constructs a new {@code JellyTag} instance.
+     */
     public JellyTag() {
     }
 

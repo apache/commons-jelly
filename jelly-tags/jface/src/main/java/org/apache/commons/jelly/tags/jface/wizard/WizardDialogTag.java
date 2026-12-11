@@ -101,7 +101,9 @@ public class WizardDialogTag extends UseBeanTag {
     private Script performFinish;
 
     /**
-     * @param theClass
+     * Constructs a new {@code WizardDialogTag} instance.
+     *
+     * @param theClass the implementation class to register.
      */
     public WizardDialogTag(final Class theClass) {
         super(theClass);
@@ -134,8 +136,10 @@ public class WizardDialogTag extends UseBeanTag {
     }
 
     /**
+     * Gets the shell.
+     *
      * @return Shell
-     * @throws JellyTagException
+     * @throws JellyTagException if the requested shell cannot be obtained.
      */
     protected Shell getShell() throws JellyTagException {
         final ApplicationWindowTag tag =
@@ -147,6 +151,8 @@ public class WizardDialogTag extends UseBeanTag {
     }
 
     /**
+     * Gets the wizard dialog impl.
+     *
      * @return WizardDialog
      */
     public WizardDialogImpl getWizardDialogImpl() {

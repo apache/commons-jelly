@@ -28,6 +28,8 @@ public interface ConsumerTag {
 
     /**
      * Sets the JMS messageListener used to consume JMS messages
+     *
+     * @param messageListener the JMS messageListener used to consume JMS messages.
      */
     public void setMessageListener(MessageListener messageListener);
 

@@ -38,6 +38,9 @@ public class InvokeRawTag extends TagSupport
     private String endpoint = null;
     private String soapAction;
 
+    /**
+     * Constructs a new {@code InvokeRawTag} instance.
+     */
     public InvokeRawTag()
     {
     }
@@ -123,6 +126,8 @@ public class InvokeRawTag extends TagSupport
 
     /**
      * Sets the end point to which the invocation will occur
+     *
+     * @param endpoint the end point to which the invocation will occur.
      */
     public void setEndpoint(final String endpoint)
     {
@@ -131,6 +136,8 @@ public class InvokeRawTag extends TagSupport
 
     /**
      * The SOAPAction HTTP header.
+     *
+     * @param action the action.
      */
     public void setSoapAction(final String action)
     {
@@ -139,6 +146,8 @@ public class InvokeRawTag extends TagSupport
 
     /**
      * Sets the name of the variable to output the results of the SOAP call to.
+     *
+     * @param var the name of the variable to output the results of the SOAP call to.
      */
     public void setVar(final String var)
     {

@@ -42,6 +42,9 @@ public class RegisterTag extends TagSupport implements CollectionTag {
     private ObjectName name;
     private MBeanServer server;
 
+    /**
+     * Constructs a new {@code RegisterTag} instance.
+     */
     public RegisterTag() {
     }
 
@@ -78,6 +81,8 @@ public class RegisterTag extends TagSupport implements CollectionTag {
     //-------------------------------------------------------------------------
 
     /**
+     * Gets the name.
+     *
      * @return ObjectName
      */
     public ObjectName getName() {
@@ -85,6 +90,8 @@ public class RegisterTag extends TagSupport implements CollectionTag {
     }
 
     /**
+     * Gets the server.
+     *
      * @return MBeanServer
      */
     public MBeanServer getServer() {
@@ -93,6 +100,12 @@ public class RegisterTag extends TagSupport implements CollectionTag {
 
     /**
      * Registers the given bean with the MBeanServer
+     *
+     * @param server the server.
+     * @param bean the JavaBean instance.
+     * @throws InstanceAlreadyExistsException if instance already exists fails.
+     * @throws MBeanRegistrationException if m bean registration fails.
+     * @throws NotCompliantMBeanException if not compliant m bean fails.
      */
     protected void register(final MBeanServer server, final Object bean) throws InstanceAlreadyExistsException, MBeanRegistrationException, NotCompliantMBeanException {
         server.registerMBean(bean, getName());

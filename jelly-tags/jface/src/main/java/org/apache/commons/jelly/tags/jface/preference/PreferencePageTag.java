@@ -40,12 +40,24 @@ import org.eclipse.swt.widgets.Composite;
 public class PreferencePageTag extends TagSupport {
 
     /**
+     * Constructs a new {@code PreferencePageTag} instance.
+     */
+    public PreferencePageTag() {
+    }
+
+
+    /**
      * Implementation of a FieldEditorPreferencePage
      * method createFieldEditors is called on Dialog.open()
      */
     public class PreferencePageImpl extends FieldEditorPreferencePage {
         private PreferenceStore preferenceStore;
 
+        /**
+         * Constructs a new {@code PreferencePageImpl} instance.
+         *
+         * @param title the title.
+         */
         public PreferencePageImpl(final String title) {
             super(title, FieldEditorPreferencePage.GRID);
             try {

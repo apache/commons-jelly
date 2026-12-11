@@ -37,6 +37,9 @@ public class AvailableTag extends TagSupport {
     private File file;
     private String uri;
 
+    /**
+     * Constructs a new {@code AvailableTag} instance.
+     */
     public AvailableTag() {
     }
 

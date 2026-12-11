@@ -41,6 +41,11 @@ public class BeanPropertyTag extends BeanTag {
     /** The name of the create method */
     private String createMethodName;
 
+    /**
+     * Constructs a new {@code BeanPropertyTag} instance.
+     *
+     * @param tagName the tag name.
+     */
     public BeanPropertyTag(final String tagName) {
         super(Object.class, tagName);
 
@@ -55,7 +60,8 @@ public class BeanPropertyTag extends BeanTag {
      * finds the parameter type of the first public method in the parent class whose name
      * matches the add{tag name} pattern, whose return type is void and which takes
      * one argument only.
-     * @param parentClass
+     *
+     * @param parentClass the ancestor tag type to find.
      * @return The class of the first and only parameter
      */
     protected Class findAddMethodClass(final Class parentClass) {
@@ -78,6 +84,9 @@ public class BeanPropertyTag extends BeanTag {
 
     /**
      * Finds the Method to create a new property object
+     *
+     * @param theClass the implementation class to register.
+     * @return the resolved method.
      */
     protected Method findCreateMethod(final Class theClass) {
         if (createMethodName == null) {

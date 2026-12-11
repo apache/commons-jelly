@@ -32,6 +32,9 @@ public class JellyStylesheet extends Stylesheet {
 
     private XMLOutput output;
 
+    /**
+     * Constructs a new {@code JellyStylesheet} instance.
+     */
     public JellyStylesheet() {
         setValueOfAction(
             node -> {
