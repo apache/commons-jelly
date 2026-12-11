@@ -104,7 +104,7 @@
     </notifiers>
   </ciManagement>
   <build>
-	<defaultGoal>clean verify javadoc:javadoc</defaultGoal>
+    <defaultGoal>clean verify japicmp:cmp javadoc:javadoc</defaultGoal>
 	<pluginManagement>
       <plugins>
         <plugin>

@@ -40,6 +40,11 @@ public class DynamicDynaBeanTag extends DynaBeanTagSupport implements BeanSource
     private final DynaClass beanClass;
 
     /**
+     * Whether the exported bean uses the BeanUtils 1.x API.
+     */
+    private boolean legacyBean;
+
+    /**
      * the tag attribute name that is used to declare the name
      * of the variable to export after running this tag
      */
@@ -54,6 +59,28 @@ public class DynamicDynaBeanTag extends DynaBeanTagSupport implements BeanSource
     /** The attribute definitions */
     private final Map attributes;
 
+    /**
+     * Constructs a tag for a BeanUtils 1.x dynamic class.
+     *
+     * @param beanClass the dynamic class to instantiate.
+     * @param attributes the attribute definitions.
+     * @param variableNameAttribute the attribute naming the exported variable.
+     * @deprecated Use {@link #DynamicDynaBeanTag(DynaClass, Map, String)} with a BeanUtils 2 dynamic class.
+     */
+    @Deprecated
+    public DynamicDynaBeanTag(final org.apache.commons.beanutils.DynaClass beanClass, final Map attributes, final String variableNameAttribute) {
+        this(DynaBeanAdapter.toBeanUtils2(beanClass), attributes, variableNameAttribute);
+        legacyBean = true;
+    }
+
+    /**
+     * Constructs a tag for a BeanUtils 2 dynamic class.
+     *
+     * @param beanClass the dynamic class to instantiate.
+     * @param attributes the attribute definitions.
+     * @param variableNameAttribute the attribute naming the exported variable.
+     * @since 1.1.0
+     */
     public DynamicDynaBeanTag(final DynaClass beanClass, final Map attributes, final String variableNameAttribute) {
         this.beanClass = beanClass;
         this.attributes = attributes;
@@ -103,7 +130,7 @@ public class DynamicDynaBeanTag extends DynaBeanTagSupport implements BeanSource
 
         // export the bean if required
         if ( var != null ) {
-            context.setVariable(var, getDynaBean());
+            context.setVariable(var, getBean());
         }
     }
 
@@ -112,7 +139,8 @@ public class DynamicDynaBeanTag extends DynaBeanTagSupport implements BeanSource
      */
     @Override
     public Object getBean() {
-        return getDynaBean();
+        final DynaBean bean = getDynaBean2();
+        return legacyBean ? DynaBeanAdapter.toBeanUtils1(bean) : bean;
     }
 
     @Override

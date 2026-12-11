@@ -54,6 +54,8 @@ The <action> type attribute can be add,update,fix,remove.
       <action type="fix" dev="ggregory" due-to="Gary Gregory">Throw specialized RuntimeExceptions instead of plain RuntimeExceptions.</action>
       <action type="fix" dev="ggregory" due-to="Gary Gregory">Deprecate NestedRuntimeException for RuntimeException.</action>
       <action type="fix" dev="ggregory" due-to="Gary Gregory">Fix building on modern Java.</action>
+      <action type="fix">Restore and deprecate the BeanUtils 1.x tag API and XMLParser.getExpressionFactory(), preserving binary compatibility with 1.0.1. Run japicmp:cmp in the default Maven build.</action>
+      <action type="fix">Complete API Javadoc descriptions and document implicit constructors so the default Maven build passes with Javadoc warnings treated as failures.</action>
       <!-- UPDATE -->
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump Java from 7 to 8.</action>
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump commons-parent from 42 to 108.</action>
