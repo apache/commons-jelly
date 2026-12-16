@@ -19,8 +19,8 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.PutMethod;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.methods.HttpPut;
 
 /**
  * An HTTP PUT.
@@ -28,7 +28,7 @@ import org.apache.commons.httpclient.methods.PutMethod;
 public class PutTag extends HttpTagSupport {
 
     /** The put method */
-    private PutMethod _putMethod;
+    private HttpPut _putMethod;
 
     /** Creates a new instance of PutTag */
     public PutTag() {
@@ -53,9 +53,9 @@ public class PutTag extends HttpTagSupport {
      * {@link #getPath() path} is invalid
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_putMethod == null) {
-            _putMethod = new PutMethod(getResolvedUrl());
+            _putMethod = new HttpPut(getResolvedUrl());
         }
         return _putMethod;
     }

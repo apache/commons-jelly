@@ -19,8 +19,8 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.DeleteMethod;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.methods.HttpDelete;
 
 /**
  * A http delete tag
@@ -28,7 +28,7 @@ import org.apache.commons.httpclient.methods.DeleteMethod;
 public class DeleteTag extends HttpTagSupport {
 
     /** The delete method */
-    private DeleteMethod _deleteMethod;
+    private HttpDelete _deleteMethod;
 
     /**
      * Creates a new instance of DeleteTag
@@ -41,9 +41,9 @@ public class DeleteTag extends HttpTagSupport {
      * @throws MalformedURLException when the url is bad
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_deleteMethod == null) {
-            _deleteMethod = new DeleteMethod(getResolvedUrl());
+            _deleteMethod = new HttpDelete(getResolvedUrl());
         }
         return _deleteMethod;
     }
