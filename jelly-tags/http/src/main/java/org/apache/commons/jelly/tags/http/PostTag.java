@@ -17,11 +17,16 @@
 
 package org.apache.commons.jelly.tags.http;
 
+import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
+import java.util.ArrayList;
+import java.util.List;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.NameValuePair;
-import org.apache.commons.httpclient.methods.PostMethod;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.protocol.HTTP;
 
 /**
  * An HTTP POST.
@@ -29,7 +34,7 @@ import org.apache.commons.httpclient.methods.PostMethod;
 public class PostTag extends HttpTagSupport {
 
     /** The post method */
-    private PostMethod _postMethod;
+    private HttpPost _postMethod;
 
     /** Creates a new instance of PostTag */
     public PostTag() {
@@ -43,9 +48,9 @@ public class PostTag extends HttpTagSupport {
      * {@link #getPath() path} is invalid
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_postMethod == null) {
-            _postMethod = new PostMethod(getResolvedUrl());
+            _postMethod = new HttpPost(getResolvedUrl());
         }
         return _postMethod;
     }
@@ -57,11 +62,18 @@ public class PostTag extends HttpTagSupport {
      *  {@link #getHttpMethod()}
      */
     @Override
-    protected void setParameters(final HttpMethod method) {
-        final NameValuePair nvp = null;
+    protected void setParameters(final HttpRequestBase method) {
+        if (getParameters().isEmpty()) {
+            return;
+        }
+        final List<NameValuePair> parameters = new ArrayList<>();
         for (final Object element : getParameters()) {
-            final NameValuePair parameter = (NameValuePair) element;
-            ((PostMethod) method).addParameter(parameter);
+            parameters.add((NameValuePair) element);
+        }
+        try {
+            ((HttpPost) method).setEntity(new UrlEncodedFormEntity(parameters, HTTP.UTF_8));
+        } catch (final UnsupportedEncodingException e) {
+            throw new IllegalStateException(e);
         }
     }
 

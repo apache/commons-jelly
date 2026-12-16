@@ -19,8 +19,8 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.GetMethod;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.methods.HttpGet;
 
 /**
  * A http get tag
@@ -28,7 +28,7 @@ import org.apache.commons.httpclient.methods.GetMethod;
 public class GetTag extends HttpTagSupport {
 
     /** The get method */
-    private GetMethod _getMethod;
+    private HttpGet _getMethod;
 
     /**
      * Creates a new instance of GetTag
@@ -41,9 +41,9 @@ public class GetTag extends HttpTagSupport {
      * @throws MalformedURLException when the url is bad
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_getMethod == null) {
-            _getMethod = new GetMethod(getResolvedUrl());
+            _getMethod = new HttpGet(getResolvedUrl());
         }
         return _getMethod;
     }

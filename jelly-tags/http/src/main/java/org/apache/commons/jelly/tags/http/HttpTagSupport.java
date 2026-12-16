@@ -19,15 +19,24 @@ package org.apache.commons.jelly.tags.http;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.commons.httpclient.HttpClient;
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.NameValuePair;
 import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.params.ClientPNames;
+import org.apache.http.client.params.HttpClientParams;
+import org.apache.http.client.utils.URLEncodedUtils;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.conn.params.ConnConnectionPNames;
+import org.apache.http.cookie.params.CookieSpecPNames;
+import org.apache.http.params.HttpParams;
+import org.apache.http.protocol.HTTP;
 
 /**
  * The base tag for all http requests
@@ -79,7 +88,7 @@ public abstract class HttpTagSupport extends TagSupport {
      * @param value The parameter value
      */
     public void addParameter(final String name, final String value) {
-        getParameters().add(new NameValuePair(name, value));
+        getParameters().add(new BasicNameValuePair(name, value));
     }
 
     /**
@@ -89,7 +98,7 @@ public abstract class HttpTagSupport extends TagSupport {
      * @param value The header value
      */
     public void addRequestHeader(final String name, final String value) {
-        getRequestHeaders().add(new NameValuePair(name, value));
+        getRequestHeaders().add(new BasicNameValuePair(name, value));
     }
 
     /**
@@ -106,10 +115,10 @@ public abstract class HttpTagSupport extends TagSupport {
 
         // track request execution
         final long start = System.currentTimeMillis();
-        HttpMethod urlMethod = null;
+        HttpResult result = null;
         try {
-            urlMethod = getConfiguredHttpMethod();
-            getHttpClient().executeMethod(urlMethod);
+            final HttpRequestBase urlMethod = getConfiguredHttpMethod();
+            result = new HttpResult(urlMethod, getHttpClient().execute(urlMethod));
         }
         catch (final IOException e) {
             throw new JellyTagException(e);
@@ -118,7 +127,7 @@ public abstract class HttpTagSupport extends TagSupport {
 
         // set variable to value
         if (getVar() != null) {
-            getContext().setVariable(getVar(), urlMethod);
+            getContext().setVariable(getVar(), result);
             getContext().setVariable(getVar() + ".responseTime",
                 String.valueOf(end - start));
         }
@@ -131,26 +140,26 @@ public abstract class HttpTagSupport extends TagSupport {
      * @return A configured {@link HttpUrlMethod method}
      * @throws MalformedURLException when retrieving the URL fails
      */
-    private HttpMethod getConfiguredHttpMethod() throws
+    private HttpRequestBase getConfiguredHttpMethod() throws
     MalformedURLException {
         // retrieve and configure url method
-        final HttpMethod urlMethod = getHttpMethod();
-        urlMethod.setFollowRedirects(isFollowRedirects());
+        final HttpRequestBase urlMethod = getHttpMethod();
+        HttpClientParams.setRedirecting(urlMethod.getParams(), isFollowRedirects());
         // add request headers
         NameValuePair header = null;
         for (final Object element : getRequestHeaders()) {
             header = (NameValuePair) element;
-            urlMethod.addRequestHeader(header.getName(), header.getValue());
+            urlMethod.addHeader(header.getName(), header.getValue());
         }
         // add parameters
         setParameters(urlMethod);
         // add the default user agent to the list if one doesn't exist
         // and the session tag does exist and have a user agent
-        if (urlMethod.getRequestHeader(HttpTagSupport.HEADER_NAME_USER_AGENT)
+        if (urlMethod.getFirstHeader(HttpTagSupport.HEADER_NAME_USER_AGENT)
             == null && getSessionTag() != null
             && getSessionTag().getUserAgent() != null) {
 
-            urlMethod.addRequestHeader(HttpTagSupport.HEADER_NAME_USER_AGENT,
+            urlMethod.addHeader(HttpTagSupport.HEADER_NAME_USER_AGENT,
                     getSessionTag().getUserAgent());
         }
         return urlMethod;
@@ -167,22 +176,44 @@ public abstract class HttpTagSupport extends TagSupport {
         HttpClient client = null;
         if (session != null) {
             client = session.getHttpClient();
-            client.setStrictMode(session.isStrictMode());
+            applyStrictMode(client.getParams(), session.isStrictMode());
         } else {
-            client = new HttpClient();
+            client = new LegacyHttpClient();
         }
         return client;
     }
 
     /**
+     * Applies the HttpClient 4 equivalents of Commons HttpClient 3's
+     * {@code makeStrict()}/{@code makeLenient()}. The 3.x parameters
+     * {@code STRICT_TRANSFER_ENCODING} and {@code UNAMBIGUOUS_STATUS_LINE} are honored
+     * by {@link LegacyHttpClient}. {@code REJECT_HEAD_BODY} (3.x only checks when
+     * {@code HEAD_BODY_CHECK_TIMEOUT} is set, which Jelly never did) and the log-only
+     * {@code WARN_EXTRA_INPUT} are not mapped.
+     * {@code SINGLE_COOKIE_HEADER} only affects the RFC 2109/2965 cookie policies.
+     *
+     * @param params The client parameters to configure
+     * @param strict true for strict, false for lenient behavior
+     */
+    static void applyStrictMode(final HttpParams params, final boolean strict) {
+        params.setBooleanParameter(CookieSpecPNames.SINGLE_COOKIE_HEADER, strict);
+        params.setBooleanParameter(LegacyHttpClient.UNAMBIGUOUS_STATUS_LINE, strict);
+        params.setBooleanParameter(LegacyHttpClient.STRICT_CHUNKED_BODY, strict);
+        params.setIntParameter(ConnConnectionPNames.MAX_STATUS_LINE_GARBAGE,
+            strict ? 0 : Integer.MAX_VALUE);
+        params.setBooleanParameter(ClientPNames.REJECT_RELATIVE_REDIRECT, strict);
+        params.setBooleanParameter(ClientPNames.ALLOW_CIRCULAR_REDIRECTS, strict);
+    }
+
+    /**
      * A method that must be implemented by subclasses to provide the
-     * {@link HttpMethod url method} implementation
+     * {@link HttpRequestBase url method} implementation
      *
      * @return A HttpUrlMethod implementation
      * @throws MalformedURLException when the {@link #getUri() uri} or
      * {@link #getPath() path} is invalid
      */
-    protected abstract HttpMethod getHttpMethod()
+    protected abstract HttpRequestBase getHttpMethod()
         throws MalformedURLException;
 
     /**
@@ -286,14 +317,16 @@ public abstract class HttpTagSupport extends TagSupport {
     /**
      * Sets the current parameters on the url method ready for processing
      *
-     * @param method The {@link HttpMethod method} to configure
+     * @param method The {@link HttpRequestBase method} to configure
      * @throws MalformedURLException Never thrown here but can be from a subclass.
      */
-    protected void setParameters(final HttpMethod method) throws MalformedURLException {
+    protected void setParameters(final HttpRequestBase method) throws MalformedURLException {
         if (getParameters().size() > 0) {
-            final NameValuePair[] parameters = (NameValuePair[]) getParameters().
-                toArray(new NameValuePair[0]);
-            method.setQueryString(parameters);
+            final String query = URLEncodedUtils.format(getParameters(), HTTP.UTF_8);
+            final String uri = method.getURI().toString();
+            final int fragment = uri.indexOf('#');
+            final String base = fragment < 0 ? uri : uri.substring(0, fragment);
+            method.setURI(URI.create(base.indexOf('?') < 0 ? base + '?' + query : base + '&' + query));
         }
     }
 
