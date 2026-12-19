@@ -17,7 +17,6 @@
 
 package org.apache.commons.jelly.tags.http;
 
-import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 
 import org.apache.commons.jelly.JellyTagException;
@@ -58,11 +57,7 @@ public class BodyTag extends TagSupport {
 
         final String bodyText = getBodyText();
         if (httpMethod instanceof HttpEntityEnclosingRequest) {
-            try {
-                ((HttpEntityEnclosingRequest) httpMethod).setEntity(new StringEntity(bodyText, "ISO-8859-1"));
-            } catch (final UnsupportedEncodingException e) {
-                throw new JellyTagException(e);
-            }
+            ((HttpEntityEnclosingRequest) httpMethod).setEntity(new StringEntity(bodyText, "ISO-8859-1"));
         } else {
             throw new IllegalStateException("Http method from parent was "
                 + "not post or put");
