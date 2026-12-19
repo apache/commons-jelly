@@ -18,6 +18,7 @@ package org.apache.commons.jelly.tags.http;
 
 import java.io.IOException;
 
+import org.apache.http.ConnectionClosedException;
 import org.apache.http.Header;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.methods.HttpUriRequest;
@@ -43,7 +44,20 @@ public class HttpResult {
     public HttpResult(final HttpUriRequest request, final HttpResponse response) throws IOException {
         _request = request;
         _response = response;
-        _body = response.getEntity() == null ? null : EntityUtils.toString(response.getEntity());
+        _body = readBody(response);
+    }
+
+    private static String readBody(final HttpResponse response) throws IOException {
+        if (response.getEntity() == null) {
+            return null;
+        }
+        try {
+            return EntityUtils.toString(response.getEntity());
+        } catch (final ConnectionClosedException e) {
+            // HttpClient 4.0 tolerated a chunk-encoded body cut short, as the 3.x lenient mode did;
+            // 4.5 throws. Strict mode rejects a missing chunked body earlier, in LegacyHttpClient.
+            return "";
+        }
     }
 
     /** @return The executed request */
