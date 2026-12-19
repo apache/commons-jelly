@@ -17,10 +17,12 @@
 
 package org.apache.commons.jelly.tags.http;
 
-import org.apache.commons.httpclient.HttpClient;
 import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
+import org.apache.http.HttpHost;
+import org.apache.http.client.HttpClient;
+import org.apache.http.conn.params.ConnRoutePNames;
 
 /**
  * A http session. This is the container for data shared across requests
@@ -64,11 +66,12 @@ public class SessionTag extends TagSupport {
     public void doTag(final XMLOutput xmlOutput) throws JellyTagException {
         if (_httpClient == null)
         {
-            _httpClient = new HttpClient();
+            _httpClient = new LegacyHttpClient();
         }
 
         if (isProxyAvailable()) {
-            _httpClient.getHostConfiguration().setProxy(getProxyHost(), getProxyPort());
+            _httpClient.getParams().setParameter(ConnRoutePNames.DEFAULT_PROXY,
+                new HttpHost(getProxyHost(), getProxyPort()));
         }
 
         invokeBody(xmlOutput);
@@ -171,6 +174,12 @@ public class SessionTag extends TagSupport {
     /**
      * Setter for property httpClient.
      *
+     * Supplies the client used by the session. The legacy behaviors that HttpClient 4.0
+     * lacks (ambiguous status lines, strict chunked bodies, no Expect: 100-continue) are
+     * provided by {@link LegacyHttpClient}; a client of another type only honors the
+     * standard 4.0 settings that {@code strictMode} maps to (status-line garbage limit,
+     * single cookie header, redirect strictness).
+     *
      * @param httpClient New value of property httpClient.
      */
     public void setHttpClient(final HttpClient httpClient) {
@@ -220,7 +229,7 @@ public class SessionTag extends TagSupport {
         _secure = secure;
     }
 
-    /** Setter for property strictMode.
+    /** Setter for property strictMode. Mapped to the HttpClient 4 parameters listed in HttpTagSupport#applyStrictMode.
      * @param strictMode New value of property strictMode.
      */
     public void setStrictMode(final boolean strictMode) {

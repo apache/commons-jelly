@@ -19,13 +19,17 @@ package org.apache.commons.jelly.tags.soap;
 
 import java.io.IOException;
 
-import org.apache.commons.httpclient.HttpClient;
-import org.apache.commons.httpclient.methods.EntityEnclosingMethod;
-import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.MissingAttributeException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
+import org.apache.commons.jelly.tags.http.LegacyHttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.params.HttpClientParams;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.InputStreamEntity;
+import org.apache.http.util.EntityUtils;
 
 /**
  * Invokes a web service
@@ -62,53 +66,44 @@ public class InvokeRawTag extends TagSupport
         try
         {
             // Prepare HTTP post
-            final PostMethod post = new PostMethod(endpoint);
+            final HttpPost post = new HttpPost(endpoint);
 
-            // Request content will be retrieved directly
-            // from the input stream
-            post.setRequestBody(new StringInputStream(request));
-
-            // Per default, the request content needs to be buffered
-            // in order to determine its length.
-            // Request body buffering can be avoided when
-            // = content length is explicitly specified
-            // = chunk-encoding is used
-            if (request.length() < Integer.MAX_VALUE)
-            {
-                post.setRequestContentLength((int) request.length());
-            }
-            else
-            {
-                post.setRequestContentLength(
-                    EntityEnclosingMethod.CONTENT_LENGTH_CHUNKED);
-            }
-
+            // Request content is streamed from the input stream with a known length
+            final InputStreamEntity entity = new InputStreamEntity(
+                new StringInputStream(request), request.length());
             // Specify content type and encoding
             // If content encoding is not explicitly specified
             // ISO-8859-1 is assumed
-            post.setRequestHeader(
-                "Content-type",
-                "text/xml; charset=ISO-8859-1");
+            entity.setContentType("text/xml; charset=ISO-8859-1");
+            post.setEntity(entity);
 
             // Set the SOAPAction header
             if ( soapAction == null )
             {
-                post.setRequestHeader( "SOAPAction", "");
+                post.setHeader( "SOAPAction", "");
             }
             else
             {
-                post.setRequestHeader( "SOAPAction", soapAction);
+                post.setHeader( "SOAPAction", soapAction);
             }
 
             // Get HTTP client
-            final HttpClient httpclient = new HttpClient();
-            // Execute request
-            final int result = httpclient.executeMethod(post);
-
-            answer = post.getResponseBodyAsString();
-
-            // Release current connection to the connection pool once you are done
-            post.releaseConnection();
+            // Commons HttpClient 2.0 ran in non-strict mode (lenient status line parsing, as
+            // provided by LegacyHttpClient) and never followed redirects on its own.
+            final HttpClient httpclient = new LegacyHttpClient();
+            HttpClientParams.setRedirecting(httpclient.getParams(), false);
+            try
+            {
+                // Execute request
+                final HttpResponse response = httpclient.execute(post);
+                answer = response.getEntity() == null ? null
+                    : EntityUtils.toString(response.getEntity());
+            }
+            finally
+            {
+                // Release the connection resources
+                httpclient.getConnectionManager().shutdown();
+            }
         }
         catch (final IOException e)
         {

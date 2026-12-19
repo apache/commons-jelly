@@ -19,8 +19,8 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.OptionsMethod;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.methods.HttpOptions;
 
 /**
  * A http get tag
@@ -28,7 +28,7 @@ import org.apache.commons.httpclient.methods.OptionsMethod;
 public class OptionsTag extends HttpTagSupport {
 
     /** The options method */
-    private OptionsMethod _optionsMethod;
+    private HttpOptions _optionsMethod;
 
     /**
      * Creates a new instance of OptionsTag
@@ -41,9 +41,9 @@ public class OptionsTag extends HttpTagSupport {
      * @throws MalformedURLException when the url is bad
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_optionsMethod == null) {
-            _optionsMethod = new OptionsMethod(getResolvedUrl());
+            _optionsMethod = new HttpOptions(getResolvedUrl());
         }
         return _optionsMethod;
     }

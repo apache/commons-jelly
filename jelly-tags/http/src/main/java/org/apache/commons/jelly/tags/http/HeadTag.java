@@ -19,8 +19,8 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.HeadMethod;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.methods.HttpHead;
 
 /**
  * A http get tag
@@ -28,7 +28,7 @@ import org.apache.commons.httpclient.methods.HeadMethod;
 public class HeadTag extends HttpTagSupport {
 
     /** The head method */
-    private HeadMethod _headMethod;
+    private HttpHead _headMethod;
 
     /**
      * Creates a new instance of HeadTag
@@ -41,9 +41,9 @@ public class HeadTag extends HttpTagSupport {
      * @throws MalformedURLException when the url is bad
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_headMethod == null) {
-            _headMethod = new HeadMethod(getResolvedUrl());
+            _headMethod = new HttpHead(getResolvedUrl());
         }
         return _headMethod;
     }

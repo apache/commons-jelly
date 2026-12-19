@@ -17,28 +17,18 @@
 
 package org.apache.commons.jelly.tags.http;
 
-import org.apache.commons.httpclient.methods.multipart.StringPart;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.Charset;
+
 import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
+import org.apache.http.entity.mime.content.StringBody;
 
 /**
  * A tag to hold a part of a multiPartPost
  */
 public class PartTag extends TagSupport {
-
-    /**
-     * Extend StringPart so that I can specify the content type (ex: text/plain)
-     */
-    private final class MyStringPart extends StringPart {
-      String _contentType;
-      public MyStringPart(final String name, final String value, final String contentType) {
-        super(name, value, "utf-8");
-        _contentType=contentType;
-      }
-      @Override
-    public String getContentType() { return _contentType; }
-    }
 
     /** Parameter name */
     private String _name;
@@ -63,8 +53,11 @@ public class PartTag extends TagSupport {
     @Override
     public void doTag(final XMLOutput xmlOutput) throws JellyTagException {
         final MultipartPostTag http = (MultipartPostTag) findAncestorWithClass(MultipartPostTag.class);
-        final StringPart sp = new MyStringPart(getName(), getValue(), getContentType());
-        http.addPart(sp);
+        try {
+            http.addPart(getName(), new StringBody(getValue(), getContentType(), Charset.forName("UTF-8")));
+        } catch (final UnsupportedEncodingException e) {
+            throw new JellyTagException(e);
+        }
         invokeBody(xmlOutput);
     }
 

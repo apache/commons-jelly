@@ -18,12 +18,15 @@
 package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
+import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.MultipartPostMethod;
-import org.apache.commons.httpclient.methods.multipart.Part;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.entity.mime.MultipartEntity;
+import org.apache.http.entity.mime.content.ContentBody;
 
 /**
  * A Multipart MIME message post
@@ -43,14 +46,13 @@ import org.apache.commons.httpclient.methods.multipart.Part;
 public class MultipartPostTag extends PostTag {
 
     /** The post method */
-    private MultipartPostMethod _postMethod;
+    private HttpPost _postMethod;
 
     /** List of parts as name value pairs */
-    private final List _parts;
+    private final List<Map.Entry<String, ContentBody>> _parts = new ArrayList<>();
 
     /** Creates a new instance of MppostTag */
     public MultipartPostTag() {
-      _parts = new ArrayList();
     }
 
     /**
@@ -58,8 +60,8 @@ public class MultipartPostTag extends PostTag {
      *
      * @param part The part
      */
-    public void addPart(final Part part) {
-        _parts.add(part);
+    public void addPart(final String name, final ContentBody part) {
+        _parts.add(new SimpleEntry<>(name, part));
     }
 
     /**
@@ -70,9 +72,9 @@ public class MultipartPostTag extends PostTag {
      * {@link #getPath() path} is invalid
      */
     @Override
-    protected HttpMethod getHttpMethod() throws MalformedURLException {
+    protected HttpRequestBase getHttpMethod() throws MalformedURLException {
         if (_postMethod == null) {
-            _postMethod = new MultipartPostMethod(getResolvedUrl());
+            _postMethod = new HttpPost(getResolvedUrl());
         }
         return _postMethod;
     }
@@ -85,9 +87,14 @@ public class MultipartPostTag extends PostTag {
      *  {@link #getHttpMethod()}
      */
     @Override
-    protected void setParameters(final HttpMethod method) {
-        for (final Object _part : _parts) {
-            ((MultipartPostMethod) method).addPart( (Part) _part );
+    protected void setParameters(final HttpRequestBase method) {
+        if (_parts.isEmpty()) {
+            return;
         }
+        final MultipartEntity entity = new MultipartEntity();
+        for (final Map.Entry<String, ContentBody> part : _parts) {
+            entity.addPart(part.getKey(), part.getValue());
+        }
+        ((HttpPost) method).setEntity(entity);
     }
 }

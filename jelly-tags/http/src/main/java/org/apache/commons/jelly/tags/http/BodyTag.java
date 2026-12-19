@@ -19,12 +19,12 @@ package org.apache.commons.jelly.tags.http;
 
 import java.net.MalformedURLException;
 
-import org.apache.commons.httpclient.HttpMethod;
-import org.apache.commons.httpclient.methods.PostMethod;
-import org.apache.commons.httpclient.methods.PutMethod;
 import org.apache.commons.jelly.JellyTagException;
 import org.apache.commons.jelly.TagSupport;
 import org.apache.commons.jelly.XMLOutput;
+import org.apache.http.HttpEntityEnclosingRequest;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.entity.StringEntity;
 
 /**
  * A tag to set the body for posts and puts etc
@@ -48,7 +48,7 @@ public class BodyTag extends TagSupport {
         final HttpTagSupport httpTag = (HttpTagSupport) findAncestorWithClass(
             HttpTagSupport.class);
 
-        HttpMethod httpMethod = null;
+        HttpRequestBase httpMethod = null;
         try {
             httpMethod = httpTag.getHttpMethod();
         } catch (final MalformedURLException e) {
@@ -56,12 +56,8 @@ public class BodyTag extends TagSupport {
         }
 
         final String bodyText = getBodyText();
-        if (httpMethod instanceof PostMethod) {
-            final PostMethod postMethod = (PostMethod) httpMethod;
-            postMethod.setRequestBody(bodyText);
-        } else if (httpMethod instanceof PutMethod) {
-            final PutMethod putMethod = (PutMethod) httpMethod;
-            putMethod.setRequestBody(bodyText);
+        if (httpMethod instanceof HttpEntityEnclosingRequest) {
+            ((HttpEntityEnclosingRequest) httpMethod).setEntity(new StringEntity(bodyText, "ISO-8859-1"));
         } else {
             throw new IllegalStateException("Http method from parent was "
                 + "not post or put");
